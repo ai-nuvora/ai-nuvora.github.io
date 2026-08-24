@@ -1,0 +1,16 @@
+.hero-logo {
+  position: absolute;
+  right: 48px;
+  top: 40px;
+  width: 120px;
+  pointer-events: none;
+  transform-origin: center;
+  animation: floatLogo 6s ease-in-out infinite;
+  z-index: 4;
+}
+@keyframes floatLogo {
+  0%,100% { transform: translateY(0) scale(1); opacity: 0.95; }
+  50% { transform: translateY(-8px) scale(1.02); opacity: 1; }
+}
+.hero .hero-logo img { width: 100%; height: auto; display: block; }
+@media (max-width:860px) { .hero-logo { display:none; } }
