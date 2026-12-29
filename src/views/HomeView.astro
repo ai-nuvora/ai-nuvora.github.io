@@ -229,6 +229,126 @@ const orgSchema = {
     </div>
   </section>
 
+  <!-- Video Briefings & AI SEO Walkthroughs -->
+  <section class="section section--subtle" id="video-briefings">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <span class="eyebrow"><Icon name="sparkles" size={14} /> Video Briefings</span>
+          <h2 class="section__title">AI &amp; Digital Marketing Video Walkthroughs</h2>
+          <p class="section__sub">Quick visual breakdowns of AI search citability, editorial link building, and high-converting video ad workflows.</p>
+        </div>
+      </div>
+
+      <div class="video-showcase">
+        <button
+          type="button"
+          class="video-stage reveal"
+          data-video-title="How Answer Engines Cite SaaS &amp; AI Blogs in 2027"
+          data-video-duration="04:45"
+          data-video-summary="Walkthrough of structured H2/H3 formatting, schema markup, and contextual link placements that earn citations in Google AI Overviews and Perplexity."
+          data-video-image="/images/posts/ai-search-indexing.svg"
+          data-video-link={localePath(locale, '/posts/ai-search-indexing-shift-briefing/')}
+        >
+          <img src="/images/posts/ai-search-indexing.svg" alt="Video walkthrough: How Answer Engines Cite SaaS and AI Blogs" loading="lazy" width="960" height="540" />
+          <div class="video-stage__scrim"></div>
+          <div class="video-stage__play" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          </div>
+          <div class="video-stage__caption">
+            <span class="glass-pill">FEATURED WALKTHROUGH · 04:45</span>
+            <h3>How Answer Engines Cite SaaS &amp; AI Blogs</h3>
+          </div>
+        </button>
+
+        <div class="video-playlist">
+          <button
+            type="button"
+            class="card video-item reveal"
+            data-video-title="Editorial Link Building &amp; Niche Edits Playbook"
+            data-video-duration="05:20"
+            data-video-summary="Step-by-step framework for vetting high-relevance AI domains, natural anchor text ratios, and contextual link insertions."
+            data-video-image="/images/posts/editorial-link-building.svg"
+            data-video-link={localePath(locale, '/posts/editorial-link-building-playbook/')}
+          >
+            <div class="video-item__thumb">
+              <img src="/images/posts/editorial-link-building.svg" alt="Editorial Link Building Video" loading="lazy" width="320" height="180" />
+              <span class="video-duration">05:20</span>
+            </div>
+            <div class="video-item__info">
+              <span class="badge">SEO &amp; Growth</span>
+              <h4>Editorial Link Building &amp; Niche Edits</h4>
+              <p>Anchor ratios, topical relevance &amp; outreach QA.</p>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            class="card video-item reveal"
+            data-video-title="AI UGC Video Ads &amp; Faceless Shorts Workflow"
+            data-video-duration="06:12"
+            data-video-summary="How performance marketing teams script, generate, and test AI UGC ads and faceless YouTube Shorts for paid &amp; organic acquisition."
+            data-video-image="/images/posts/ai-automation-workflows.svg"
+            data-video-link={localePath(locale, '/posts/ai-ugc-video-ads-tiktok-meta/')}
+          >
+            <div class="video-item__thumb">
+              <img src="/images/posts/ai-automation-workflows.svg" alt="AI Video Ads Workflow" loading="lazy" width="320" height="180" />
+              <span class="video-duration">06:12</span>
+            </div>
+            <div class="video-item__info">
+              <span class="badge">Digital Marketing</span>
+              <h4>AI UGC Video Ads &amp; Shorts Pipeline</h4>
+              <p>Hook testing, avatar dubbing &amp; ROAS creative loops.</p>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            class="card video-item reveal"
+            data-video-title="Technical SEO Audit for New &amp; Migrated Domains"
+            data-video-duration="04:10"
+            data-video-summary="Complete crawlability, hreflang, canonical tag, and XML sitemap verification checklist before production launch."
+            data-video-image="/images/posts/technical-seo-checklist.svg"
+            data-video-link={localePath(locale, '/posts/technical-seo-checklist-new-domains/')}
+          >
+            <div class="video-item__thumb">
+              <img src="/images/posts/technical-seo-checklist.svg" alt="Technical SEO Checklist Video" loading="lazy" width="320" height="180" />
+              <span class="video-duration">04:10</span>
+            </div>
+            <div class="video-item__info">
+              <span class="badge">Technical SEO</span>
+              <h4>Domain Cutover &amp; Crawlability Audit</h4>
+              <p>Canonicals, sitemaps &amp; Search Console setup.</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <dialog id="video-modal" class="video-dialog" aria-label="Video briefing preview">
+    <div class="video-dialog__head">
+      <span class="badge" id="video-modal-duration">04:45</span>
+      <button type="button" class="icon-btn" id="video-modal-close" aria-label="Close video preview">
+        <Icon name="x" size={18} />
+      </button>
+    </div>
+    <div class="video-dialog__stage">
+      <img id="video-modal-img" src="/images/posts/ai-search-indexing.svg" alt="" width="960" height="540" />
+      <div class="video-dialog__bars" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+    <div class="video-dialog__body">
+      <h3 id="video-modal-title"></h3>
+      <p id="video-modal-summary"></p>
+      <a id="video-modal-link" href={localePath(locale, '/blog/')} class="btn btn--primary">
+        Read Full Playbook
+        <Icon name="arrow-right" size={16} />
+      </a>
+    </div>
+  </dialog>
+
   <!-- 5 Core Coverage Desks -->
   <section class="section section--subtle">
     <div class="container">
@@ -486,6 +606,38 @@ const orgSchema = {
           window.addEventListener('resize', resize, { passive: true });
           requestAnimationFrame(draw);
         }
+      }
+
+      // Interactive Video Briefing Modal
+      const videoDialog = document.getElementById('video-modal');
+      const videoClose = document.getElementById('video-modal-close');
+      const vTitle = document.getElementById('video-modal-title');
+      const vDuration = document.getElementById('video-modal-duration');
+      const vSummary = document.getElementById('video-modal-summary');
+      const vImg = document.getElementById('video-modal-img');
+      const vLink = document.getElementById('video-modal-link');
+      const videoTriggers = document.querySelectorAll('[data-video-title]');
+
+      if (videoDialog && videoTriggers.length > 0) {
+        videoTriggers.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            if (vTitle) vTitle.textContent = btn.getAttribute('data-video-title') || '';
+            if (vDuration) vDuration.textContent = btn.getAttribute('data-video-duration') || '';
+            if (vSummary) vSummary.textContent = btn.getAttribute('data-video-summary') || '';
+            if (vImg) {
+              vImg.src = btn.getAttribute('data-video-image') || '';
+              vImg.alt = btn.getAttribute('data-video-title') || '';
+            }
+            if (vLink) vLink.href = btn.getAttribute('data-video-link') || '/blog/';
+            if (typeof videoDialog.showModal === 'function') videoDialog.showModal();
+          });
+        });
+        if (videoClose) {
+          videoClose.addEventListener('click', function () { videoDialog.close(); });
+        }
+        videoDialog.addEventListener('click', function (e) {
+          if (e.target === videoDialog) videoDialog.close();
+        });
       }
     })();
   </script>
@@ -844,6 +996,221 @@ const orgSchema = {
   .visual-bento__card p {
     margin: 0;
     font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+
+  .video-showcase {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 960px) {
+    .video-showcase {
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: stretch;
+    }
+  }
+
+  .video-stage {
+    position: relative;
+    padding: 0;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    min-height: 340px;
+    cursor: pointer;
+    text-align: start;
+    background-color: var(--bg-dark-band);
+    box-shadow: var(--shadow-md);
+  }
+
+  .video-stage img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 450ms var(--ease-out);
+  }
+
+  .video-stage:hover img {
+    transform: scale(1.03);
+  }
+
+  .video-stage__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(17, 17, 17, 0.9) 10%, rgba(17, 17, 17, 0.25) 60%, transparent);
+  }
+
+  .video-stage__play {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    transform: translate(-50%, -50%);
+    width: 68px;
+    height: 68px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.95);
+    color: #111111;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  .video-stage:hover .video-stage__play {
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+
+  .video-stage__caption {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline: 0;
+    padding: 1.5rem;
+    z-index: 1;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .video-stage__caption h3 {
+    color: #ffffff;
+    margin: 0;
+    font-size: clamp(1.2rem, 2vw, 1.55rem);
+  }
+
+  .video-playlist {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .video-item {
+    display: grid;
+    grid-template-columns: 132px 1fr;
+    gap: 1rem;
+    padding: 0.85rem;
+    text-align: start;
+    cursor: pointer;
+    align-items: center;
+  }
+
+  .video-item__thumb {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .video-item__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .video-duration {
+    position: absolute;
+    inset-block-end: 4px;
+    inset-inline-end: 4px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+    background: rgba(17, 17, 17, 0.85);
+    color: #ffffff;
+  }
+
+  .video-item__info h4 {
+    margin: 0.35rem 0 0.2rem;
+    font-size: 0.98rem;
+  }
+
+  .video-item__info p {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+  }
+
+  .video-dialog {
+    width: min(92vw, 720px);
+    padding: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .video-dialog::backdrop {
+    background: rgba(11, 13, 18, 0.68);
+    backdrop-filter: blur(6px);
+  }
+
+  .video-dialog__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem 1.15rem;
+    border-block-end: 1px solid var(--border-subtle);
+  }
+
+  .video-dialog__stage {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #141413;
+    overflow: hidden;
+  }
+
+  .video-dialog__stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .video-dialog__bars {
+    position: absolute;
+    inset-block-end: 1rem;
+    inset-inline-start: 1rem;
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    height: 24px;
+    padding: 0.35rem 0.6rem;
+    border-radius: var(--radius-pill);
+    background: rgba(17, 17, 17, 0.78);
+  }
+
+  .video-dialog__bars span {
+    width: 3px;
+    background: #2dd4bf;
+    border-radius: 2px;
+    animation: eqBar 1s ease-in-out infinite alternate;
+  }
+
+  .video-dialog__bars span:nth-child(2) { animation-delay: 0.2s; }
+  .video-dialog__bars span:nth-child(3) { animation-delay: 0.4s; }
+  .video-dialog__bars span:nth-child(4) { animation-delay: 0.1s; }
+  .video-dialog__bars span:nth-child(5) { animation-delay: 0.35s; }
+
+  @keyframes eqBar {
+    0% { height: 5px; }
+    100% { height: 18px; }
+  }
+
+  .video-dialog__body {
+    padding: 1.35rem;
+    display: grid;
+    gap: 0.65rem;
+    justify-items: start;
+  }
+
+  .video-dialog__body h3 {
+    margin: 0;
+  }
+
+  .video-dialog__body p {
+    margin: 0;
     color: var(--text-secondary);
   }
 

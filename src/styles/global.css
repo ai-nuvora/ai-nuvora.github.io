@@ -341,6 +341,16 @@ h1, h2, h3, h4 {
   margin-block: 0 1.25rem;
 }
 
+.prose img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  margin-block: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
 .prose ul,
 .prose ol {
   padding-inline-start: 1.4rem;
