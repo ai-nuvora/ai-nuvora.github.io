@@ -29,7 +29,7 @@ const blogPosts = allPosts.filter((p) => p.data.type === 'blog').slice(0, 3);
     <div class="dispatch-bar">
       <div class="container dispatch-bar__inner">
         <span class="badge">{t.eyebrows.dailyDispatch}</span>
-        <a href={localePath(locale, `/posts/${leadPost.slug}/`)} class="dispatch-bar__link">
+        <a href={localePath(locale, `/posts/${leadPost.id}/`)} class="dispatch-bar__link">
           {leadPost.data.title}
           <Icon name="arrow-right" size={14} />
         </a>
@@ -59,7 +59,7 @@ const blogPosts = allPosts.filter((p) => p.data.type === 'blog').slice(0, 3);
 
       {leadPost && (
         <article class="card hero-lead reveal is-visible">
-          <a href={localePath(locale, `/posts/${leadPost.slug}/`)} class="card__media">
+          <a href={localePath(locale, `/posts/${leadPost.id}/`)} class="card__media">
             <img src={leadPost.data.coverImage} alt={leadPost.data.coverAlt} width="800" height="450" />
           </a>
           <div class="card__body">
@@ -68,10 +68,10 @@ const blogPosts = allPosts.filter((p) => p.data.type === 'blog').slice(0, 3);
               <span class="hero-lead__date">{leadPost.data.date}</span>
             </div>
             <h2 class="hero-lead__title">
-              <a href={localePath(locale, `/posts/${leadPost.slug}/`)}>{leadPost.data.title}</a>
+              <a href={localePath(locale, `/posts/${leadPost.id}/`)}>{leadPost.data.title}</a>
             </h2>
             <p class="hero-lead__excerpt">{leadPost.data.excerpt}</p>
-            <a href={localePath(locale, `/posts/${leadPost.slug}/`)} class="hero-lead__cta">
+            <a href={localePath(locale, `/posts/${leadPost.id}/`)} class="hero-lead__cta">
               {t.hero.readArticle}
               <Icon name="arrow-right" size={15} />
             </a>

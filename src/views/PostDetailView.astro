@@ -17,7 +17,7 @@ const { Content, headings } = await render(post);
 const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
 
 const allPosts = (await getCollection('posts')).sort((a, b) => b.data.date.localeCompare(a.data.date));
-const related = allPosts.filter((p) => p.slug !== post.id).slice(0, 3);
+const related = allPosts.filter((p) => p.id !== post.id).slice(0, 3);
 
 const canonicalPath = `/posts/${post.id}/`;
 const articleUrl = `${SITE_CONFIG.siteUrl}${localePath(locale, canonicalPath)}`;
