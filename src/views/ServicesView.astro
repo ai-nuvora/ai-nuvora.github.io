@@ -1,0 +1,107 @@
+---
+import { SITE_CONFIG, type Locale } from '../config/site';
+import { getTranslations, localePath } from '../i18n/utils';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+
+const faqs = [
+  {
+    q: 'How fast are guest posts and link insertions reviewed?',
+    a: 'Our editorial desk reviews all submissions, target URLs, and anchor text proposals within 24 business hours.',
+  },
+  {
+    q: 'Do you accept casino, crypto pump, or adult niches?',
+    a: 'No. Nuvora strictly publishes AI, SaaS, developer tools, software, marketing, and legitimate tech startups.',
+  },
+  {
+    q: 'Can you help us migrate from a temporary domain to a custom domain later?',
+    a: 'Yes. Our SEO & Content Strategy sprint includes canonical mapping, 301 redirects, and Search Console verification.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+<BaseLayout
+  title={`${t.nav.services} | ${SITE_CONFIG.name}`}
+  description={t.sections.servicesSub}
+  locale={locale}
+  canonicalPath="/services/"
+  schema={faqSchema}
+>
+  <section class="section">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow"><Icon name="briefcase" size={14} /> {t.eyebrows.services}</span>
+        <h1>{t.sections.servicesTitle}</h1>
+        <p class="lead">{t.sections.servicesSub}</p>
+      </div>
+
+      <div class="grid grid--3">
+        {t.serviceCards.map((srv) => (
+          <div class="card reveal">
+            <div class="card__body">
+              <span class="badge">{srv.badge}</span>
+              <h2>{srv.title}</h2>
+              <p>{srv.desc}</p>
+              <a href={localePath(locale, srv.href)} class="btn btn--primary">
+                {srv.cta}
+                <Icon name="arrow-right" size={16} />
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--subtle">
+    <div class="container container--narrow">
+      <h2 class="section__title">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        {faqs.map((f) => (
+          <details class="faq-item">
+            <summary>
+              <span>{f.q}</span>
+              <Icon name="chevron-down" size={18} />
+            </summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    max-width: 68ch;
+    margin-block-end: 2.5rem;
+  }
+  .page-head h1 {
+    font-size: clamp(2rem, 3.8vw, 2.85rem);
+    margin-block: 0.65rem 0.75rem;
+  }
+  .card__body h2 {
+    font-size: 1.25rem;
+    margin-block: 0.35rem 0;
+  }
+  .card__body p {
+    color: var(--text-secondary);
+    margin: 0 0 1rem;
+  }
+</style>

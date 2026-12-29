@@ -1,0 +1,151 @@
+---
+import { SITE_CONFIG, type Locale } from '../config/site';
+import { getTranslations } from '../i18n/utils';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+---
+<BaseLayout
+  title={`${t.nav.contact} | ${SITE_CONFIG.name}`}
+  description="Contact Nuvora for guest posts, link insertions, SEO services, or editorial inquiries."
+  locale={locale}
+  canonicalPath="/contact/"
+>
+  <section class="section">
+    <div class="container">
+      <div style="max-width: 64ch; margin-block-end: 2.5rem;">
+        <span class="eyebrow"><Icon name="mail" size={14} /> {t.eyebrows.officePartnerships}</span>
+        <h1 style="font-size: clamp(1.9rem, 3.6vw, 2.75rem); margin-block: 0.65rem 0.75rem;">{t.nav.contact}</h1>
+        <p class="lead">Have a guest post pitch, link insertion request, or SEO audit scope? Reach our editorial desk directly.</p>
+      </div>
+
+      <div class="contact-grid">
+        <form class="card contact-form" id="contact-form">
+          <div class="card__body">
+            <div class="form-field">
+              <label for="c-name">Full Name *</label>
+              <input id="c-name" name="name" type="text" required placeholder="Alex Morgan" />
+            </div>
+            <div class="form-field">
+              <label for="c-email">Work Email *</label>
+              <input id="c-email" name="email" type="email" required placeholder="alex@company.com" />
+            </div>
+            <div class="form-field">
+              <label for="c-type">Inquiry Type *</label>
+              <select id="c-type" name="type" required>
+                <option value="guest-post">Guest Post / Write for Us</option>
+                <option value="link-insertion">Link Insertion (Niche Edit)</option>
+                <option value="seo">SEO &amp; Content Strategy</option>
+                <option value="other">General Editorial / Partnership</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="c-url">Target Website / Article URL</label>
+              <input id="c-url" name="url" type="url" placeholder="https://yourdomain.com" />
+            </div>
+            <div class="form-field">
+              <label for="c-budget">Estimated Budget / Timeline</label>
+              <input id="c-budget" name="budget" type="text" placeholder="e.g. This week / Monthly" />
+            </div>
+            <div class="form-field">
+              <label for="c-msg">Project Details *</label>
+              <textarea id="c-msg" name="message" rows="4" required placeholder="Share your topic, target anchor/URL, or goals..."></textarea>
+            </div>
+            <button type="submit" class="btn btn--primary">
+              Send Inquiry
+              <Icon name="send" size={16} />
+            </button>
+            <p id="contact-status" class="contact-status" hidden>
+              Thank you! Your inquiry is ready—we have also prepared a direct email draft for fastest response.
+            </p>
+          </div>
+        </form>
+
+        <aside class="contact-sidebar">
+          <div class="card">
+            <div class="card__body">
+              <span class="badge">Direct Channels</span>
+              <h3>Editorial Desk</h3>
+              <p><strong>Email:</strong> <a href={`mailto:${SITE_CONFIG.contact.email}`}>{SITE_CONFIG.contact.email}</a></p>
+              <p><strong>WhatsApp:</strong> <a href={`https://wa.me/${SITE_CONFIG.contact.whatsappNumber}`} target="_blank" rel="noopener noreferrer">{SITE_CONFIG.contact.whatsappDisplay}</a></p>
+              <p><strong>Response SLA:</strong> {SITE_CONFIG.contact.responseSla}</p>
+              <p><strong>Desk:</strong> {SITE_CONFIG.contact.location}</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ email: SITE_CONFIG.contact.email }}>
+    (function () {
+      const form = document.getElementById('contact-form');
+      const status = document.getElementById('contact-status');
+      if (form && status) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const data = new FormData(form);
+          const subject = encodeURIComponent('[Nuvora Inquiry] ' + (data.get('type') || 'General'));
+          const body = encodeURIComponent(
+            'Name: ' + data.get('name') + '\n' +
+            'Email: ' + data.get('email') + '\n' +
+            'URL: ' + (data.get('url') || '-') + '\n' +
+            'Timeline: ' + (data.get('budget') || '-') + '\n\n' +
+            data.get('message')
+          );
+          status.hidden = false;
+          window.location.href = 'mailto:' + email + '?subject=' + subject + '&body=' + body;
+        });
+      }
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .contact-grid {
+    display: grid;
+    gap: 2rem;
+    align-items: start;
+  }
+  @media (min-width: 900px) {
+    .contact-grid {
+      grid-template-columns: 1.3fr 0.7fr;
+    }
+  }
+  .form-field {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .form-field label {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    padding: 0.65rem 0.85rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background-color: var(--bg-page);
+  }
+  .contact-status {
+    color: var(--accent-primary);
+    font-weight: 600;
+    margin: 0.5rem 0 0;
+  }
+  .contact-sidebar p {
+    margin: 0.25rem 0;
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+  }
+  .contact-sidebar a {
+    color: var(--accent-primary);
+    font-weight: 500;
+  }
+</style>

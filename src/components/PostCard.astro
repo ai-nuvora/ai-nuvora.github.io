@@ -1,0 +1,86 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { Locale } from '../config/site';
+import { localePath } from '../i18n/utils';
+import Icon from './Icon.astro';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+  locale: Locale;
+}
+
+const { post, locale } = Astro.props;
+const href = localePath(locale, `/posts/${post.id}/`);
+---
+<article class="card reveal post-card" data-category={post.data.category} data-type={post.data.type} data-title={post.data.title.toLowerCase()}>
+  <a href={href} class="card__media">
+    <img src={post.data.coverImage} alt={post.data.coverAlt} loading="lazy" width="640" height="360" />
+  </a>
+  <div class="card__body">
+    <div class="post-card__meta">
+      <span class="badge">{post.data.category}</span>
+      <span class="post-card__type">{post.data.type}</span>
+    </div>
+    <h3 class="post-card__title">
+      <a href={href}>{post.data.title}</a>
+    </h3>
+    <p class="post-card__excerpt">{post.data.excerpt}</p>
+    <div class="post-card__footer">
+      <span><Icon name="calendar" size={14} /> {post.data.date}</span>
+      <span><Icon name="clock" size={14} /> {post.data.readTime}</span>
+    </div>
+  </div>
+</article>
+
+<style>
+  .post-card__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .post-card__type {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+  }
+
+  .post-card__title {
+    font-size: 1.15rem;
+    margin-block: 0.15rem 0;
+  }
+
+  .post-card__title a:hover {
+    color: var(--accent-primary);
+  }
+
+  .post-card__excerpt {
+    margin: 0;
+    font-size: 0.925rem;
+    color: var(--text-secondary);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .post-card__footer {
+    margin-block-start: auto;
+    padding-block-start: 0.75rem;
+    border-block-start: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .post-card__footer span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+</style>

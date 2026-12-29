@@ -1,0 +1,559 @@
+---
+import { LANGUAGES, LOCALE_LIST, SITE_CONFIG, type Locale } from '../config/site';
+import { getAlternateLinks, getTranslations, localePath, stripLocalePrefix } from '../i18n/utils';
+import Icon from '../components/Icon.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  locale: Locale;
+  canonicalPath?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  schema?: Record<string, unknown> | Array<Record<string, unknown>>;
+  showReadingProgress?: boolean;
+}
+
+const {
+  title,
+  description = SITE_CONFIG.tagline,
+  locale,
+  canonicalPath = Astro.url.pathname,
+  ogImage = '/images/posts/ai-seo-tools.jpg',
+  ogType = 'website',
+  schema,
+  showReadingProgress = false,
+} = Astro.props;
+
+const lang = LANGUAGES[locale];
+const t = getTranslations(locale);
+const cleanRoute = stripLocalePrefix(canonicalPath);
+const canonicalUrl = `${SITE_CONFIG.siteUrl}${localePath(locale, cleanRoute)}`;
+const alternates = getAlternateLinks(cleanRoute);
+const fullOgImage = ogImage.startsWith('http') ? ogImage : `${SITE_CONFIG.siteUrl}${ogImage}`;
+
+const baseWebSiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE_CONFIG.name,
+  url: SITE_CONFIG.siteUrl,
+  inLanguage: lang.hreflang,
+};
+
+const schemas = Array.isArray(schema) ? [baseWebSiteSchema, ...schema] : schema ? [baseWebSiteSchema, schema] : [baseWebSiteSchema];
+---
+<!doctype html>
+<html lang={lang.code} dir={lang.dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    {alternates.map((alt) => (
+      <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={`${SITE_CONFIG.siteUrl}${localePath('en', cleanRoute)}`} />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={SITE_CONFIG.name} />
+    <meta property="og:image" content={fullOgImage} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={fullOgImage} />
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE_CONFIG.name} RSS`} href="/rss.xml" />
+
+    {SITE_CONFIG.analytics.gscVerification && (
+      <meta name="google-site-verification" content={SITE_CONFIG.analytics.gscVerification} />
+    )}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    {locale === 'hi' && (
+      <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
+    )}
+    {locale === 'ar' && (
+      <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
+    )}
+
+    <script is:inline>
+      (function () {
+        try {
+          const saved = localStorage.getItem('nuvora-theme');
+          if (saved === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    {schemas.map((item) => (
+      <script type="application/ld+json" set:html={JSON.stringify(item)} />
+    ))}
+  </head>
+  <body>
+    {showReadingProgress && <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>}
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href={localePath(locale, '/')} class="brand-link" aria-label={SITE_CONFIG.name}>
+          <img src={SITE_CONFIG.logo.colorFull} alt={SITE_CONFIG.name} class="brand-logo brand-logo--light" height="32" />
+          <img src={SITE_CONFIG.logo.whiteFull} alt={SITE_CONFIG.name} class="brand-logo brand-logo--dark" height="32" />
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <a href={localePath(locale, '/news/')}>{t.nav.news}</a>
+          <a href={localePath(locale, '/guides/')}>{t.nav.guides}</a>
+          <a href={localePath(locale, '/blog/')}>{t.nav.blog}</a>
+          <a href={localePath(locale, '/services/')}>{t.nav.services}</a>
+          <a href={localePath(locale, '/about/')}>{t.nav.about}</a>
+          <a href={localePath(locale, '/contact/')}>{t.nav.contact}</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="lang-switcher">
+            <label for="lang-select" class="sr-only">{t.common.languageLabel}</label>
+            <Icon name="globe" size={16} />
+            <select id="lang-select" aria-label={t.common.languageLabel} onchange="if(this.value) window.location.href=this.value;">
+              {LOCALE_LIST.map((code) => (
+                <option value={localePath(code, cleanRoute)} selected={code === locale}>
+                  {LANGUAGES[code].nativeName}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label={t.common.themeToggle} title={t.common.themeToggle}>
+            <span class="theme-icon-sun"><Icon name="sun" size={18} /></span>
+            <span class="theme-icon-moon"><Icon name="moon" size={18} /></span>
+          </button>
+
+          <a href={localePath(locale, '/services/guest-posts/')} class="btn btn--primary header-cta">
+            {t.nav.publishWithUs}
+          </a>
+
+          <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-open" aria-label={t.common.menuOpen} aria-expanded="false">
+            <Icon name="menu" size={20} />
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <div class="mobile-drawer__head">
+        <span class="eyebrow">{SITE_CONFIG.name}</span>
+        <button type="button" class="icon-btn" id="mobile-menu-close" aria-label={t.common.menuClose}>
+          <Icon name="x" size={20} />
+        </button>
+      </div>
+      <nav class="mobile-drawer__nav">
+        <a href={localePath(locale, '/')}>{t.nav.home}</a>
+        <a href={localePath(locale, '/news/')}>{t.nav.news}</a>
+        <a href={localePath(locale, '/guides/')}>{t.nav.guides}</a>
+        <a href={localePath(locale, '/blog/')}>{t.nav.blog}</a>
+        <a href={localePath(locale, '/services/')}>{t.nav.services}</a>
+        <a href={localePath(locale, '/about/')}>{t.nav.about}</a>
+        <a href={localePath(locale, '/contact/')}>{t.nav.contact}</a>
+        <a href={localePath(locale, '/services/guest-posts/')} class="btn btn--primary">{t.nav.publishWithUs}</a>
+      </nav>
+    </div>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a href={localePath(locale, '/')} class="brand-link">
+            <img src={SITE_CONFIG.logo.colorFull} alt={SITE_CONFIG.name} class="brand-logo brand-logo--light" height="30" />
+            <img src={SITE_CONFIG.logo.whiteFull} alt={SITE_CONFIG.name} class="brand-logo brand-logo--dark" height="30" />
+          </a>
+          <p class="footer-tagline">{t.footer.tagline}</p>
+          <div class="footer-socials">
+            <a href={`mailto:${SITE_CONFIG.contact.email}`} aria-label="Email"><Icon name="mail" size={18} /></a>
+            <a href={SITE_CONFIG.socials.x} target="_blank" rel="noopener noreferrer" aria-label="X"><Icon name="share-2" size={18} /></a>
+            <a href={SITE_CONFIG.socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Icon name="github" size={18} /></a>
+            <a href="/rss.xml" aria-label="RSS"><Icon name="rss" size={18} /></a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">{t.footer.publication}</h3>
+          <ul class="footer-links">
+            <li><a href={localePath(locale, '/news/')}>{t.nav.news}</a></li>
+            <li><a href={localePath(locale, '/guides/')}>{t.nav.guides}</a></li>
+            <li><a href={localePath(locale, '/blog/')}>{t.nav.blog}</a></li>
+            <li><a href={localePath(locale, '/about/')}>{t.nav.about}</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">{t.footer.partnerships}</h3>
+          <ul class="footer-links">
+            <li><a href={localePath(locale, '/services/')}>{t.nav.services}</a></li>
+            <li><a href={localePath(locale, '/services/guest-posts/')}>{t.footer.guestPosts}</a></li>
+            <li><a href={localePath(locale, '/services/link-insertions/')}>{t.footer.linkInsertions}</a></li>
+            <li><a href={localePath(locale, '/services/seo/')}>{t.footer.seoServices}</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">{t.footer.legal}</h3>
+          <ul class="footer-links">
+            <li><a href={localePath(locale, '/editorial-policy/')}>{t.footer.editorialPolicy}</a></li>
+            <li><a href={localePath(locale, '/privacy-policy/')}>{t.footer.privacy}</a></li>
+            <li><a href={localePath(locale, '/terms/')}>{t.footer.terms}</a></li>
+            <li><a href={localePath(locale, '/disclaimer/')}>{t.footer.disclaimer}</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <span>© {new Date().getFullYear()} {SITE_CONFIG.name}. {t.footer.rights}</span>
+        <span>{SITE_CONFIG.contact.email}</span>
+      </div>
+    </footer>
+
+    <div class="mobile-sticky-cta">
+      <a href={`https://wa.me/${SITE_CONFIG.contact.whatsappNumber}`} target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+        <Icon name="message-circle" size={18} />
+        <span>{t.common.whatsappCta}</span>
+      </a>
+    </div>
+
+    <script is:inline>
+      (function () {
+        const themeBtn = document.getElementById('theme-toggle');
+        if (themeBtn) {
+          themeBtn.addEventListener('click', function () {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            if (isDark) {
+              document.documentElement.removeAttribute('data-theme');
+              localStorage.setItem('nuvora-theme', 'light');
+            } else {
+              document.documentElement.setAttribute('data-theme', 'dark');
+              localStorage.setItem('nuvora-theme', 'dark');
+            }
+          });
+        }
+
+        const drawer = document.getElementById('mobile-drawer');
+        const openBtn = document.getElementById('mobile-menu-open');
+        const closeBtn = document.getElementById('mobile-menu-close');
+        if (drawer && openBtn && closeBtn) {
+          openBtn.addEventListener('click', function () {
+            drawer.classList.add('is-open');
+            drawer.setAttribute('aria-hidden', 'false');
+            openBtn.setAttribute('aria-expanded', 'true');
+          });
+          closeBtn.addEventListener('click', function () {
+            drawer.classList.remove('is-open');
+            drawer.setAttribute('aria-hidden', 'true');
+            openBtn.setAttribute('aria-expanded', 'false');
+          });
+        }
+
+        const reveals = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window && reveals.length > 0) {
+          const io = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  io.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.08 }
+          );
+          reveals.forEach(function (el) {
+            io.observe(el);
+          });
+        } else {
+          reveals.forEach(function (el) {
+            el.classList.add('is-visible');
+          });
+        }
+
+        const progress = document.getElementById('reading-progress');
+        if (progress) {
+          window.addEventListener(
+            'scroll',
+            function () {
+              const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+              const ratio = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+              progress.style.transform = 'scaleX(' + ratio + ')';
+            },
+            { passive: true }
+          );
+        }
+      })();
+    </script>
+
+    <style is:global>
+      .site-header {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 60;
+        height: var(--header-height);
+        background-color: color-mix(in srgb, var(--bg-page) 88%, transparent);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-block-end: 1px solid var(--border-subtle);
+      }
+
+      .header-inner {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .brand-link {
+        display: inline-flex;
+        align-items: center;
+        flex-shrink: 0;
+      }
+
+      .brand-logo {
+        height: 30px;
+        width: auto;
+      }
+
+      .brand-logo--dark {
+        display: none;
+      }
+
+      [data-theme='dark'] .brand-logo--light {
+        display: none;
+      }
+
+      [data-theme='dark'] .brand-logo--dark {
+        display: block;
+      }
+
+      .desktop-nav {
+        display: none;
+        align-items: center;
+        gap: 1.5rem;
+        font-size: 0.9375rem;
+        font-weight: 500;
+        color: var(--text-secondary);
+      }
+
+      .desktop-nav a:hover {
+        color: var(--accent-primary);
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+
+      .lang-switcher {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.35rem 0.6rem;
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-sm);
+        background-color: var(--bg-surface);
+        color: var(--text-secondary);
+        font-size: 0.85rem;
+      }
+
+      .lang-switcher select {
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        font-weight: 500;
+        outline: none;
+      }
+
+      .icon-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-subtle);
+        background-color: var(--bg-surface);
+        color: var(--text-secondary);
+        cursor: pointer;
+      }
+
+      .icon-btn:hover {
+        border-color: var(--border-strong);
+        color: var(--text-primary);
+      }
+
+      .theme-icon-sun {
+        display: none;
+      }
+
+      [data-theme='dark'] .theme-icon-sun {
+        display: inline-flex;
+      }
+
+      [data-theme='dark'] .theme-icon-moon {
+        display: none;
+      }
+
+      .header-cta {
+        display: none;
+        padding: 0.55rem 1rem;
+        font-size: 0.875rem;
+      }
+
+      .mobile-drawer {
+        position: fixed;
+        inset: 0;
+        z-index: 80;
+        background-color: var(--bg-page);
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        transform: translateX(100%);
+        transition: transform var(--duration-med) var(--ease-out);
+      }
+
+      [dir='rtl'] .mobile-drawer {
+        transform: translateX(-100%);
+      }
+
+      .mobile-drawer.is-open {
+        transform: translateX(0);
+      }
+
+      .mobile-drawer__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .mobile-drawer__nav {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        font-size: 1.15rem;
+        font-weight: 600;
+      }
+
+      .site-footer {
+        background-color: var(--bg-subtle);
+        border-block-start: 1px solid var(--border-subtle);
+        padding-block: 3.5rem 2rem;
+      }
+
+      .footer-grid {
+        display: grid;
+        gap: 2rem;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      }
+
+      .footer-tagline {
+        color: var(--text-secondary);
+        font-size: 0.925rem;
+        margin-block: 0.85rem 1.25rem;
+        max-width: 30ch;
+      }
+
+      .footer-socials {
+        display: flex;
+        gap: 0.75rem;
+        color: var(--text-secondary);
+      }
+
+      .footer-socials a {
+        display: inline-flex;
+        padding: 0.45rem;
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-sm);
+        background-color: var(--bg-surface);
+      }
+
+      .footer-socials a:hover {
+        color: var(--accent-primary);
+        border-color: var(--accent-primary);
+      }
+
+      .footer-heading {
+        font-size: 0.875rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--text-muted);
+        margin-block-end: 0.9rem;
+      }
+
+      .footer-links {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 0.55rem;
+        font-size: 0.9375rem;
+        color: var(--text-secondary);
+      }
+
+      .footer-links a:hover {
+        color: var(--accent-primary);
+      }
+
+      .footer-bottom {
+        margin-block-start: 2.5rem;
+        padding-block-start: 1.5rem;
+        border-block-start: 1px solid var(--border-subtle);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.75rem;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+      }
+
+      .mobile-sticky-cta {
+        position: fixed;
+        inset-block-end: 1rem;
+        inset-inline-end: 1rem;
+        z-index: 50;
+      }
+
+      @media (min-width: 960px) {
+        .desktop-nav {
+          display: flex;
+        }
+        .header-cta {
+          display: inline-flex;
+        }
+        .mobile-menu-btn {
+          display: none;
+        }
+        .mobile-sticky-cta {
+          display: none;
+        }
+      }
+    </style>
+  </body>
+</html>

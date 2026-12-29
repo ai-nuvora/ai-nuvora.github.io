@@ -1,0 +1,223 @@
+---
+import { getCollection } from 'astro:content';
+import { SITE_CONFIG, type Locale } from '../config/site';
+import { getTranslations } from '../i18n/utils';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import PostCard from '../components/PostCard.astro';
+
+interface Props {
+  locale: Locale;
+  mode: 'all' | 'news' | 'guides';
+}
+
+const { locale, mode } = Astro.props;
+const t = getTranslations(locale);
+const allPosts = (await getCollection('posts')).sort((a, b) => b.data.date.localeCompare(a.data.date));
+
+const filteredByMode =
+  mode === 'news'
+    ? allPosts.filter((p) => p.data.type === 'news')
+    : mode === 'guides'
+      ? allPosts.filter((p) => p.data.type === 'guide')
+      : allPosts;
+
+const categories = Array.from(new Set(filteredByMode.map((p) => p.data.category)));
+
+const pageTitle =
+  mode === 'news'
+    ? `${t.nav.news} | ${SITE_CONFIG.name}`
+    : mode === 'guides'
+      ? `${t.nav.guides} | ${SITE_CONFIG.name}`
+      : `${t.nav.blog} | ${SITE_CONFIG.name}`;
+
+const heading =
+  mode === 'news'
+    ? t.sections.latestNewsTitle
+    : mode === 'guides'
+      ? t.sections.guidesTitle
+      : t.sections.blogTitle;
+
+const subheading =
+  mode === 'news'
+    ? t.sections.latestNewsSub
+    : mode === 'guides'
+      ? t.sections.guidesSub
+      : t.sections.blogSub;
+
+const canonicalPath = mode === 'news' ? '/news/' : mode === 'guides' ? '/guides/' : '/blog/';
+---
+<BaseLayout title={pageTitle} description={subheading} locale={locale} canonicalPath={canonicalPath}>
+  <section class="section">
+    <div class="container">
+      <div class="archive-head">
+        <span class="eyebrow">
+          <Icon name={mode === 'news' ? 'newspaper' : mode === 'guides' ? 'book-open' : 'archive'} size={14} />
+          {mode === 'news' ? t.eyebrows.dailyDispatch : mode === 'guides' ? t.eyebrows.featuredGuides : t.eyebrows.dailyBlog}
+        </span>
+        <h1 class="archive-title">{heading}</h1>
+        <p class="lead">{subheading}</p>
+      </div>
+
+      <div class="archive-controls">
+        <div class="filter-tabs" role="tablist" aria-label="Category filter">
+          <button type="button" class="filter-tab is-active" data-filter="all">{t.filters.all}</button>
+          {categories.map((cat) => (
+            <button type="button" class="filter-tab" data-filter={cat}>{cat}</button>
+          ))}
+        </div>
+
+        <div class="search-box">
+          <Icon name="search" size={16} />
+          <label for="archive-search" class="sr-only">{t.filters.searchPlaceholder}</label>
+          <input id="archive-search" type="search" placeholder={t.filters.searchPlaceholder} />
+        </div>
+      </div>
+
+      <div class="grid grid--3" id="archive-grid">
+        {filteredByMode.map((post) => <PostCard post={post} locale={locale} />)}
+      </div>
+
+      <p class="empty-state" id="archive-empty" hidden>{t.filters.noResults}</p>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const tabs = document.querySelectorAll('.filter-tab');
+      const searchInput = document.getElementById('archive-search');
+      const cards = document.querySelectorAll('#archive-grid .post-card');
+      const empty = document.getElementById('archive-empty');
+
+      let activeCategory = 'all';
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('category')) activeCategory = params.get('category');
+      if (params.get('q') && searchInput) searchInput.value = params.get('q');
+
+      function applyFilters() {
+        const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        let visible = 0;
+
+        tabs.forEach(function (tab) {
+          tab.classList.toggle('is-active', tab.getAttribute('data-filter') === activeCategory);
+        });
+
+        cards.forEach(function (card) {
+          const cat = card.getAttribute('data-category') || '';
+          const title = card.getAttribute('data-title') || '';
+          const matchCat = activeCategory === 'all' || cat === activeCategory;
+          const matchQuery = !q || title.includes(q) || cat.toLowerCase().includes(q);
+          const show = matchCat && matchQuery;
+          card.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+
+        if (empty) empty.hidden = visible > 0;
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeCategory = tab.getAttribute('data-filter') || 'all';
+          const url = new URL(window.location.href);
+          if (activeCategory === 'all') url.searchParams.delete('category');
+          else url.searchParams.set('category', activeCategory);
+          window.history.replaceState({}, '', url);
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', function () {
+          const url = new URL(window.location.href);
+          if (!searchInput.value.trim()) url.searchParams.delete('q');
+          else url.searchParams.set('q', searchInput.value.trim());
+          window.history.replaceState({}, '', url);
+          applyFilters();
+        });
+      }
+
+      applyFilters();
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .archive-head {
+    max-width: 68ch;
+    margin-block-end: 2rem;
+  }
+
+  .archive-title {
+    font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+    margin-block: 0.65rem 0.75rem;
+  }
+
+  .archive-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-block-end: 2rem;
+    padding-block-end: 1.25rem;
+    border-block-end: 1px solid var(--border-subtle);
+  }
+
+  .filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .filter-tab {
+    padding: 0.45rem 0.9rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-surface);
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-out);
+  }
+
+  .filter-tab:hover {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+  }
+
+  .filter-tab.is-active {
+    background-color: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: #ffffff;
+  }
+
+  [data-theme='dark'] .filter-tab.is-active {
+    color: #062825;
+  }
+
+  .search-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.85rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-surface);
+    min-width: min(100%, 280px);
+  }
+
+  .search-box input {
+    border: none;
+    background: transparent;
+    outline: none;
+    width: 100%;
+    font-size: 0.925rem;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-muted);
+  }
+</style>

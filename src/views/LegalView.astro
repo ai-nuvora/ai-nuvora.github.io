@@ -1,0 +1,75 @@
+---
+import { SITE_CONFIG, type Locale } from '../config/site';
+import { getTranslations } from '../i18n/utils';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+
+interface Props {
+  locale: Locale;
+  page: 'editorial-policy' | 'privacy-policy' | 'terms' | 'disclaimer';
+}
+
+const { locale, page } = Astro.props;
+const t = getTranslations(locale);
+
+const contentMap = {
+  'editorial-policy': {
+    title: t.footer.editorialPolicy,
+    path: '/editorial-policy/',
+    summary: 'How Nuvora researches, verifies, updates, and labels editorial and partner content.',
+    sections: [
+      { h: 'Independence & Accuracy', p: 'Every article, guide, and news briefing published on Nuvora is reviewed by our editorial desk for factual accuracy, clear sourcing, and practical utility.' },
+      { h: 'Guest Contributions & Disclosures', p: 'Accepted guest posts and contextual link insertions must meet strict topical relevance and quality standards. Sponsored or partner placements are transparently governed.' },
+      { h: 'Corrections Policy', p: `If you spot an error or outdated pricing detail, email ${SITE_CONFIG.contact.email} and our team will review and update the article promptly.` },
+    ],
+  },
+  'privacy-policy': {
+    title: t.footer.privacy,
+    path: '/privacy-policy/',
+    summary: 'How Nuvora handles browser preferences, contact inquiries, and visitor privacy.',
+    sections: [
+      { h: 'Local Preferences', p: 'Nuvora stores your light/dark theme preference locally in your browser (localStorage). We do not sell personal browsing data.' },
+      { h: 'Contact & Inquiries', p: `Information submitted via our contact form or email (${SITE_CONFIG.contact.email}) is used solely to respond to your editorial or service inquiry.` },
+      { h: 'External Links', p: 'Articles may link to third-party tools and documentation. Please review the privacy policies of external websites you visit.' },
+    ],
+  },
+  terms: {
+    title: t.footer.terms,
+    path: '/terms/',
+    summary: 'Terms governing use of Nuvora content, brand assets, and submitted materials.',
+    sections: [
+      { h: 'Intellectual Property', p: `All original editorial copy, guides, and branding on ${SITE_CONFIG.name} are protected by applicable copyright laws.` },
+      { h: 'Submitted Content', p: 'Contributors submitting guest articles warrant that their work is original, non-infringing, and free of undisclosed AI spam.' },
+      { h: 'Limitation of Liability', p: 'Content is provided for informational purposes without warranty of specific search rankings or commercial outcomes.' },
+    ],
+  },
+  disclaimer: {
+    title: t.footer.disclaimer,
+    path: '/disclaimer/',
+    summary: 'Informational notice, tool evaluation methodology, and partnership transparency.',
+    sections: [
+      { h: 'Informational Purpose', p: 'Guides, software reviews, and SEO checklists reflect our editorial testing and industry best practices at the time of publication.' },
+      { h: 'Partnership Transparency', p: 'Nuvora offers clearly defined editorial partnerships, guest posting, and SEO consulting services. Commercial relationships never compromise factual reporting.' },
+    ],
+  },
+};
+
+const doc = contentMap[page];
+---
+<BaseLayout title={`${doc.title} | ${SITE_CONFIG.name}`} description={doc.summary} locale={locale} canonicalPath={doc.path}>
+  <section class="section">
+    <div class="container container--narrow">
+      <span class="eyebrow"><Icon name="file-text" size={14} /> {t.footer.legal}</span>
+      <h1 style="font-size: clamp(1.9rem, 3.6vw, 2.75rem); margin-block: 0.65rem 0.75rem;">{doc.title}</h1>
+      <p class="lead">{doc.summary}</p>
+      <div class="prose" style="margin-block-start: 2rem;">
+        {doc.sections.map((s) => (
+          <>
+            <h2>{s.h}</h2>
+            <p>{s.p}</p>
+          </>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

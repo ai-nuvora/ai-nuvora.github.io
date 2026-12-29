@@ -1,0 +1,19 @@
+---
+import { getCollection } from "astro:content";
+import type { Locale } from "../../../config/site";
+import PostDetailView from "../../../views/PostDetailView.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("posts");
+  const langs: Locale[] = ["es", "hi", "ar", "fr", "pt"];
+  return langs.flatMap((lang) =>
+    posts.map((post) => ({
+      params: { lang, slug: post.id },
+      props: { post, lang },
+    }))
+  );
+}
+
+const { post, lang } = Astro.props;
+---
+<PostDetailView post={post} locale={lang} />

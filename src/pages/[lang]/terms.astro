@@ -1,0 +1,11 @@
+---
+import type { Locale } from "../../config/site";
+import LegalView from "../../views/LegalView.astro";
+
+export function getStaticPaths() {
+  return ["es", "hi", "ar", "fr", "pt"].map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Locale };
+---
+<LegalView locale={lang} page="terms" />
