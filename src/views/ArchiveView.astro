@@ -1,10 +1,11 @@
 ---
 import { getCollection } from 'astro:content';
 import { SITE_CONFIG, type Locale } from '../config/site';
-import { getTranslations } from '../i18n/utils';
+import { getTranslations, localePath } from '../i18n/utils';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import PostCard from '../components/PostCard.astro';
+import PhotonSpectrumBand from '../components/PhotonSpectrumBand.astro';
 
 interface Props {
   locale: Locale;
@@ -46,11 +47,12 @@ const subheading =
       : t.sections.blogSub;
 
 const canonicalPath = mode === 'news' ? '/news/' : mode === 'guides' ? '/guides/' : '/blog/';
+const featuredArchivePost = filteredByMode[0];
 ---
 <BaseLayout title={pageTitle} description={subheading} locale={locale} canonicalPath={canonicalPath}>
-  <section class="section">
+  <section class="photon-page-hero">
     <div class="container">
-      <div class="archive-head">
+      <div class="archive-head" style="margin-block-end: 0;">
         <span class="eyebrow">
           <Icon name={mode === 'news' ? 'newspaper' : mode === 'guides' ? 'book-open' : 'archive'} size={14} />
           {mode === 'news' ? t.eyebrows.dailyDispatch : mode === 'guides' ? t.eyebrows.featuredGuides : t.eyebrows.dailyBlog}
@@ -59,6 +61,28 @@ const canonicalPath = mode === 'news' ? '/news/' : mode === 'guides' ? '/guides/
         <p class="lead">{subheading}</p>
       </div>
 
+      {featuredArchivePost && (
+        <a
+          href={localePath(locale, `/posts/${featuredArchivePost.id}/`)}
+          class="photon-bento-tile photon-bento-tile--dark"
+          style="margin-block-start: 2rem; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem;"
+        >
+          <div style="max-width: 64ch;">
+            <span class="photon-mono-kicker" style="color: #4bb3fd;">// FEATURED · {featuredArchivePost.data.category}</span>
+            <h2 style="margin: 0.35rem 0 0.4rem; font-size: clamp(1.2rem, 2.2vw, 1.55rem);">{featuredArchivePost.data.title}</h2>
+            <p style="margin: 0; font-size: 0.92rem;">{featuredArchivePost.data.excerpt}</p>
+          </div>
+          <span class="photon-pill-btn photon-pill-btn--white">
+            <span>{t.hero.readArticle}</span>
+            <Icon name="arrow-right" size={15} />
+          </span>
+        </a>
+      )}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
       <div class="archive-controls">
         <div class="filter-tabs" role="tablist" aria-label="Category filter">
           <button type="button" class="filter-tab is-active" data-filter="all">{t.filters.all}</button>
@@ -81,6 +105,8 @@ const canonicalPath = mode === 'news' ? '/news/' : mode === 'guides' ? '/guides/
       <p class="empty-state" id="archive-empty" hidden>{t.filters.noResults}</p>
     </div>
   </section>
+
+  <PhotonSpectrumBand locale={locale} />
 
   <script is:inline>
     (function () {

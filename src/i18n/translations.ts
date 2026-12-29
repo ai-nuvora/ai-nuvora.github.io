@@ -118,10 +118,10 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
       officePartnerships: 'OFFICE & PARTNERSHIPS',
     },
     hero: {
-      headline: 'Independent AI, Software & Search Growth Intelligence.',
+      headline: 'Websites Built to Rank. Ads & Authority Built to Scale.',
       subheadline:
-        'Daily AI tool evaluations, technical SEO playbooks, and high-authority editorial partnerships built for founders, marketers, and modern engineering teams.',
-      ctaPrimary: 'Explore Guides',
+        'Full-stack web development, technical SEO that ranks, Meta & Google Ads, editorial guest posts, and contextual link insertions—powered by Nuvora AI & growth intelligence.',
+      ctaPrimary: 'Explore Services',
       ctaSecondary: 'Work With Us',
       leadStoryLabel: 'Featured Lead Story',
       readArticle: 'Read full story',
@@ -138,8 +138,9 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
       blogTitle: 'Daily Blog & Tool Breakdowns',
       blogSub: 'Practical comparisons, SaaS stacks, and automation workflows published regularly.',
       viewAllBlog: 'Full Archive',
-      servicesTitle: 'Partner With Nuvora',
-      servicesSub: 'Transparent editorial guest posts, contextual link insertions, and technical SEO sprints.',
+      servicesTitle: 'Full-Stack Growth & Digital Marketing Services',
+      servicesSub:
+        'Custom SEO-first web development, technical SEO rankings, Meta & Google Ads, editorial guest posts, and contextual link insertions.',
       workflowTitle: 'How Editorial Partnerships Work',
       workflowSub: 'A straightforward 4-step process with strict quality review and fast turnaround.',
       newsletterTitle: 'Get the Weekly Nuvora Dispatch',
@@ -147,8 +148,9 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
       newsletterPlaceholder: 'you@company.com',
       newsletterButton: 'Subscribe',
       newsletterSuccess: 'Thanks! You are subscribed to the Nuvora Dispatch.',
-      ctaBandTitle: 'Ready to Publish or Scale Organic Traffic?',
-      ctaBandSub: 'Book a guest post placement, contextual niche edit, or technical SEO audit with our editorial desk.',
+      ctaBandTitle: 'Ready to Build, Rank & Scale Traffic?',
+      ctaBandSub:
+        'Launch a high-ranking website, Meta & Google Ads campaign, guest post placement, or technical SEO sprint with Nuvora.',
       ctaBandBtn: 'Start an Inquiry',
     },
     desks: [
@@ -175,10 +177,24 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
       },
       {
         title: 'SEO & Content Strategy',
-        badge: 'Growth',
+        badge: 'Rankings',
         desc: 'Technical SEO audits, topic clusters, domain migration, and search-ready content briefs.',
         href: '/services/seo/',
         cta: 'Explore Services',
+      },
+      {
+        title: 'Web Development & Ranking Sites',
+        badge: 'Engineering',
+        desc: 'Fast, Core-Web-Vitals-tuned Astro & Next.js websites architected from day one to rank on Google & AI search.',
+        href: '/services/web-development/',
+        cta: 'Build & Rank',
+      },
+      {
+        title: 'Meta Ads, Google Ads & Digital Marketing',
+        badge: 'Paid Growth',
+        desc: 'Full-funnel Meta Ads, Google Search & Performance Max campaigns, retargeting, and CRO landing pages.',
+        href: '/services/digital-marketing/',
+        cta: 'Scale Campaigns',
       },
     ],
     workflowSteps: [

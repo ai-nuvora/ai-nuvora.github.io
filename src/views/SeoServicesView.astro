@@ -3,6 +3,7 @@ import { SITE_CONFIG, type Locale } from '../config/site';
 import { getTranslations, localePath } from '../i18n/utils';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import PhotonSpectrumBand from '../components/PhotonSpectrumBand.astro';
 
 interface Props {
   locale: Locale;
@@ -10,50 +11,244 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = getTranslations(locale);
+
+const seoTypes = [
+  {
+    tag: '01 · TECHNICAL SEO',
+    title: 'Technical SEO & Core Web Vitals',
+    desc: 'Crawlability, LCP/INP/CLS speed optimization, canonical tags, hreflang, XML sitemaps, and 301 redirect architecture.',
+    href: '/contact/?service=seo',
+    accent: 'violet',
+  },
+  {
+    tag: '02 · ON-PAGE & CONTENT',
+    title: 'On-Page SEO & Topic Clusters',
+    desc: 'Search-intent keyword mapping, H1–H3 semantic hierarchy, internal linking blueprints, and E-E-A-T content briefs.',
+    href: '/contact/?service=seo',
+    accent: 'teal',
+  },
+  {
+    tag: '03 · OFF-PAGE AUTHORITY',
+    title: 'Off-Page SEO & Link Building',
+    desc: 'High-trust $300 editorial guest posts and $200 contextual niche edits across our multi-niche publisher network.',
+    href: '/services/guest-posts/',
+    accent: 'peach',
+  },
+  {
+    tag: '04 · LOCAL SEO',
+    title: 'Local SEO & Google Maps Pack',
+    desc: 'Google Business Profile optimization, local NAP citations, city/service landing pages, and LocalBusiness schema.',
+    href: '/contact/?service=seo',
+    accent: 'forest',
+  },
+  {
+    tag: '05 · E-COMMERCE SEO',
+    title: 'E-Commerce & Shopify SEO',
+    desc: 'Product & collection page optimization, faceted navigation crawl control, Product/Review schema, and CRO.',
+    href: '/contact/?service=seo',
+    accent: 'blue',
+  },
+  {
+    tag: '06 · AI SEARCH (GEO)',
+    title: 'GEO & AI Answer Engine SEO',
+    desc: 'Entity clarity, answer-first passages, comparison tables, and llms.txt built for Google AI Overviews, ChatGPT & Perplexity.',
+    href: '/contact/?service=seo',
+    accent: 'dark',
+  },
+];
+
+const deliverables = [
+  { step: '01', title: 'Full Crawl & Index Audit', desc: 'Fix broken links, redirect chains, duplicate canonicals, robots.txt blocks, and Core Web Vitals bottlenecks.' },
+  { step: '02', title: 'Topical Cluster Roadmap', desc: 'Keyword-clustered pillar pages and supporting guides mapped to buyer intent and search volume.' },
+  { step: '03', title: 'Entity & AI Overview Schema', desc: 'JSON-LD Organization, Article, FAQ, and Service schemas formatted for Google SERPs and LLM citations.' },
+  { step: '04', title: 'Off-Page Authority Pairing', desc: 'Combine on-page fixes with $300 editorial guest posts and $200 contextual niche edits for faster rankings.' },
+];
+
+const faqs = [
+  { q: 'Which type of SEO does my business need first?', a: 'New or slow sites start with Technical SEO; service businesses add Local SEO; SaaS & B2B brands pair Content Clusters + Off-Page Link Building + GEO.' },
+  { q: 'How long does an SEO audit and implementation sprint take?', a: 'Technical audits are delivered within 5–7 business days under NDA, with prioritized fixes ready for immediate deployment.' },
+  { q: 'Do you optimize for AI Overviews, ChatGPT, and Perplexity?', a: 'Yes. Every SEO sprint includes GEO (Generative Engine Optimization): answer-first formatting, structured tables, and llms.txt.' },
+  { q: 'Can we bundle Technical SEO with Guest Posts and Link Insertions?', a: 'Yes—most clients pair a technical audit with $300 guest posts and $200 niche edits for compounding authority.' },
+];
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'SEO Services: Technical, On-Page, Local, E-Commerce & GEO',
+  provider: { '@type': 'Organization', name: SITE_CONFIG.name, url: SITE_CONFIG.siteUrl },
+  description: 'Full-spectrum SEO services: Technical SEO, On-Page Content Clusters, Off-Page Link Building, Local SEO, E-Commerce SEO, and AI Search GEO.',
+  areaServed: 'Global',
+};
 ---
 <BaseLayout
-  title={`${t.footer.seoServices} | ${SITE_CONFIG.name}`}
-  description="Technical SEO audits, topic clusters, content brief systems, and custom-domain migration services."
+  title={`SEO Services: Technical, Local, E-Commerce & GEO | ${SITE_CONFIG.name}`}
+  description="Full-spectrum SEO services: Technical SEO audits, On-Page clusters, Local SEO, E-Commerce SEO, AI Search GEO, and $200–$300 authority link building."
   locale={locale}
   canonicalPath="/services/seo/"
+  schema={serviceSchema}
 >
-  <section class="section">
-    <div class="container container--narrow">
-      <span class="eyebrow"><Icon name="trending-up" size={14} /> {t.eyebrows.services}</span>
-      <h1 style="font-size: clamp(1.9rem, 3.6vw, 2.75rem); margin-block: 0.65rem 0.75rem;">
-        {t.footer.seoServices} &amp; Content Strategy
-      </h1>
-      <p class="lead">
-        Data-backed technical SEO audits, topical authority mapping, and clean domain migration engineered for Google Search and AI answer engines.
-      </p>
-
-      <div class="grid grid--2" style="margin-block: 2rem;">
-        <div class="card"><div class="card__body">
-          <span class="badge">Technical</span>
-          <h3>Technical SEO Audits</h3>
-          <p style="color:var(--text-secondary); margin:0;">Crawlability, Core Web Vitals, canonicals, hreflang, XML sitemaps, and JSON-LD structured data.</p>
-        </div></div>
-        <div class="card"><div class="card__body">
-          <span class="badge">Authority</span>
-          <h3>Topic Clusters &amp; Briefs</h3>
-          <p style="color:var(--text-secondary); margin:0;">Search-intent keyword clustering, internal linking blueprints, and editor-ready content briefs.</p>
-        </div></div>
-        <div class="card"><div class="card__body">
-          <span class="badge">AI Search</span>
-          <h3>GEO &amp; AI Citability</h3>
-          <p style="color:var(--text-secondary); margin:0;">Answer-first formatting, entity clarity, and structured tables built for AI Overviews &amp; Perplexity.</p>
-        </div></div>
-        <div class="card"><div class="card__body">
-          <span class="badge">Migration</span>
-          <h3>Domain Cutover &amp; 301s</h3>
-          <p style="color:var(--text-secondary); margin:0;">Zero-traffic-loss staging-to-production domain cutovers, 301 redirect maps, and GSC setup.</p>
-        </div></div>
+  <section class="photon-page-hero">
+    <div class="container">
+      <div style="max-width: 74ch;">
+        <span class="eyebrow"><Icon name="trending-up" size={14} /> {t.eyebrows.services}</span>
+        <h1>Full-Spectrum SEO &amp; AI Search Rankings</h1>
+        <p class="lead">
+          From Technical SEO and Core Web Vitals to Local, E-Commerce, Off-Page Link Building, and AI Answer Engine (GEO) optimization—engineered to rank and convert.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.85rem; margin-block-start: 1.5rem;">
+          <a href={`${localePath(locale, '/contact/')}?service=seo`} class="photon-pill-btn photon-pill-btn--white">
+            <span>Book an SEO Audit</span>
+            <Icon name="arrow-right" size={16} />
+          </a>
+          <a href={localePath(locale, '/services/guest-posts/')} class="btn btn--outline">
+            <span>Guest Posts ($300)</span>
+          </a>
+          <a href={localePath(locale, '/services/link-insertions/')} class="btn btn--outline">
+            <span>Link Insertions ($200)</span>
+          </a>
+        </div>
       </div>
-
-      <a href={localePath(locale, '/contact/')} class="btn btn--primary">
-        Book an SEO Consultation
-        <Icon name="arrow-right" size={16} />
-      </a>
     </div>
   </section>
+
+  <!-- 6 Types of SEO We Execute -->
+  <section class="section">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <span class="photon-mono-kicker" style="color: var(--accent-primary);">// SPECIALIZED SEO DISCIPLINES</span>
+          <h2 class="section__title" style="margin-top: 0.35rem;">All Types of SEO We Execute</h2>
+          <p class="section__sub">Click any SEO discipline below to explore or request a tailored sprint for your domain.</p>
+        </div>
+      </div>
+      <div class="grid grid--3">
+        {seoTypes.map((st) => (
+          <a href={localePath(locale, st.href)} class={`photon-bento-tile photon-bento-tile--${st.accent} reveal`}>
+            <span class="photon-mono-kicker">// {st.tag}</span>
+            <h3>{st.title}</h3>
+            <p>{st.desc}</p>
+            <span class="photon-bento-tile__cta">Explore Scope <Icon name="arrow-right" size={14} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive SEO Readiness Self-Check (Engagement) -->
+  <section class="section" style="padding-block-start: 0;">
+    <div class="container">
+      <div class="ploy-demo-box reveal">
+        <span class="photon-mono-kicker" style="color: #4bb3fd;">// INTERACTIVE SEO CHECKLIST</span>
+        <h2 style="color: #ffffff; margin: 0.35rem 0 0.25rem; font-size: clamp(1.45rem, 2.5vw, 1.9rem);">
+          Check Your Site's Ranking Readiness
+        </h2>
+        <p style="color: #a1a1aa; margin: 0 0 1.25rem;">
+          Toggle what your website already has—we'll show your readiness score and the fastest next win.
+        </p>
+        <div class="grid grid--2" style="gap: 0.75rem; margin-block-end: 1.25rem;">
+          <label class="seo-check-pill"><input type="checkbox" class="seo-chk" checked /> <span>Clean Canonical &amp; XML Sitemap</span></label>
+          <label class="seo-check-pill"><input type="checkbox" class="seo-chk" /> <span>90+ Mobile Core Web Vitals</span></label>
+          <label class="seo-check-pill"><input type="checkbox" class="seo-chk" /> <span>JSON-LD Schema &amp; llms.txt</span></label>
+          <label class="seo-check-pill"><input type="checkbox" class="seo-chk" /> <span>Monthly Authority Backlinks</span></label>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.12);">
+          <div>
+            <strong id="seo-score-label" style="color: #4ade80; font-size: 1.15rem;">Readiness: 25% — Needs Speed, Schema &amp; Authority</strong>
+          </div>
+          <a href={`${localePath(locale, '/contact/')}?service=seo`} class="photon-pill-btn photon-pill-btn--white">
+            <span>Fix My SEO Gaps</span>
+            <Icon name="arrow-right" size={16} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background: #000000; color: #ffffff;">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <span class="photon-mono-kicker" style="color: #4bb3fd;">// SPRINT DELIVERABLES</span>
+          <h2 class="section__title" style="color: #ffffff; margin-top: 0.35rem;">What Every SEO Engagement Includes</h2>
+        </div>
+      </div>
+      <div class="grid grid--4">
+        {deliverables.map((d) => (
+          <a href={`${localePath(locale, '/contact/')}?service=seo`} class="photon-bento-tile photon-bento-tile--dark reveal">
+            <span class="photon-mono-kicker" style="color: #4bb3fd;">{d.step}</span>
+            <h3 style="margin: 0.25rem 0 0; font-size: 1.1rem;">{d.title}</h3>
+            <p style="margin: 0; font-size: 0.88rem;">{d.desc}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--subtle">
+    <div class="container container--narrow">
+      <span class="photon-mono-kicker" style="color: var(--accent-primary);">// FAQ</span>
+      <h2 class="section__title" style="margin-block: 0.35rem 1.5rem;">SEO &amp; Ranking Questions</h2>
+      <div class="faq-list">
+        {faqs.map((f) => (
+          <details class="faq-item">
+            <summary>
+              <span>{f.q}</span>
+              <Icon name="chevron-down" size={18} />
+            </summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <PhotonSpectrumBand
+    locale={locale}
+    title="Ready to Rank Higher on Google & AI Search?"
+    subtitle="Send your domain for a prioritized technical SEO roadmap and authority plan."
+    primaryHref={`${localePath(locale, '/contact/')}?service=seo`}
+    primaryLabel="Book SEO Audit"
+    secondaryHref={localePath(locale, '/services/')}
+    secondaryLabel="View All Services"
+  />
+
+  <script is:inline>
+    (function () {
+      const checks = document.querySelectorAll('.seo-chk');
+      const label = document.getElementById('seo-score-label');
+      function updateScore() {
+        let count = 0;
+        checks.forEach(function (c) { if (c.checked) count++; });
+        const pct = Math.round((count / checks.length) * 100);
+        if (!label) return;
+        if (pct === 100) {
+          label.textContent = 'Readiness: 100% — Ready to Scale With Guest Posts ($300) & Niche Edits ($200)';
+        } else {
+          label.textContent = 'Readiness: ' + pct + '% — Recommended: Technical Audit + Authority Links';
+        }
+      }
+      checks.forEach(function (c) { c.addEventListener('change', updateScore); });
+      updateScore();
+    })();
+  </script>
 </BaseLayout>
+
+<style>
+  .seo-check-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.75rem 1rem;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #e4e4e7;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .seo-check-pill input {
+    accent-color: #2294ff;
+    width: 17px;
+    height: 17px;
+  }
+</style>

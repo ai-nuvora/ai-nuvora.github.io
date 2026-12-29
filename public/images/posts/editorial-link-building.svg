@@ -14,7 +14,7 @@
   <rect x="88" y="88" width="1024" height="499" rx="20" fill="#ffffff" stroke="#e2dfd6" stroke-width="2"/>
   <rect x="136" y="140" width="120" height="8" rx="4" fill="#0f766e"/>
   <rect x="136" y="164" width="72" height="6" rx="3" fill="#b45309" opacity="0.5"/>
-  <!-- Authority Hub & Spoke Graph -->
+  <!-- Authority Hub &amp; Spoke Graph -->
   <line x1="760" y1="210" x2="880" y2="305" stroke="#0f766e" stroke-width="2.5" opacity="0.45"/>
   <line x1="1000" y1="215" x2="880" y2="305" stroke="#0f766e" stroke-width="2.5" opacity="0.45"/>
   <line x1="745" y1="395" x2="880" y2="305" stroke="#b45309" stroke-width="2.5" opacity="0.45"/>

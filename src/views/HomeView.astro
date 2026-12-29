@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import { SITE_CONFIG, type Locale } from '../config/site';
+import { PARTNER_SITES, PLACEMENT_PRICING } from '../config/network';
 import { getTranslations, localePath } from '../i18n/utils';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
@@ -14,12 +15,12 @@ const { locale } = Astro.props;
 const t = getTranslations(locale);
 const allPosts = (await getCollection('posts')).sort((a, b) => b.data.date.localeCompare(a.data.date));
 
-const deskIcons = ['sparkles', 'layers', 'trending-up', 'briefcase', 'newspaper'] as const;
-const deskAccents = ['#0f766e', '#3b82f6', '#ec4899', '#f97316', '#8b5cf6'] as const;
 const leadPost = allPosts.find((p) => p.data.featured) ?? allPosts[0];
 const newsPosts = allPosts.filter((p) => p.data.type === 'news').slice(0, 3);
 const guidePosts = allPosts.filter((p) => p.data.type === 'guide').slice(0, 3);
 const blogPosts = allPosts.filter((p) => p.data.type === 'blog').slice(0, 3);
+
+const deskIcons = ['sparkles', 'trending-up', 'layers', 'briefcase', 'newspaper'] as const;
 
 const orgSchema = {
   '@context': 'https://schema.org',
@@ -27,11 +28,37 @@ const orgSchema = {
   name: SITE_CONFIG.name,
   url: SITE_CONFIG.siteUrl,
   logo: `${SITE_CONFIG.siteUrl}${SITE_CONFIG.logo.iconColor}`,
-  sameAs: [SITE_CONFIG.socials.x, SITE_CONFIG.socials.linkedin, SITE_CONFIG.socials.github],
+  sameAs: [
+    SITE_CONFIG.socials.instagram,
+    SITE_CONFIG.socials.linkedin,
+    SITE_CONFIG.socials.facebook,
+    SITE_CONFIG.socials.pinterest,
+    SITE_CONFIG.socials.x,
+  ],
   contactPoint: {
     '@type': 'ContactPoint',
     email: SITE_CONFIG.contact.email,
     contactType: 'editorial',
+  },
+};
+
+const serviceCatalogSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: `${SITE_CONFIG.name} Growth & Engineering`,
+  url: `${SITE_CONFIG.siteUrl}/services/`,
+  description: SITE_CONFIG.tagline,
+  areaServed: 'Global',
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Nuvora Services',
+    itemListElement: [
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Web Development Built to Rank (NDA + 100/100 CWV)' } },
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Technical, Local, E-Commerce & AI Search (GEO) SEO' } },
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Meta Ads, Google Ads & CRO Landing Pages' } },
+      { '@type': 'Offer', price: '300', priceCurrency: 'USD', itemOffered: { '@type': 'Service', name: 'Editorial Guest Posting' } },
+      { '@type': 'Offer', price: '200', priceCurrency: 'USD', itemOffered: { '@type': 'Service', name: 'Contextual Link Insertions (Niche Edits)' } },
+    ],
   },
 };
 ---
@@ -40,101 +67,295 @@ const orgSchema = {
   description={SITE_CONFIG.tagline}
   locale={locale}
   canonicalPath="/"
-  schema={orgSchema}
+  schema={[orgSchema, serviceCatalogSchema]}
 >
-  {SITE_CONFIG.announcementTicker.enabled && leadPost && (
-    <div class="dispatch-bar">
-      <div class="container dispatch-bar__inner">
-        <span class="badge">
+  <!-- 1. Photon-Inspired Pure Black Hero -->
+  <section class="photon-hero">
+    <div class="photon-hero__glow" aria-hidden="true"></div>
+    <canvas id="hero-snow" class="photon-hero__canvas" aria-hidden="true"></canvas>
+    <div class="container photon-hero__inner">
+      {leadPost && (
+        <a href={localePath(locale, `/posts/${leadPost.id}/`)} class="photon-dispatch-pill reveal is-visible">
           <span class="live-dot" aria-hidden="true"></span>
-          {t.eyebrows.dailyDispatch}
-        </span>
-        <a href={localePath(locale, `/posts/${leadPost.id}/`)} class="dispatch-bar__link">
-          {leadPost.data.title}
+          <span class="photon-dispatch-pill__badge">{t.eyebrows.dailyDispatch}</span>
+          <span class="photon-dispatch-pill__text">{leadPost.data.title}</span>
           <Icon name="arrow-right" size={14} />
         </a>
-      </div>
-    </div>
-  )}
-
-  <section class="hero-section">
-    <div class="hero-mesh" aria-hidden="true"></div>
-    <canvas id="hero-snow" class="hero-snow" aria-hidden="true"></canvas>
-    <div class="container hero-grid">
-      <div class="hero-copy reveal is-visible">
-        <span class="eyebrow">
-          <Icon name="sparkles" size={14} />
-          {t.eyebrows.officePartnerships}
-        </span>
-        <h1 class="hero-title">{t.hero.headline}</h1>
-        <p class="lead hero-sub">{t.hero.subheadline}</p>
-
-        <!-- Lovable-inspired Floating Discovery Box -->
-        <form class="hero-prompt-box" action={localePath(locale, '/blog/')} method="get" role="search">
-          <div class="hero-prompt-box__row">
-            <Icon name="search" size={18} />
-            <label for="hero-search-input" class="sr-only">{t.filters.searchPlaceholder}</label>
-            <input
-              id="hero-search-input"
-              name="q"
-              type="search"
-              placeholder="Ask or search AI tools, SEO audits, link building..."
-              autocomplete="off"
-            />
-            <button type="submit" class="hero-prompt-box__submit" aria-label={t.filters.searchPlaceholder}>
-              <Icon name="arrow-right" size={16} />
-            </button>
-          </div>
-          <div class="hero-prompt-box__chips">
-            <a href={`${localePath(locale, '/blog/')}?category=${encodeURIComponent('AI Tools')}`} class="prompt-chip">AI Tools</a>
-            <a href={`${localePath(locale, '/blog/')}?category=${encodeURIComponent('SEO & Growth')}`} class="prompt-chip">SEO &amp; Growth</a>
-            <a href={`${localePath(locale, '/blog/')}?category=${encodeURIComponent('Automation')}`} class="prompt-chip">Automation</a>
-            <a href={localePath(locale, '/services/guest-posts/')} class="prompt-chip">Guest Posts</a>
-          </div>
-        </form>
-
-        <div class="hero-actions">
-          <a href={localePath(locale, '/guides/')} class="btn btn--primary">
-            {t.hero.ctaPrimary}
-            <Icon name="arrow-right" size={16} />
-          </a>
-          <a href={localePath(locale, '/services/')} class="btn btn--outline">
-            {t.hero.ctaSecondary}
-          </a>
-        </div>
-        <div class="hero-trust" aria-label="Editorial standards">
-          <span><Icon name="globe" size={14} /> 6 Languages</span>
-          <span><Icon name="layers" size={14} /> 5 Coverage Desks</span>
-          <span><Icon name="shield-check" size={14} /> E-E-A-T Verified</span>
-        </div>
-      </div>
-
-      {leadPost && (
-        <article class="card hero-lead reveal is-visible">
-          <a href={localePath(locale, `/posts/${leadPost.id}/`)} class="card__media">
-            <img src={leadPost.data.coverImage} alt={leadPost.data.coverAlt} width="800" height="450" />
-          </a>
-          <div class="card__body">
-            <div class="hero-lead__top">
-              <span class="badge badge--amber">{t.hero.leadStoryLabel}</span>
-              <span class="hero-lead__date">{leadPost.data.date}</span>
-            </div>
-            <h2 class="hero-lead__title">
-              <a href={localePath(locale, `/posts/${leadPost.id}/`)}>{leadPost.data.title}</a>
-            </h2>
-            <p class="hero-lead__excerpt">{leadPost.data.excerpt}</p>
-            <a href={localePath(locale, `/posts/${leadPost.id}/`)} class="hero-lead__cta">
-              {t.hero.readArticle}
-              <Icon name="arrow-right" size={15} />
-            </a>
-          </div>
-        </article>
       )}
+
+      <h1 class="photon-hero__title reveal is-visible">{t.hero.headline}</h1>
+
+      <p class="photon-hero__sub reveal is-visible">
+        {t.hero.subheadline}
+        <span class="photon-inline-desks">
+          {t.desks.map((desk, idx) => (
+            <a
+              href={`${localePath(locale, '/blog/')}?category=${encodeURIComponent(desk.category)}`}
+              class="photon-desk-chip"
+            >
+              <Icon name={deskIcons[idx % deskIcons.length]} size={13} />
+              <span>{desk.title}</span>
+            </a>
+          ))}
+        </span>
+      </p>
+
+      <div class="photon-hero__actions reveal is-visible">
+        <a href={localePath(locale, '/services/')} class="photon-btn photon-btn--white">
+          <span>{t.hero.ctaPrimary}</span>
+          <Icon name="arrow-right" size={16} />
+        </a>
+        <div class="photon-copy-pill">
+          <span class="photon-copy-pill__label">{t.hero.ctaSecondary}: {SITE_CONFIG.contact.email}</span>
+          <button
+            type="button"
+            class="photon-copy-pill__btn"
+            id="copy-brief-btn"
+            data-copy-text={SITE_CONFIG.contact.email}
+          >
+            Copy
+          </button>
+        </div>
+      </div>
+
+      <div class="photon-hero__trust reveal is-visible">
+        <span><strong>24h</strong> Editorial SLA</span>
+        <span class="photon-sep" aria-hidden="true">&middot;</span>
+        <span><strong>6</strong> Native Languages</span>
+        <span class="photon-sep" aria-hidden="true">&middot;</span>
+        <span><strong>E-E-A-T</strong> Verified</span>
+        <span class="photon-sep" aria-hidden="true">&middot;</span>
+        <a href={localePath(locale, '/editorial-policy/')}>Editorial Policy</a>
+      </div>
     </div>
   </section>
 
-  <!-- Latest News Strip -->
-  <section class="section section--subtle">
+  <!-- 2. Dark Glassmorphic Engine & Interactive Playbook Showcase -->
+  <section class="photon-showcase-band">
+    <div class="container">
+      <div class="photon-glass-card reveal">
+        <div class="photon-glass-card__top-glow" aria-hidden="true"></div>
+        <div class="photon-glass-grid">
+          <!-- Left: Interactive Code / Playbook Editor -->
+          <div class="photon-editor-col">
+            <div class="photon-editor-col__head">
+              <span class="photon-mono-label">//NUVORA INTELLIGENCE</span>
+              <h2>Built for AI Search, SEO &amp; Modern Growth Teams</h2>
+              <p>
+                Structured playbooks, verified tool benchmarks, and contextual editorial placements engineered for both Google SERPs and LLM answer engines.
+              </p>
+            </div>
+
+            <div class="photon-code-window">
+              <div class="photon-code-window__bar">
+                <div class="photon-code-window__dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="photon-code-tabs" role="tablist" aria-label="Nuvora playbook snippets">
+                  <button type="button" class="photon-code-tab is-active" data-snippet="ai-search" role="tab" aria-selected="true">ai-search.ts</button>
+                  <button type="button" class="photon-code-tab" data-snippet="link-authority" role="tab" aria-selected="false">authority.ts</button>
+                  <button type="button" class="photon-code-tab" data-snippet="automation" role="tab" aria-selected="false">pipeline.ts</button>
+                </div>
+                <button type="button" class="photon-code-copy" id="copy-code-btn">Copy</button>
+              </div>
+              <pre class="photon-code-pre"><code id="photon-code-content">import &#123; nuvora &#125; from '@nuvora/editorial';
+
+export const dispatch = await nuvora.publish(&#123;
+  desk: ['AI Tools', 'SEO &amp; Growth'],
+  locales: ['en', 'es', 'hi', 'ar', 'fr', 'pt'],
+  verification: 'E-E-A-T + SERP Grounded',
+  citationTarget: ['Google AI Overviews', 'Perplexity'],
+  slaHours: 24,
+&#125;);</code></pre>
+              <div class="photon-code-window__foot">
+                <a href={localePath(locale, '/blog/')} class="photon-mini-link">
+                  Explore Archive <Icon name="arrow-right" size={13} />
+                </a>
+                <a href={localePath(locale, '/services/')} class="photon-run-pill">
+                  Start Partnership
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: 2x2 Dark Capability Grid -->
+          <div class="photon-cap-col">
+            <h3 class="photon-cap-col__heading">
+              Human-edited intelligence for search &amp; AI-native distribution
+            </h3>
+            <div class="photon-cap-grid">
+              <a href={`${localePath(locale, '/blog/')}?category=${encodeURIComponent('AI Tools')}`} class="photon-cap-tile">
+                <span class="photon-cap-tile__icon"><Icon name="sparkles" size={18} /></span>
+                <h4>AI Tool Benchmarks</h4>
+                <p>Hands-on evaluations of coding copilots, agents, and research stacks.</p>
+              </a>
+              <a href={localePath(locale, '/services/seo/')} class="photon-cap-tile">
+                <span class="photon-cap-tile__icon"><Icon name="trending-up" size={18} /></span>
+                <h4>Technical SEO &amp; Schema</h4>
+                <p>Canonical mapping, hreflang matrices, and LLM-ready semantic markup.</p>
+              </a>
+              <a href={localePath(locale, '/services/link-insertions/')} class="photon-cap-tile">
+                <span class="photon-cap-tile__icon"><Icon name="layers" size={18} /></span>
+                <h4>Contextual Link Authority</h4>
+                <p>Editorial-approved niche placements inside indexed, high-trust guides.</p>
+              </a>
+              <a href={localePath(locale, '/about/')} class="photon-cap-tile">
+                <span class="photon-cap-tile__icon"><Icon name="globe" size={18} /></span>
+                <h4>6-Language Publishing</h4>
+                <p>Native EN, ES, HI, AR (RTL), FR, and PT editions out of the box.</p>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Sky-Blue Full-Bleed Transition Banner ("Meet Nuvora 2.0" / Lead Story) -->
+  {leadPost && (
+    <section class="photon-sky-banner">
+      <div class="container photon-sky-banner__inner">
+        <h2 class="photon-sky-banner__title reveal">Meet Nuvora 2.0</h2>
+        <p class="photon-sky-banner__sub reveal">
+          {leadPost.data.title} &mdash; {leadPost.data.excerpt}
+        </p>
+        <div class="photon-sky-banner__actions reveal">
+          <a href={localePath(locale, `/posts/${leadPost.id}/`)} class="photon-double-ring-btn">
+            <span>{t.hero.readArticle}</span>
+          </a>
+          <a href={localePath(locale, '/guides/')} class="photon-sky-link">
+            {t.sections.viewAllGuides} &rsaquo;
+          </a>
+        </div>
+
+        <!-- macOS-style Window Mockup -->
+        <div class="photon-macos-window reveal">
+          <div class="photon-macos-window__bar">
+            <div class="photon-code-window__dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="photon-macos-window__title">Nuvora Editorial Desk &mdash; {leadPost.data.category}</span>
+            <span class="photon-macos-window__badge">{leadPost.data.date}</span>
+          </div>
+          <a href={localePath(locale, `/posts/${leadPost.id}/`)} class="photon-macos-window__body">
+            <img src={leadPost.data.coverImage} alt={leadPost.data.coverAlt} width="1000" height="520" loading="lazy" />
+            <div class="photon-macos-window__overlay">
+              <span class="glass-pill">{t.hero.leadStoryLabel}</span>
+              <h3>{leadPost.data.title}</h3>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 4. Asymmetric Color-Coded Bento Grid ("Built for growth teams at every scale") -->
+  <section class="photon-light-section">
+    <div class="container">
+      <div class="photon-section-header reveal">
+        <h2>Built for growth teams at every scale</h2>
+        <p>Five specialized editorial desks and transparent partnership workflows designed for compounding organic authority.</p>
+      </div>
+
+      <div class="photon-bento-grid">
+        <a href={localePath(locale, '/about/')} class="photon-bento-card photon-bento-card--white reveal">
+          <span class="photon-mono-tag">//GLOBAL REACH</span>
+          <div class="photon-bento-stat">6</div>
+          <h3>Native Locales</h3>
+          <p>EN, ES, HI, AR (RTL), FR &amp; PT with full hreflang and localized metadata.</p>
+        </a>
+
+        <a href={`${localePath(locale, '/blog/')}?category=${encodeURIComponent('AI Tools')}`} class="photon-bento-card photon-bento-card--peach reveal">
+          <span class="photon-mono-tag">//DESK 01</span>
+          <h3>AI Tools &amp; Copilots</h3>
+          <p>Hands-on testing of agents, coding assistants, and research workflows in production.</p>
+        </a>
+
+        <a href={localePath(locale, '/services/seo/')} class="photon-bento-card photon-bento-card--forest reveal">
+          <span class="photon-mono-tag">//SEO &amp; CITABILITY</span>
+          <div class="photon-bento-stat">100%</div>
+          <h3>Human-Reviewed</h3>
+          <p>24h editorial SLA with E-E-A-T verification for Google &amp; AI answer engines.</p>
+        </a>
+
+        <a href={localePath(locale, '/blog/')} class="photon-bento-card photon-bento-card--magenta reveal">
+          <span class="photon-mono-tag">//EDITORIAL ARCHIVE</span>
+          <div class="photon-bento-stat">{allPosts.length}+</div>
+          <h3>Published Playbooks</h3>
+          <p>In-depth guides, SaaS comparisons, and daily search intelligence briefings.</p>
+        </a>
+
+        <a href={`${localePath(locale, '/blog/')}?category=${encodeURIComponent('Automation')}`} class="photon-bento-card photon-bento-card--mint reveal">
+          <span class="photon-mono-tag">//DESK 04</span>
+          <h3>Automation Pipelines</h3>
+          <p>Repeatable workflows connecting APIs, LLMs, and content publishing systems.</p>
+        </a>
+
+        <a href={`${localePath(locale, '/blog/')}?category=${encodeURIComponent('SaaS & Software')}`} class="photon-bento-card photon-bento-card--blue reveal">
+          <span class="photon-mono-tag">//DESK 03</span>
+          <h3>SaaS &amp; Software</h3>
+          <p>Lean productivity stacks and transparent vendor breakdowns for modern teams.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Infrastructure & AI Search Bento ("First-class for the AI search era.") -->
+  <section class="photon-light-section photon-light-section--tight-top">
+    <div class="container">
+      <div class="photon-section-header reveal">
+        <h2>First-class for the AI search era.</h2>
+        <p>Engineered from the ground up for structured citation, fast indexing, and multi-language reach.</p>
+      </div>
+
+      <div class="photon-infra-grid">
+        <div class="photon-infra-card photon-infra-card--violet reveal">
+          <span class="photon-mono-tag photon-mono-tag--light">//CITATION VELOCITY</span>
+          <h3>Structured for instant AI &amp; SERP indexing</h3>
+          <div class="photon-latency-bars">
+            <div class="photon-bar-row">
+              <span>Nuvora Briefs</span>
+              <div class="photon-bar-track"><div class="photon-bar-fill photon-bar-fill--fast">24h SLA</div></div>
+            </div>
+            <div class="photon-bar-row">
+              <span>Traditional PR</span>
+              <div class="photon-bar-track"><div class="photon-bar-fill photon-bar-fill--mid">7&ndash;14 days</div></div>
+            </div>
+            <div class="photon-bar-row">
+              <span>Generic Content</span>
+              <div class="photon-bar-track"><div class="photon-bar-fill photon-bar-fill--slow">Unindexed</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="photon-infra-card photon-infra-card--teal reveal">
+          <span class="photon-mono-tag photon-mono-tag--light">//ADAPTIVE SCHEMA</span>
+          <h3>Multi-locale &amp; LLM-ready output</h3>
+          <div class="photon-schema-preview">
+            <code>&#123; "@type": "Article", "inLanguage": "{locale}", "eeatVerified": true &#125;</code>
+            <div class="photon-schema-pills">
+              <span>hreflang</span>
+              <span>JSON-LD</span>
+              <span>RSS</span>
+              <span>llms.txt</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="photon-infra-card photon-infra-card--royal reveal">
+          <span class="photon-mono-tag photon-mono-tag--light">//SCALE</span>
+          <h3>From first guest post to global authority</h3>
+          <p>Launch targeted niche edits, full editorial features, and technical SEO audits across 5 high-intent coverage desks.</p>
+          <a href={localePath(locale, '/services/')} class="photon-infra-link">
+            Explore Partnerships <Icon name="arrow-right" size={14} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Real Nuvora Editorial Feeds: Latest News & In-Depth Guides -->
+  <section class="section photon-white-band">
     <div class="container">
       <div class="section__head">
         <div>
@@ -153,8 +374,7 @@ const orgSchema = {
     </div>
   </section>
 
-  <!-- In-Depth Guides -->
-  <section class="section">
+  <section class="section section--subtle">
     <div class="container">
       <div class="section__head">
         <div>
@@ -173,67 +393,8 @@ const orgSchema = {
     </div>
   </section>
 
-  <!-- Visual Editorial Bento Showcase (Middle Visual Anchor) -->
-  <section class="section">
-    <div class="container">
-      <div class="section__head">
-        <div>
-          <span class="eyebrow"><Icon name="sparkles" size={14} /> Visual Playbooks &amp; Research</span>
-          <h2 class="section__title">Inside the Nuvora Editorial Engine</h2>
-          <p class="section__sub">Hands-on AI workflows, visual architecture diagrams, and link-worthy research built for modern teams.</p>
-        </div>
-      </div>
-
-      <div class="visual-bento">
-        <a href={localePath(locale, '/posts/best-ai-seo-tools-2026/')} class="visual-bento__feature reveal">
-          <img src="/images/posts/ai-seo-tools.jpg" alt="AI SEO Editorial Research Workspace" loading="lazy" width="900" height="560" />
-          <div class="visual-bento__scrim"></div>
-          <div class="visual-bento__overlay">
-            <div class="visual-bento__pills">
-              <span class="glass-pill">E-E-A-T Verified</span>
-              <span class="glass-pill">GEO Ready</span>
-              <span class="glass-pill">2026 Edition</span>
-            </div>
-            <h3>Tested AI SEO &amp; Search Growth Stack</h3>
-            <p>Side-by-side benchmarks, SERP grounding checks, and real workflow comparisons.</p>
-          </div>
-        </a>
-
-        <div class="visual-bento__stack">
-          <a href={localePath(locale, '/services/link-insertions/')} class="card visual-bento__card reveal">
-            <div class="card__body">
-              <div class="visual-bento__thumbs">
-                <img src="/images/posts/editorial-link-building.svg" alt="Editorial Link Building Diagram" loading="lazy" width="400" height="225" />
-                <img src="/images/posts/technical-seo-checklist.svg" alt="Technical SEO Architecture" loading="lazy" width="400" height="225" />
-              </div>
-              <div class="visual-bento__meta">
-                <h4>Authority &amp; Technical SEO</h4>
-                <span class="circle-action-icon" aria-hidden="true"><Icon name="arrow-right" size={14} /></span>
-              </div>
-              <p>Contextual niche placements, canonical mapping, and schema blueprints.</p>
-            </div>
-          </a>
-
-          <a href={localePath(locale, '/news/')} class="card visual-bento__card reveal">
-            <div class="card__body">
-              <div class="visual-bento__thumbs">
-                <img src="/images/posts/ai-search-indexing.svg" alt="AI Search Indexing" loading="lazy" width="400" height="225" />
-                <img src="/images/posts/ai-automation-workflows.svg" alt="AI Automation Pipelines" loading="lazy" width="400" height="225" />
-              </div>
-              <div class="visual-bento__meta">
-                <h4>AI Search &amp; Automation Briefings</h4>
-                <span class="circle-action-icon" aria-hidden="true"><Icon name="arrow-right" size={14} /></span>
-              </div>
-              <p>Daily dispatches on answer engines, token economics, and agent pipelines.</p>
-            </div>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Video Briefings & AI SEO Walkthroughs -->
-  <section class="section section--subtle" id="video-briefings">
+  <!-- 7. Video Briefings & Daily Blog -->
+  <section class="section photon-white-band" id="video-briefings">
     <div class="container">
       <div class="section__head">
         <div>
@@ -250,16 +411,16 @@ const orgSchema = {
           data-video-title="How Answer Engines Cite SaaS &amp; AI Blogs in 2027"
           data-video-duration="04:45"
           data-video-summary="Walkthrough of structured H2/H3 formatting, schema markup, and contextual link placements that earn citations in Google AI Overviews and Perplexity."
-          data-video-image="/images/posts/ai-citation-engine.webp"
+          data-video-image="/images/posts/ai-citation-engine.svg"
           data-video-link={localePath(locale, '/posts/ai-search-indexing-shift-briefing/')}
         >
-          <img src="/images/posts/ai-citation-engine.webp" alt="Video walkthrough: How Answer Engines Cite SaaS and AI Blogs" loading="lazy" width="960" height="540" />
+          <img src="/images/posts/ai-citation-engine.svg" alt="Video walkthrough: How Answer Engines Cite SaaS and AI Blogs" loading="lazy" width="960" height="540" />
           <div class="video-stage__scrim"></div>
           <div class="video-stage__play" aria-hidden="true">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
           </div>
           <div class="video-stage__caption">
-            <span class="glass-pill">FEATURED WALKTHROUGH · 04:45</span>
+            <span class="glass-pill">FEATURED WALKTHROUGH &middot; 04:45</span>
             <h3>How Answer Engines Cite SaaS &amp; AI Blogs</h3>
           </div>
         </button>
@@ -271,11 +432,11 @@ const orgSchema = {
             data-video-title="Editorial Link Building &amp; Niche Edits Playbook"
             data-video-duration="05:20"
             data-video-summary="Step-by-step framework for vetting high-relevance AI domains, natural anchor text ratios, and contextual link insertions."
-            data-video-image="/images/posts/seo-analytics-dashboard.webp"
+            data-video-image="/images/posts/seo-analytics-dashboard.svg"
             data-video-link={localePath(locale, '/posts/editorial-link-building-playbook/')}
           >
             <div class="video-item__thumb">
-              <img src="/images/posts/seo-analytics-dashboard.webp" alt="Editorial Link Building Video" loading="lazy" width="320" height="180" />
+              <img src="/images/posts/seo-analytics-dashboard.svg" alt="Editorial Link Building Video" loading="lazy" width="320" height="180" />
               <span class="video-duration">05:20</span>
             </div>
             <div class="video-item__info">
@@ -291,11 +452,11 @@ const orgSchema = {
             data-video-title="AI UGC Video Ads &amp; Faceless Shorts Workflow"
             data-video-duration="06:12"
             data-video-summary="How performance marketing teams script, generate, and test AI UGC ads and faceless YouTube Shorts for paid &amp; organic acquisition."
-            data-video-image="/images/posts/ai-video-broll-studio.webp"
+            data-video-image="/images/posts/ai-video-broll-studio.svg"
             data-video-link={localePath(locale, '/posts/ai-ugc-video-ads-tiktok-meta/')}
           >
             <div class="video-item__thumb">
-              <img src="/images/posts/ai-video-broll-studio.webp" alt="AI Video Ads Workflow" loading="lazy" width="320" height="180" />
+              <img src="/images/posts/ai-video-broll-studio.svg" alt="AI Video Ads Workflow" loading="lazy" width="320" height="180" />
               <span class="video-duration">06:12</span>
             </div>
             <div class="video-item__info">
@@ -311,11 +472,11 @@ const orgSchema = {
             data-video-title="Technical SEO Audit for New &amp; Migrated Domains"
             data-video-duration="04:10"
             data-video-summary="Complete crawlability, hreflang, canonical tag, and XML sitemap verification checklist before production launch."
-            data-video-image="/images/posts/seo-traffic-growth.webp"
+            data-video-image="/images/posts/seo-traffic-growth.svg"
             data-video-link={localePath(locale, '/posts/technical-seo-checklist-new-domains/')}
           >
             <div class="video-item__thumb">
-              <img src="/images/posts/seo-traffic-growth.webp" alt="Technical SEO Checklist Video" loading="lazy" width="320" height="180" />
+              <img src="/images/posts/seo-traffic-growth.svg" alt="Technical SEO Checklist Video" loading="lazy" width="320" height="180" />
               <span class="video-duration">04:10</span>
             </div>
             <div class="video-item__info">
@@ -352,39 +513,7 @@ const orgSchema = {
     </div>
   </dialog>
 
-  <!-- 5 Core Coverage Desks -->
   <section class="section section--subtle">
-    <div class="container">
-      <div class="section__head">
-        <div>
-          <span class="eyebrow"><Icon name="layers" size={14} /> {t.eyebrows.coverageDesks}</span>
-          <h2 class="section__title">{t.sections.desksTitle}</h2>
-          <p class="section__sub">{t.sections.desksSub}</p>
-        </div>
-      </div>
-      <div class="desks-grid">
-        {t.desks.map((desk, idx) => (
-          <a href={`${localePath(locale, '/blog/')}?category=${encodeURIComponent(desk.category)}`} class="card desk-card reveal">
-            <div class="card__body">
-              <div class="desk-card__head">
-                <span class="desk-card__icon-bare" style={`color: ${deskAccents[idx % deskAccents.length]};`}>
-                  <Icon name={deskIcons[idx % deskIcons.length]} size={26} />
-                </span>
-                <span class="circle-action-icon" aria-hidden="true">
-                  <Icon name="arrow-right" size={14} />
-                </span>
-              </div>
-              <h3 class="desk-card__title">{desk.title}</h3>
-              <p class="desk-card__desc">{desk.desc}</p>
-            </div>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Daily Blog -->
-  <section class="section">
     <div class="container">
       <div class="section__head">
         <div>
@@ -403,60 +532,207 @@ const orgSchema = {
     </div>
   </section>
 
-  <!-- Services & Partnerships -->
-  <section class="section section--subtle">
+  <!-- 8. "We keep editorial quality strict." &mdash; E-E-A-T & SLA Rows -->
+  <section class="section photon-white-band">
+    <div class="container">
+      <div class="photon-section-header reveal">
+        <h2>We keep editorial quality strict.</h2>
+        <p>{t.sections.workflowSub}</p>
+      </div>
+
+      <div class="photon-security-rows">
+        <div class="photon-security-row reveal">
+          <div class="photon-security-visual photon-security-visual--emerald">
+            <span class="photon-mono-tag photon-mono-tag--light">//EDITORIAL INTEGRITY</span>
+            <div class="photon-security-badge">
+              <Icon name="shield-check" size={28} />
+              <span>E-E-A-T Verified &amp; Human-Edited</span>
+            </div>
+          </div>
+          <div class="photon-security-copy">
+            <h3>Human-edited. Grounded in real testing.</h3>
+            <p>Every guide, comparison, and partner placement goes through editorial QA for factual accuracy, clean outbound link hygiene, and search-intent alignment.</p>
+          </div>
+        </div>
+
+        <div class="photon-security-row reveal">
+          <div class="photon-security-visual photon-security-visual--terminal">
+            <div class="photon-terminal-line">
+              <span>Nuvora Editorial Desk</span>
+              <span class="photon-online-pill">Online</span>
+            </div>
+            <div class="photon-uptime-bars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="photon-terminal-meta">
+              <span>Response SLA: 24h (Mon&ndash;Sat)</span>
+              <span>4-Step QA Active</span>
+            </div>
+          </div>
+          <div class="photon-security-copy">
+            <h3>24-hour editorial turnaround SLA.</h3>
+            <p>{SITE_CONFIG.contact.responseSla}. Submit your guest post pitch, niche edit target, or technical SEO brief and receive transparent feedback fast.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Interactive "Deploy your [Use Case] strategy" Banner -->
+  <section class="photon-deploy-banner" id="photon-deploy-banner" data-mode="ai-tools">
+    <div class="container photon-deploy-banner__inner">
+      <h2 class="photon-deploy-banner__title">
+        Scale your
+        <span class="photon-deploy-pills" role="group" aria-label="Select growth strategy">
+          <button type="button" class="photon-deploy-pill is-active" data-deploy-mode="web-dev" data-href={localePath(locale, '/services/web-development/')}>Web Dev</button>
+          <button type="button" class="photon-deploy-pill" data-deploy-mode="seo" data-href={localePath(locale, '/services/seo/')}>SEO Rankings</button>
+          <button type="button" class="photon-deploy-pill" data-deploy-mode="ads" data-href={localePath(locale, '/services/digital-marketing/')}>Meta &amp; Google Ads</button>
+          <button type="button" class="photon-deploy-pill" data-deploy-mode="guest-posts" data-href={localePath(locale, '/services/guest-posts/')}>Guest Posts</button>
+        </span>
+        authority where readers &amp; buyers actually search.
+      </h2>
+      <a href={localePath(locale, '/services/web-development/')} id="photon-deploy-cta" class="photon-btn photon-btn--white">
+        <span>Build a Ranking Website</span>
+        <Icon name="arrow-right" size={16} />
+      </a>
+    </div>
+  </section>
+
+  <!-- 9.5 Warm Sand Editorial Directory & Dual-Row Marquee (vs-goods.store inspired) -->
+  <section class="vs-library-section">
+    <div class="container vs-library-inner">
+      <span class="vs-library-eyebrow">EDITORIAL LIBRARY</span>
+      <nav class="vs-library-links" aria-label="Browse coverage desks">
+        {t.desks.map((desk) => (
+          <a href={`${localePath(locale, '/blog/')}?category=${encodeURIComponent(desk.category)}`}>
+            {desk.title.toUpperCase()}
+          </a>
+        ))}
+        <a href={localePath(locale, '/blog/')}>FULL ARCHIVE</a>
+      </nav>
+    </div>
+
+    <div class="vs-marquee-wrap" aria-label="Nuvora topics and capabilities">
+      <div class="vs-marquee-track">
+        <span class="vs-m-pill vs-m-pill--pink">AI Tools &amp; Agents</span>
+        <span class="vs-m-pill vs-m-pill--sand">Technical SEO Audits</span>
+        <span class="vs-m-pill vs-m-pill--mint">E-E-A-T Verified</span>
+        <span class="vs-m-pill vs-m-pill--blue">LLM Citability (GEO)</span>
+        <span class="vs-m-pill vs-m-pill--pink">Guest Posting</span>
+        <span class="vs-m-pill vs-m-pill--sand">Contextual Niche Edits</span>
+        <span class="vs-m-pill vs-m-pill--mint">6 Native Locales</span>
+        <span class="vs-m-pill vs-m-pill--blue">24h Editorial SLA</span>
+        <span class="vs-m-pill vs-m-pill--pink">AI Tools &amp; Agents</span>
+        <span class="vs-m-pill vs-m-pill--sand">Technical SEO Audits</span>
+        <span class="vs-m-pill vs-m-pill--mint">E-E-A-T Verified</span>
+        <span class="vs-m-pill vs-m-pill--blue">LLM Citability (GEO)</span>
+        <span class="vs-m-pill vs-m-pill--pink">Guest Posting</span>
+        <span class="vs-m-pill vs-m-pill--sand">Contextual Niche Edits</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. "Platforms & Desks" 6-Card Colorful Grid -->
+  <section class="photon-light-section">
+    <div class="container">
+      <div class="photon-section-header reveal">
+        <h2>Explore Nuvora Channels</h2>
+        <p>Direct access to our editorial verticals and partnership desks.</p>
+      </div>
+      <div class="photon-channels-grid">
+        <a href={localePath(locale, '/services/web-development/')} class="photon-channel-card photon-channel-card--1 reveal">
+          <Icon name="layers" size={22} />
+          <h3>Web Development</h3>
+          <p>Fast Astro &amp; Next.js sites engineered to rank.</p>
+        </a>
+        <a href={localePath(locale, '/services/digital-marketing/')} class="photon-channel-card photon-channel-card--2 reveal">
+          <Icon name="trending-up" size={22} />
+          <h3>Meta &amp; Google Ads</h3>
+          <p>Full-funnel paid acquisition &amp; CRO landing pages.</p>
+        </a>
+        <a href={localePath(locale, '/services/seo/')} class="photon-channel-card photon-channel-card--3 reveal">
+          <Icon name="search" size={22} />
+          <h3>SEO &amp; Rankings</h3>
+          <p>Technical audits, schema &amp; AI citability.</p>
+        </a>
+        <a href={localePath(locale, '/services/guest-posts/')} class="photon-channel-card photon-channel-card--4 reveal">
+          <Icon name="sparkles" size={22} />
+          <h3>Guest Posting</h3>
+          <p>Human-edited thought leadership placements.</p>
+        </a>
+        <a href={localePath(locale, '/services/link-insertions/')} class="photon-channel-card photon-channel-card--5 reveal">
+          <Icon name="link-2" size={22} />
+          <h3>Link Insertions</h3>
+          <p>Contextual niche edits in indexed guides.</p>
+        </a>
+        <a href={localePath(locale, '/blog/')} class="photon-channel-card photon-channel-card--6 reveal">
+          <Icon name="pen-tool" size={22} />
+          <h3>Editorial Archive</h3>
+          <p>Daily AI tools, SaaS stacks &amp; growth briefings.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10.5 Publisher Network & Transparent Pricing ($300 Guest Post / $200 Link Insertion) -->
+  <section class="section" style="background: #000000; color: #ffffff;">
     <div class="container">
       <div class="section__head">
         <div>
-          <span class="eyebrow"><Icon name="briefcase" size={14} /> {t.eyebrows.services}</span>
-          <h2 class="section__title">{t.sections.servicesTitle}</h2>
-          <p class="section__sub">{t.sections.servicesSub}</p>
+          <span class="photon-mono-kicker" style="color: #4bb3fd;">// PUBLISHER NETWORK &amp; RATES · ALL NICHES</span>
+          <h2 class="section__title" style="color: #ffffff; margin-top: 0.35rem;">
+            Guest Posts ({PLACEMENT_PRICING.guestPost}) &amp; Link Insertions ({PLACEMENT_PRICING.linkInsertion})
+          </h2>
+          <p class="section__sub" style="color: #a1a1aa;">
+            Publish or insert contextual links across Nuvora and our multi-niche partner websites—covering AI, SaaS, Tech, Business, Travel, and Lifestyle.
+          </p>
         </div>
+        <a href={localePath(locale, '/contact/')} class="photon-pill-btn photon-pill-btn--white">
+          <span>Book Placement</span>
+          <Icon name="arrow-right" size={16} />
+        </a>
       </div>
+
+      <div class="grid grid--2" style="margin-block-end: 1.5rem;">
+        <a href={localePath(locale, '/services/guest-posts/')} class="photon-bento-tile photon-bento-tile--peach reveal">
+          <span class="photon-mono-kicker">// GUEST POSTING</span>
+          <strong style="font-size: 2.35rem; line-height: 1;">{PLACEMENT_PRICING.guestPost}</strong>
+          <p style="margin: 0;">Human-edited full article publication with permanent dofollow link on any network site.</p>
+          <span class="photon-mono-kicker" style="margin-block-start: auto; opacity: 0.9;">Mail {SITE_CONFIG.contact.email} for bulk rates &rarr;</span>
+        </a>
+        <a href={localePath(locale, '/services/link-insertions/')} class="photon-bento-tile photon-bento-tile--forest reveal">
+          <span class="photon-mono-kicker">// LINK INSERTIONS (NICHE EDITS)</span>
+          <strong style="font-size: 2.35rem; line-height: 1;">{PLACEMENT_PRICING.linkInsertion}</strong>
+          <p style="margin: 0;">Contextual anchor placement inside already-indexed, authority-building articles.</p>
+          <span class="photon-mono-kicker" style="margin-block-start: auto; opacity: 0.9;">Mail {SITE_CONFIG.contact.email} for full rate card &rarr;</span>
+        </a>
+      </div>
+
       <div class="grid grid--3">
-        {t.serviceCards.map((srv) => (
-          <div class="card service-card reveal">
-            <div class="card__body">
-              <span class="badge">{srv.badge}</span>
-              <h3 class="service-card__title">{srv.title}</h3>
-              <p class="service-card__desc">{srv.desc}</p>
-              <a href={localePath(locale, srv.href)} class="service-card__link">
-                {srv.cta}
-                <Icon name="arrow-right" size={15} />
-              </a>
-            </div>
-          </div>
+        {PARTNER_SITES.map((site) => (
+          <a href={site.url} target="_blank" rel="noopener noreferrer" class={`photon-bento-tile photon-bento-tile--${site.accent} reveal`}>
+            <span class="photon-mono-kicker">// {site.niche}</span>
+            <h3 style="margin: 0.2rem 0 0; font-size: 1.15rem;">{site.name}</h3>
+            <p style="margin: 0; font-size: 0.88rem;">{site.desc}</p>
+            <span style="margin-block-start: auto; font-family: var(--font-mono); font-size: 0.74rem; opacity: 0.85;">{site.url.replace(/^https?:\/\//, '').replace(/\/$/, '')} &nearr;</span>
+          </a>
         ))}
+        <a
+          href={`mailto:${SITE_CONFIG.contact.email}?subject=Partner%20Websites%20%26%20Rates%20Inquiry`}
+          class="photon-bento-tile photon-bento-tile--dark reveal"
+          style="border-style: dashed; border-color: rgba(75, 179, 253, 0.45);"
+        >
+          <span class="photon-mono-kicker" style="color: #4bb3fd;">// MORE WEBSITES &amp; RATES</span>
+          <h3 style="margin: 0.2rem 0 0; font-size: 1.15rem;">All Niches &amp; Custom Inventory</h3>
+          <p style="margin: 0; font-size: 0.88rem;">Need Tech, Finance, Health, or SaaS sites? Email us for the full domain list &amp; bulk pricing.</p>
+          <span style="margin-block-start: auto; font-family: var(--font-mono); font-size: 0.76rem; color: #4bb3fd;">Mail {SITE_CONFIG.contact.email} &rarr;</span>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- 4-Step Workflow -->
-  <section class="section">
-    <div class="container">
-      <div class="section__head">
-        <div>
-          <span class="eyebrow"><Icon name="check-circle-2" size={14} /> {t.eyebrows.workflow}</span>
-          <h2 class="section__title">{t.sections.workflowTitle}</h2>
-          <p class="section__sub">{t.sections.workflowSub}</p>
-        </div>
-      </div>
-      <div class="grid grid--4">
-        {t.workflowSteps.map((w) => (
-          <div class="card workflow-card reveal">
-            <div class="card__body">
-              <span class="workflow-step">{w.step}</span>
-              <h3 class="workflow-title">{w.title}</h3>
-              <p class="workflow-desc">{w.desc}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Newsletter -->
-  <section class="section section--subtle">
+  <!-- 11. Newsletter -->
+  <section class="section photon-white-band">
     <div class="container newsletter-box reveal">
       <div>
         <h2 class="section__title">{t.sections.newsletterTitle}</h2>
@@ -474,50 +750,26 @@ const orgSchema = {
     </div>
   </section>
 
-  <!-- Editorial Scale & Impact Bento (Lovable-inspired gradient stats) -->
-  <section class="section">
-    <div class="container">
-      <div class="stats-bento reveal">
-        <div class="stat-tile">
-          <span class="stat-value stat-value--blue">6</span>
-          <span class="stat-label">Native Locales</span>
-          <p class="stat-desc">EN, ES, HI, AR, FR &amp; PT with full RTL and hreflang support.</p>
-        </div>
-        <div class="stat-tile">
-          <span class="stat-value stat-value--pink">5</span>
-          <span class="stat-label">Specialized Desks</span>
-          <p class="stat-desc">AI Tools, Technical SEO, SaaS, Automation &amp; Tech News.</p>
-        </div>
-        <div class="stat-tile">
-          <span class="stat-value stat-value--teal">24h</span>
-          <span class="stat-label">Editorial SLA</span>
-          <p class="stat-desc">Fast review for guest contributions and niche placements.</p>
-        </div>
-        <div class="stat-tile">
-          <span class="stat-value stat-value--coral">100%</span>
-          <span class="stat-label">Human-Reviewed</span>
-          <p class="stat-desc">E-E-A-T verified guides built for Google &amp; AI answers.</p>
-        </div>
+  <!-- 12. Photon Spectrum Rainbow CTA Banner -->
+  <section class="photon-spectrum-cta">
+    <div class="container photon-spectrum-cta__inner reveal">
+      <h2>{t.sections.ctaBandTitle}</h2>
+      <p>{t.sections.ctaBandSub}</p>
+      <div class="photon-spectrum-cta__actions">
+        <a href={localePath(locale, '/guides/')} class="photon-btn photon-btn--black">
+          {t.hero.ctaPrimary}
+        </a>
+        <a href={localePath(locale, '/contact/')} class="photon-btn photon-btn--outline-dark">
+          <span>{t.sections.ctaBandBtn}</span>
+          <Icon name="arrow-right" size={16} />
+        </a>
       </div>
-    </div>
-  </section>
-
-  <!-- Dark CTA Band -->
-  <section class="cta-band">
-    <div class="container cta-band__inner reveal">
-      <div>
-        <h2 class="cta-band__title">{t.sections.ctaBandTitle}</h2>
-        <p class="cta-band__sub">{t.sections.ctaBandSub}</p>
-      </div>
-      <a href={localePath(locale, '/contact/')} class="btn btn--dark-cta">
-        {t.sections.ctaBandBtn}
-        <Icon name="arrow-right" size={16} />
-      </a>
     </div>
   </section>
 
   <script is:inline define:vars={{ newsletterEndpoint: SITE_CONFIG.forms.newsletterEndpoint }}>
     (function () {
+      // Newsletter handler
       const form = document.getElementById('newsletter-form');
       const msg = document.getElementById('newsletter-msg');
       const btn = document.getElementById('newsletter-submit-btn');
@@ -553,7 +805,80 @@ const orgSchema = {
         });
       }
 
-      // Ambient Snowfall / Starlight Drift in Hero
+      // Copy brief email button
+      const copyBriefBtn = document.getElementById('copy-brief-btn');
+      if (copyBriefBtn) {
+        copyBriefBtn.addEventListener('click', function () {
+          const text = copyBriefBtn.getAttribute('data-copy-text') || '';
+          if (navigator.clipboard && text) {
+            navigator.clipboard.writeText(text);
+          }
+          copyBriefBtn.textContent = 'Copied';
+          setTimeout(function () { copyBriefBtn.textContent = 'Copy'; }, 1800);
+        });
+      }
+
+      // Interactive code snippet tabs
+      const snippets = {
+        'ai-search': `import { nuvora } from '@nuvora/editorial';\n\nexport const dispatch = await nuvora.publish({\n  desk: ['AI Tools', 'SEO & Growth'],\n  locales: ['en', 'es', 'hi', 'ar', 'fr', 'pt'],\n  verification: 'E-E-A-T + SERP Grounded',\n  citationTarget: ['Google AI Overviews', 'Perplexity'],\n  slaHours: 24,\n});`,
+        'link-authority': `import { partnerships } from '@nuvora/editorial';\n\nconst placement = await partnerships.nicheEdit({\n  targetGuide: 'best-ai-seo-tools-2026',\n  contextualAnchor: 'technical SEO automation',\n  editorialReview: true,\n  indexedOnly: true,\n});`,
+        'automation': `import { workflow } from '@nuvora/automation';\n\nworkflow.onBrief('saas-stack', async (ctx) => {\n  await ctx.verifySchema(['Article', 'Organization']);\n  await ctx.syncLocales(['en', 'es', 'hi', 'ar', 'fr', 'pt']);\n  return ctx.publish({ rss: true, llmsTxt: true });\n});`
+      };
+      const codeEl = document.getElementById('photon-code-content');
+      const codeTabs = document.querySelectorAll('.photon-code-tab');
+      const copyCodeBtn = document.getElementById('copy-code-btn');
+      if (codeEl && codeTabs.length > 0) {
+        codeTabs.forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            const key = tab.getAttribute('data-snippet') || 'ai-search';
+            codeTabs.forEach(function (t) {
+              t.classList.remove('is-active');
+              t.setAttribute('aria-selected', 'false');
+            });
+            tab.classList.add('is-active');
+            tab.setAttribute('aria-selected', 'true');
+            codeEl.textContent = snippets[key] || snippets['ai-search'];
+          });
+        });
+      }
+      if (copyCodeBtn && codeEl) {
+        copyCodeBtn.addEventListener('click', function () {
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(codeEl.textContent || '');
+          }
+          copyCodeBtn.textContent = 'Copied';
+          setTimeout(function () { copyCodeBtn.textContent = 'Copy'; }, 1800);
+        });
+      }
+
+      // Interactive Deploy Banner Pills
+      const deployBanner = document.getElementById('photon-deploy-banner');
+      const deployCta = document.getElementById('photon-deploy-cta');
+      const deployPills = document.querySelectorAll('.photon-deploy-pill');
+      const deployLabels = {
+        'web-dev': 'Build a Ranking Website',
+        'seo': 'Request Technical SEO Audit',
+        'ads': 'Launch Meta & Google Ads',
+        'guest-posts': 'View Guest Post Guidelines',
+      };
+      if (deployBanner && deployPills.length > 0) {
+        deployPills.forEach(function (pill) {
+          pill.addEventListener('click', function () {
+            const mode = pill.getAttribute('data-deploy-mode') || 'ai-tools';
+            const href = pill.getAttribute('data-href') || '/blog/';
+            deployPills.forEach(function (p) { p.classList.remove('is-active'); });
+            pill.classList.add('is-active');
+            deployBanner.setAttribute('data-mode', mode);
+            if (deployCta) {
+              deployCta.setAttribute('href', href);
+              const span = deployCta.querySelector('span');
+              if (span) span.textContent = deployLabels[mode] || 'Explore Coverage';
+            }
+          });
+        });
+      }
+
+      // Ambient Particle Canvas in Hero
       const canvas = document.getElementById('hero-snow');
       const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (canvas && !reducedMotion) {
@@ -562,7 +887,7 @@ const orgSchema = {
           let width = 0;
           let height = 0;
           const flakes = [];
-          const COUNT = 46;
+          const COUNT = 44;
 
           function resize() {
             const rect = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : { width: window.innerWidth, height: 600 };
@@ -576,29 +901,26 @@ const orgSchema = {
               flakes.push({
                 x: Math.random() * width,
                 y: Math.random() * height,
-                r: 1.1 + Math.random() * 2.2,
-                vy: 0.28 + Math.random() * 0.55,
-                vx: (Math.random() - 0.5) * 0.35,
-                alpha: 0.22 + Math.random() * 0.45,
+                r: 1 + Math.random() * 1.8,
+                vy: 0.22 + Math.random() * 0.45,
+                vx: (Math.random() - 0.5) * 0.25,
+                alpha: 0.16 + Math.random() * 0.4,
               });
             }
           }
 
           function draw() {
             ctx.clearRect(0, 0, width, height);
-            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
             for (let i = 0; i < flakes.length; i++) {
               const f = flakes[i];
               f.y += f.vy;
-              f.x += f.vx + Math.sin(f.y * 0.012) * 0.22;
+              f.x += f.vx + Math.sin(f.y * 0.01) * 0.18;
               if (f.y > height + 6) { f.y = -6; f.x = Math.random() * width; }
               if (f.x > width + 6) f.x = -6;
               if (f.x < -6) f.x = width + 6;
               ctx.beginPath();
               ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-              ctx.fillStyle = isDark
-                ? 'rgba(255, 255, 255, ' + f.alpha + ')'
-                : 'rgba(79, 124, 255, ' + (f.alpha * 0.65) + ')';
+              ctx.fillStyle = 'rgba(255, 255, 255, ' + f.alpha + ')';
               ctx.fill();
             }
             requestAnimationFrame(draw);
@@ -622,16 +944,16 @@ const orgSchema = {
       const videoTriggers = document.querySelectorAll('[data-video-title]');
 
       if (videoDialog && videoTriggers.length > 0) {
-        videoTriggers.forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            if (vTitle) vTitle.textContent = btn.getAttribute('data-video-title') || '';
-            if (vDuration) vDuration.textContent = btn.getAttribute('data-video-duration') || '';
-            if (vSummary) vSummary.textContent = btn.getAttribute('data-video-summary') || '';
+        videoTriggers.forEach(function (trigger) {
+          trigger.addEventListener('click', function () {
+            if (vTitle) vTitle.textContent = trigger.getAttribute('data-video-title') || '';
+            if (vDuration) vDuration.textContent = trigger.getAttribute('data-video-duration') || '';
+            if (vSummary) vSummary.textContent = trigger.getAttribute('data-video-summary') || '';
             if (vImg) {
-              vImg.src = btn.getAttribute('data-video-image') || '';
-              vImg.alt = btn.getAttribute('data-video-title') || '';
+              vImg.src = trigger.getAttribute('data-video-image') || '';
+              vImg.alt = trigger.getAttribute('data-video-title') || '';
             }
-            if (vLink) vLink.href = btn.getAttribute('data-video-link') || '/blog/';
+            if (vLink) vLink.href = trigger.getAttribute('data-video-link') || '/blog/';
             if (typeof videoDialog.showModal === 'function') videoDialog.showModal();
           });
         });
@@ -647,386 +969,1137 @@ const orgSchema = {
 </BaseLayout>
 
 <style>
-  .dispatch-bar {
-    border-block-end: 1px solid var(--border-subtle);
-    background-color: var(--bg-surface);
-    padding-block: 0.6rem;
-    font-size: 0.875rem;
-  }
-
-  .dispatch-bar__inner {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
+  /* 1. Photon Pure Black Hero */
+  .photon-hero {
+    position: relative;
+    background-color: #000000;
+    color: #ffffff;
     overflow: hidden;
+    padding-block: clamp(3.25rem, 6vw, 5.25rem) clamp(2.5rem, 4vw, 3.75rem);
   }
 
-  .live-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: var(--radius-pill);
-    background-color: var(--accent-primary);
-    box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.55);
-    animation: livePulse 2s ease-out infinite;
+  .photon-hero__glow {
+    position: absolute;
+    inset-inline: 0;
+    top: -180px;
+    height: 480px;
+    background: radial-gradient(60% 70% at 50% 0%, rgba(34, 148, 255, 0.22), transparent 72%);
+    pointer-events: none;
   }
 
-  @keyframes livePulse {
-    0% { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.55); }
-    70% { box-shadow: 0 0 0 7px rgba(15, 118, 110, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0); }
+  .photon-hero__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
   }
 
-  .dispatch-bar__link {
+  .photon-hero__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 920px;
+  }
+
+  .photon-dispatch-pill {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    font-weight: 500;
-    color: var(--text-secondary);
+    gap: 0.55rem;
+    padding: 0.38rem 0.9rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.82rem;
+    margin-block-end: 1.5rem;
+    max-width: 100%;
+    transition: border-color 180ms ease, background-color 180ms ease;
+  }
+
+  .photon-dispatch-pill:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.28);
+  }
+
+  .photon-dispatch-pill__badge {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    color: #4bb3fd;
+    font-weight: 600;
+  }
+
+  .photon-dispatch-pill__text {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
-  .dispatch-bar__link:hover {
-    color: var(--accent-primary);
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    background-color: #22c55e;
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6);
+    animation: livePulse 2s ease-out infinite;
+    flex-shrink: 0;
   }
 
-  .hero-section {
-    position: relative;
-    overflow: hidden;
-    padding-block: clamp(2.75rem, 5.5vw, 4.75rem);
+  @keyframes livePulse {
+    0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
+    70% { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
   }
 
-  .hero-mesh {
-    position: absolute;
-    inset: -20% -10% auto -10%;
-    height: 130%;
-    pointer-events: none;
-    z-index: 0;
-    animation: heroMeshFloat 18s ease-in-out infinite alternate;
-    background:
-      radial-gradient(45% 45% at 75% 28%, rgba(79, 124, 255, 0.16), transparent 70%),
-      radial-gradient(40% 45% at 88% 58%, rgba(236, 72, 153, 0.12), transparent 70%),
-      radial-gradient(42% 45% at 55% 75%, rgba(249, 115, 22, 0.1), transparent 70%),
-      radial-gradient(45% 45% at 20% 40%, rgba(15, 118, 110, 0.1), transparent 70%);
-  }
-
-  .hero-snow {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  @keyframes heroMeshFloat {
-    0% { transform: translate3d(0, 0, 0) scale(1); }
-    100% { transform: translate3d(-1.5%, 2%, 0) scale(1.04); }
-  }
-
-  [data-theme='dark'] .hero-mesh {
-    background:
-      radial-gradient(45% 45% at 75% 28%, rgba(79, 124, 255, 0.2), transparent 70%),
-      radial-gradient(40% 45% at 88% 58%, rgba(236, 72, 153, 0.15), transparent 70%),
-      radial-gradient(45% 45% at 20% 40%, rgba(45, 212, 191, 0.12), transparent 70%);
-  }
-
-  .hero-grid {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    gap: 2.5rem;
-    align-items: center;
-  }
-
-  @media (min-width: 960px) {
-    .hero-grid {
-      grid-template-columns: 1.1fr 0.9fr;
-    }
-  }
-
-  .hero-title {
-    font-size: clamp(2.25rem, 4.6vw, 3.5rem);
-    letter-spacing: -0.035em;
-    line-height: 1.08;
-    text-wrap: balance;
-    margin-block: 0.9rem 1rem;
-  }
-
-  .hero-sub {
-    margin-block: 0 1.45rem;
-    max-width: 54ch;
-  }
-
-  .hero-prompt-box {
-    background-color: var(--bg-surface);
-    border-radius: var(--radius-lg);
-    padding: 0.85rem 1rem;
-    margin-block-end: 1.35rem;
-    box-shadow: var(--shadow-lg);
-    border: 1px solid var(--border-subtle);
-    transition: box-shadow var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
-  }
-
-  .hero-prompt-box:focus-within {
-    border-color: var(--border-strong);
-  }
-
-  .hero-prompt-box__row {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-    color: var(--text-muted);
-  }
-
-  .hero-prompt-box__row input {
-    flex: 1;
-    border: none;
-    background: transparent;
-    outline: none;
-    font-size: 0.96rem;
-    color: var(--text-primary);
-    padding-block: 0.25rem;
-  }
-
-  .hero-prompt-box__submit {
-    width: 34px;
-    height: 34px;
-    border-radius: var(--radius-pill);
-    border: none;
-    background-color: #111111;
+  .photon-hero__title {
     color: #ffffff;
+    font-size: clamp(2.35rem, 5.4vw, 3.85rem);
+    font-weight: 600;
+    line-height: 1.07;
+    letter-spacing: -0.03em;
+    margin-block: 0 1.25rem;
+    max-width: 18ch;
+  }
+
+  .photon-hero__sub {
+    color: #a1a1aa;
+    font-size: clamp(1rem, 1.45vw, 1.16rem);
+    line-height: 1.6;
+    max-width: 64ch;
+    margin: 0 0 1.75rem;
+  }
+
+  .photon-inline-desks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+    margin-block-start: 1rem;
+  }
+
+  .photon-desk-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.32rem 0.72rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #e4e4e7;
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+  }
+
+  .photon-desk-chip:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-1px);
+  }
+
+  .photon-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.85rem;
+    margin-block-end: 2rem;
+  }
+
+  .photon-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.45rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    font-size: 0.94rem;
+    border: 1px solid transparent;
+    transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
     cursor: pointer;
-    flex-shrink: 0;
-    transition: transform var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
   }
 
-  [data-theme='dark'] .hero-prompt-box__submit {
-    background-color: #ffffff;
+  .photon-btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .photon-btn--white {
+    background: #ffffff;
+    color: #000000;
+    box-shadow: 0 8px 24px rgba(255, 255, 255, 0.16);
+  }
+
+  .photon-btn--white:hover {
+    background: #f4f4f5;
+  }
+
+  .photon-btn--black {
+    background: #111111;
+    color: #ffffff;
+  }
+
+  .photon-btn--black:hover {
+    background: #27272a;
+  }
+
+  .photon-btn--outline-dark {
+    background: #ffffff;
     color: #111111;
+    border-color: rgba(17, 17, 17, 0.25);
   }
 
-  .hero-prompt-box__submit:hover {
-    transform: scale(1.05);
+  .photon-btn--outline-dark:hover {
+    background: #f4f4f5;
   }
 
-  .hero-prompt-box__chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-    margin-block-start: 0.7rem;
-    padding-block-start: 0.65rem;
-    border-block-start: 1px solid var(--border-subtle);
+  .photon-copy-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.35rem 0.4rem 0.35rem 1rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    font-size: 0.86rem;
+    color: #e4e4e7;
   }
 
-  .prompt-chip {
+  .photon-copy-pill__btn {
+    padding: 0.4rem 0.85rem;
+    border-radius: 9999px;
+    border: 0;
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
     font-size: 0.78rem;
-    font-weight: 500;
-    padding: 0.24rem 0.65rem;
-    border-radius: var(--radius-pill);
-    background-color: var(--bg-subtle);
-    color: var(--text-secondary);
-    border: 1px solid var(--border-subtle);
-    transition: color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 160ms ease;
   }
 
-  .prompt-chip:hover {
-    color: var(--text-primary);
-    border-color: var(--border-strong);
+  .photon-copy-pill__btn:hover {
+    background: rgba(255, 255, 255, 0.24);
   }
 
-  .hero-actions {
+  .photon-hero__trust {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.82rem;
+    color: #71717a;
+  }
+
+  .photon-hero__trust strong {
+    color: #d4d4d8;
+    font-weight: 600;
+  }
+
+  .photon-hero__trust a {
+    color: #a1a1aa;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* 2. Dark Glassmorphic Showcase */
+  .photon-showcase-band {
+    background-color: #000000;
+    padding-block: 0.5rem 4.5rem;
+  }
+
+  .photon-glass-card {
+    position: relative;
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    padding: clamp(1.5rem, 3.5vw, 2.75rem);
+    overflow: hidden;
+  }
+
+  .photon-glass-card__top-glow {
+    position: absolute;
+    inset-inline: 15%;
+    top: -120px;
+    height: 240px;
+    background: radial-gradient(50% 60% at 50% 0%, rgba(34, 148, 255, 0.24), transparent 75%);
+    pointer-events: none;
+  }
+
+  .photon-glass-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: clamp(1.5rem, 3vw, 2.75rem);
+    align-items: start;
+  }
+
+  .photon-mono-label {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    color: #4bb3fd;
+    display: block;
+    margin-block-end: 0.55rem;
+  }
+
+  .photon-editor-col__head h2 {
+    color: #ffffff;
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    margin-block-end: 0.6rem;
+  }
+
+  .photon-editor-col__head p {
+    color: #a1a1aa;
+    font-size: 0.95rem;
+    margin: 0 0 1.35rem;
+  }
+
+  .photon-code-window {
+    border-radius: 18px;
+    background: #09090b;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+  }
+
+  .photon-code-window__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.65rem 0.9rem;
+    border-block-end: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .photon-code-window__dots {
+    display: inline-flex;
+    gap: 0.35rem;
+  }
+
+  .photon-code-window__dots span {
+    width: 10px;
+    height: 10px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .photon-code-tabs {
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
+  }
+
+  .photon-code-tab {
+    border: 0;
+    background: transparent;
+    color: #71717a;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    padding: 0.25rem 0.55rem;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .photon-code-tab.is-active {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+  }
+
+  .photon-code-copy {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: transparent;
+    color: #d4d4d8;
+    font-size: 0.75rem;
+    padding: 0.22rem 0.6rem;
+    border-radius: 9999px;
+    cursor: pointer;
+  }
+
+  .photon-code-pre {
+    margin: 0;
+    padding: 1.1rem;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    line-height: 1.65;
+    color: #e4e4e7;
+  }
+
+  .photon-code-window__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.65rem 1rem;
+    border-block-start: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .photon-mini-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.82rem;
+    color: #a1a1aa;
+  }
+
+  .photon-mini-link:hover {
+    color: #ffffff;
+  }
+
+  .photon-run-pill {
+    padding: 0.32rem 0.85rem;
+    border-radius: 9999px;
+    background: #2294ff;
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  .photon-cap-col__heading {
+    color: #ffffff;
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 0 0 1.1rem;
+  }
+
+  .photon-cap-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.85rem;
   }
 
-  .hero-trust {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.15rem;
-    margin-block-start: 1.5rem;
-    padding-block-start: 1.15rem;
-    border-block-start: 1px solid var(--border-subtle);
-    font-size: 0.84rem;
-    font-weight: 500;
-    color: var(--text-muted);
+  .photon-cap-tile {
+    padding: 1.15rem;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
   }
 
-  .hero-trust span {
+  .photon-cap-tile:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(75, 179, 253, 0.45);
+    transform: translateY(-2px);
+  }
+
+  .photon-cap-tile__icon {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: rgba(34, 148, 255, 0.16);
+    color: #4bb3fd;
+    margin-block-end: 0.75rem;
   }
 
-  .hero-lead__top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  .photon-cap-tile h4 {
+    color: #ffffff;
+    font-size: 0.98rem;
+    margin: 0 0 0.35rem;
   }
 
-  .hero-lead__date {
-    font-size: 0.82rem;
-    color: var(--text-muted);
-  }
-
-  .hero-lead__title {
-    font-size: 1.35rem;
-    margin-block: 0.25rem 0;
-  }
-
-  .hero-lead__title a:hover {
-    color: var(--accent-primary);
-  }
-
-  .hero-lead__excerpt {
+  .photon-cap-tile p {
+    color: #a1a1aa;
+    font-size: 0.84rem;
+    line-height: 1.5;
     margin: 0;
-    color: var(--text-secondary);
+  }
+
+  /* 3. Sky-Blue Transition Banner */
+  .photon-sky-banner {
+    background: linear-gradient(180deg, #1678f2 0%, #2294ff 45%, #73c3ff 100%);
+    color: #ffffff;
+    padding-block: clamp(3.5rem, 6vw, 5.25rem) 0;
+    overflow: hidden;
+  }
+
+  .photon-sky-banner__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .photon-sky-banner__title {
+    color: #ffffff;
+    font-size: clamp(2.1rem, 4.5vw, 3.25rem);
+    letter-spacing: -0.03em;
+    margin: 0 0 0.85rem;
+  }
+
+  .photon-sky-banner__sub {
+    max-width: 62ch;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 1.05rem;
+    margin: 0 0 1.75rem;
+  }
+
+  .photon-sky-banner__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1.15rem;
+    margin-block-end: 2.5rem;
+  }
+
+  .photon-double-ring-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    transition: transform 180ms ease;
+  }
+
+  .photon-double-ring-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .photon-double-ring-btn span {
+    padding: 0.65rem 1.4rem;
+    border-radius: 9999px;
+    background: #ffffff;
+    color: #0b57d0;
+    font-weight: 700;
+    font-size: 0.94rem;
+  }
+
+  .photon-sky-link {
+    color: #ffffff;
+    font-weight: 600;
     font-size: 0.95rem;
   }
 
-  .hero-lead__cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-weight: 600;
-    color: var(--accent-primary);
-    margin-block-start: 0.5rem;
-  }
-
-  .visual-bento {
-    display: grid;
-    gap: 1.5rem;
-  }
-
-  @media (min-width: 960px) {
-    .visual-bento {
-      grid-template-columns: 1.15fr 0.85fr;
-      align-items: stretch;
-    }
-  }
-
-  .visual-bento__feature {
-    position: relative;
-    border-radius: var(--radius-lg);
+  .photon-macos-window {
+    width: 100%;
+    max-width: 960px;
+    border-radius: 20px 20px 0 0;
+    background: #111113;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-bottom: 0;
+    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.35);
     overflow: hidden;
-    min-height: 360px;
-    border: 1px solid var(--border-subtle);
-    display: flex;
-    align-items: flex-end;
-    box-shadow: var(--shadow-md);
   }
 
-  .visual-bento__feature img {
-    position: absolute;
-    inset: 0;
+  .photon-macos-window__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.7rem 1rem;
+    background: #1a1a1f;
+    border-block-end: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.78rem;
+    color: #a1a1aa;
+  }
+
+  .photon-macos-window__badge {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: #71717a;
+  }
+
+  .photon-macos-window__body {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 8.5;
+    overflow: hidden;
+  }
+
+  .photon-macos-window__body img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 500ms var(--ease-out);
   }
 
-  .visual-bento__feature:hover img {
-    transform: scale(1.04);
-  }
-
-  .visual-bento__scrim {
+  .photon-macos-window__overlay {
     position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(17, 17, 17, 0.88) 10%, rgba(17, 17, 17, 0.25) 60%, transparent);
+    inset-inline: 0;
+    bottom: 0;
+    padding: 1.5rem;
+    background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.85));
+    text-align: start;
+    color: #ffffff;
   }
 
-  .visual-bento__overlay {
-    position: relative;
-    z-index: 1;
+  .photon-macos-window__overlay h3 {
+    color: #ffffff;
+    margin: 0.5rem 0 0;
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+  }
+
+  /* 4. Light Bento Sections */
+  .photon-light-section {
+    background: var(--bg-page);
+    padding-block: clamp(3.25rem, 6vw, 4.75rem);
+  }
+
+  .photon-light-section--tight-top {
+    padding-block-start: 0;
+  }
+
+  .photon-white-band {
+    background: var(--bg-surface);
+  }
+
+  .photon-section-header {
+    margin-block-end: 2rem;
+    max-width: 68ch;
+  }
+
+  .photon-section-header h2 {
+    font-size: clamp(1.85rem, 3.4vw, 2.65rem);
+    letter-spacing: -0.03em;
+    margin: 0 0 0.5rem;
+  }
+
+  .photon-section-header p {
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    margin: 0;
+  }
+
+  .photon-bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+
+  .photon-bento-card {
+    border-radius: 24px;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 220px;
+    transition: transform 220ms ease, box-shadow 220ms ease;
+  }
+
+  .photon-bento-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .photon-bento-card h3 {
+    font-size: 1.25rem;
+    margin: 0.35rem 0 0.45rem;
+  }
+
+  .photon-bento-card p {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  .photon-bento-stat {
+    font-size: clamp(2.25rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-block-start: 0.75rem;
+  }
+
+  .photon-mono-tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    opacity: 0.75;
+  }
+
+  .photon-mono-tag--light {
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .photon-bento-card--white {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+  }
+
+  .photon-bento-card--peach {
+    background: #ffe8d6;
+    color: #431407;
+  }
+
+  .photon-bento-card--peach h3 { color: #431407; }
+
+  .photon-bento-card--forest {
+    background: #14532d;
+    color: #ffffff;
+  }
+
+  .photon-bento-card--forest h3 { color: #ffffff; }
+
+  .photon-bento-card--magenta {
+    background: linear-gradient(135deg, #db2777, #9d174d);
+    color: #ffffff;
+  }
+
+  .photon-bento-card--magenta h3 { color: #ffffff; }
+
+  .photon-bento-card--mint {
+    background: #ccfbf1;
+    color: #042f2e;
+  }
+
+  .photon-bento-card--mint h3 { color: #042f2e; }
+
+  .photon-bento-card--blue {
+    background: #dbeafe;
+    color: #1e3a8a;
+  }
+
+  .photon-bento-card--blue h3 { color: #1e3a8a; }
+
+  /* 5. Infrastructure Grid */
+  .photon-infra-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+
+  .photon-infra-card {
+    border-radius: 24px;
     padding: 1.75rem;
     color: #ffffff;
-    display: grid;
-    gap: 0.55rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
   }
 
-  .visual-bento__overlay h3 {
+  .photon-infra-card h3 {
     color: #ffffff;
-    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+    font-size: 1.3rem;
     margin: 0;
   }
 
-  .visual-bento__overlay p {
+  .photon-infra-card p {
     margin: 0;
-    color: rgba(255, 255, 255, 0.82);
-    max-width: 46ch;
-    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 0.94rem;
   }
 
-  .visual-bento__pills {
+  .photon-infra-card--violet {
+    background: linear-gradient(135deg, #6d28d9, #4c1d95);
+  }
+
+  .photon-infra-card--teal {
+    background: linear-gradient(135deg, #0f766e, #115e59);
+  }
+
+  .photon-infra-card--royal {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  }
+
+  .photon-latency-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-block-start: auto;
+  }
+
+  .photon-bar-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.78rem;
+  }
+
+  .photon-bar-track {
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 9999px;
+    overflow: hidden;
+  }
+
+  .photon-bar-fill {
+    padding: 0.2rem 0.65rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    font-size: 0.74rem;
+  }
+
+  .photon-bar-fill--fast { width: 42%; background: #ffffff; color: #4c1d95; }
+  .photon-bar-fill--mid { width: 72%; background: rgba(255, 255, 255, 0.35); color: #ffffff; }
+  .photon-bar-fill--slow { width: 96%; background: rgba(255, 255, 255, 0.18); color: rgba(255, 255, 255, 0.8); }
+
+  .photon-schema-preview {
+    margin-block-start: auto;
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 14px;
+    padding: 0.9rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    line-height: 1.5;
+  }
+
+  .photon-schema-pills {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.45rem;
+    gap: 0.35rem;
+    margin-block-start: 0.65rem;
   }
 
-  .glass-pill {
-    font-size: 0.75rem;
-    font-weight: 600;
-    padding: 0.25rem 0.65rem;
-    border-radius: var(--radius-pill);
+  .photon-schema-pills span {
+    padding: 0.18rem 0.55rem;
+    border-radius: 9999px;
     background: rgba(255, 255, 255, 0.16);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 0.7rem;
+  }
+
+  .photon-infra-link {
+    margin-block-start: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
     color: #ffffff;
   }
 
-  .visual-bento__stack {
-    display: grid;
-    gap: 1.25rem;
-  }
-
-  .visual-bento__thumbs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.75rem;
-  }
-
-  .visual-bento__thumbs img {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border-subtle);
-  }
-
-  .visual-bento__meta {
+  /* 8. Security & SLA Rows */
+  .photon-security-rows {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    margin-block-start: 0.25rem;
-  }
-
-  .visual-bento__meta h4 {
-    margin: 0;
-    font-size: 1.08rem;
-  }
-
-  .visual-bento__card p {
-    margin: 0;
-    font-size: 0.9rem;
-    color: var(--text-secondary);
-  }
-
-  .video-showcase {
-    display: grid;
+    flex-direction: column;
     gap: 1.5rem;
   }
 
-  @media (min-width: 960px) {
-    .video-showcase {
-      grid-template-columns: 1.15fr 0.85fr;
-      align-items: stretch;
-    }
+  .photon-security-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+    padding: 1.25rem;
+    border-radius: 24px;
+    background: var(--bg-page);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .photon-security-visual {
+    border-radius: 18px;
+    padding: 1.75rem;
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #ffffff;
+  }
+
+  .photon-security-visual--emerald {
+    background: linear-gradient(135deg, #059669, #047857);
+  }
+
+  .photon-security-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+
+  .photon-security-visual--terminal {
+    background: #071912;
+    border: 1px solid rgba(34, 197, 94, 0.25);
+  }
+
+  .photon-terminal-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+  }
+
+  .photon-online-pill {
+    padding: 0.2rem 0.6rem;
+    border-radius: 9999px;
+    background: rgba(34, 197, 94, 0.2);
+    color: #4ade80;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .photon-uptime-bars {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 0.3rem;
+    height: 36px;
+  }
+
+  .photon-uptime-bars span {
+    border-radius: 4px;
+    background: #22c55e;
+  }
+
+  .photon-terminal-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: #86efac;
+  }
+
+  .photon-security-copy h3 {
+    font-size: 1.4rem;
+    margin: 0 0 0.5rem;
+  }
+
+  .photon-security-copy p {
+    margin: 0;
+    color: var(--text-secondary);
+  }
+
+  /* 9. Interactive Deploy Banner */
+  .photon-deploy-banner {
+    position: relative;
+    padding-block: clamp(4rem, 7vw, 6rem);
+    color: #ffffff;
+    background: radial-gradient(circle at 20% 20%, #2563eb 0%, transparent 45%),
+      radial-gradient(circle at 80% 75%, #db2777 0%, transparent 48%),
+      #09090b;
+    transition: background 320ms ease;
+  }
+
+  .photon-deploy-banner[data-mode='seo'] {
+    background: radial-gradient(circle at 25% 25%, #059669 0%, transparent 48%),
+      radial-gradient(circle at 80% 75%, #0284c7 0%, transparent 48%),
+      #09090b;
+  }
+
+  .photon-deploy-banner[data-mode='guest-posts'] {
+    background: radial-gradient(circle at 25% 25%, #d97706 0%, transparent 48%),
+      radial-gradient(circle at 80% 75%, #dc2626 0%, transparent 48%),
+      #09090b;
+  }
+
+  .photon-deploy-banner[data-mode='ads'] {
+    background: radial-gradient(circle at 25% 25%, #7c3aed 0%, transparent 48%),
+      radial-gradient(circle at 80% 75%, #2563eb 0%, transparent 48%),
+      #09090b;
+  }
+
+  .photon-deploy-banner__inner {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .photon-deploy-banner__title {
+    color: #ffffff;
+    font-size: clamp(1.85rem, 3.8vw, 2.85rem);
+    line-height: 1.3;
+    max-width: 24ch;
+    margin: 0;
+  }
+
+  .photon-deploy-pills {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+    vertical-align: middle;
+    margin-inline: 0.35rem;
+  }
+
+  .photon-deploy-pill {
+    padding: 0.35rem 0.95rem;
+    border-radius: 9999px;
+    border: 0;
+    background: rgba(255, 255, 255, 0.92);
+    color: #111111;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 160ms ease, background-color 160ms ease, color 160ms ease;
+  }
+
+  .photon-deploy-pill:hover {
+    transform: translateY(-1px);
+  }
+
+  .photon-deploy-pill.is-active {
+    background: #2294ff;
+    color: #ffffff;
+  }
+
+  /* 10. 6-Card Channels Grid */
+  .photon-channels-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+
+  .photon-channel-card {
+    border-radius: 22px;
+    padding: 1.65rem;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    transition: transform 200ms ease, box-shadow 200ms ease;
+  }
+
+  .photon-channel-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .photon-channel-card h3 {
+    color: #ffffff;
+    margin: 0.35rem 0 0;
+    font-size: 1.2rem;
+  }
+
+  .photon-channel-card p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9rem;
+  }
+
+  .photon-channel-card--1 { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+  .photon-channel-card--2 { background: linear-gradient(135deg, #059669, #047857); }
+  .photon-channel-card--3 { background: linear-gradient(135deg, #0284c7, #0369a1); }
+  .photon-channel-card--4 { background: linear-gradient(135deg, #7c3aed, #5b21b6); }
+  .photon-channel-card--5 { background: linear-gradient(135deg, #db2777, #9d174d); }
+  .photon-channel-card--6 { background: linear-gradient(135deg, #ea580c, #c2410c); }
+
+  /* 9.5 Warm Sand Editorial Directory & Dual-Row Marquee */
+  .vs-library-section {
+    background: #eae4da;
+    color: #111111;
+    padding-block: clamp(3.5rem, 6vw, 5.25rem);
+    overflow: hidden;
+  }
+
+  .vs-library-inner {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    margin-block-end: 2.75rem;
+  }
+
+  .vs-library-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.12em;
+    color: #57534e;
+    font-weight: 600;
+  }
+
+  .vs-library-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .vs-library-links a {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 4.5vw, 3.35rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    color: #1c1917;
+    transition: transform 180ms ease, color 180ms ease;
+  }
+
+  .vs-library-links a:hover {
+    color: #2563eb;
+    transform: translateX(6px);
+  }
+
+  .vs-marquee-wrap {
+    width: 100%;
+    overflow: hidden;
+    padding-block: 0.5rem;
+  }
+
+  .vs-marquee-track {
+    display: flex;
+    gap: 0.75rem;
+    width: max-content;
+    animation: vsMarquee 26s linear infinite;
+  }
+
+  @keyframes vsMarquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .vs-m-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.55rem 1.2rem;
+    border-radius: 9999px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  .vs-m-pill--pink { background: #f472b6; color: #111111; }
+  .vs-m-pill--sand { background: #d6cfc2; color: #111111; }
+  .vs-m-pill--mint { background: #6ee7b7; color: #064e3b; }
+  .vs-m-pill--blue { background: #3b82f6; color: #ffffff; }
+
+  /* 12. Photon Spectrum Rainbow CTA Banner */
+  .photon-spectrum-cta {
+    background: linear-gradient(
+      90deg,
+      #dbeafe 0%,
+      #ffffff 28%,
+      #ffffff 70%,
+      #dcfce7 82%,
+      #fef08a 91%,
+      #fecaca 100%
+    );
+    color: #111111;
+    padding-block: clamp(3.5rem, 6vw, 5rem);
+    border-block-start: 1px solid rgba(0, 0, 0, 0.06);
+  }
+
+  .photon-spectrum-cta__inner {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .photon-spectrum-cta__inner h2 {
+    color: #111111;
+    font-size: clamp(1.9rem, 3.8vw, 2.75rem);
+    margin: 0;
+  }
+
+  .photon-spectrum-cta__inner p {
+    color: #52525b;
+    max-width: 58ch;
+    margin: 0 0 0.75rem;
+  }
+
+  .photon-spectrum-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.85rem;
+  }
+
+  /* Preserved Video Showcase & Newsletter Styles */
+  .video-showcase {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 1.25rem;
+    align-items: stretch;
   }
 
   .video-stage {
@@ -1035,47 +2108,39 @@ const orgSchema = {
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-lg);
     overflow: hidden;
-    min-height: 340px;
     cursor: pointer;
     text-align: start;
-    background-color: var(--bg-dark-band);
-    box-shadow: var(--shadow-md);
+    background: #111111;
+    min-height: 360px;
   }
 
   .video-stage img {
-    position: absolute;
-    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 450ms var(--ease-out);
-  }
-
-  .video-stage:hover img {
-    transform: scale(1.03);
   }
 
   .video-stage__scrim {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(17, 17, 17, 0.9) 10%, rgba(17, 17, 17, 0.25) 60%, transparent);
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.78) 100%);
   }
 
   .video-stage__play {
     position: absolute;
-    inset-block-start: 50%;
-    inset-inline-start: 50%;
+    top: 50%;
+    left: 50%;
     transform: translate(-50%, -50%);
-    width: 68px;
-    height: 68px;
-    border-radius: var(--radius-pill);
-    background: rgba(255, 255, 255, 0.95);
+    width: 64px;
+    height: 64px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.94);
     color: #111111;
-    display: inline-flex;
+    display: flex;
     align-items: center;
     justify-content: center;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-    transition: transform var(--duration-fast) var(--ease-out);
+    transition: transform 200ms ease;
   }
 
   .video-stage:hover .video-stage__play {
@@ -1084,30 +2149,39 @@ const orgSchema = {
 
   .video-stage__caption {
     position: absolute;
-    inset-block-end: 0;
-    inset-inline: 0;
-    padding: 1.5rem;
-    z-index: 1;
-    display: grid;
-    gap: 0.5rem;
+    inset-inline: 1.5rem;
+    bottom: 1.5rem;
+    color: #ffffff;
   }
 
   .video-stage__caption h3 {
     color: #ffffff;
-    margin: 0;
-    font-size: clamp(1.2rem, 2vw, 1.55rem);
+    margin: 0.65rem 0 0;
+    font-size: 1.35rem;
+  }
+
+  .glass-pill {
+    display: inline-block;
+    padding: 0.28rem 0.7rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(8px);
+    color: #ffffff;
+    font-size: 0.74rem;
+    font-weight: 600;
   }
 
   .video-playlist {
-    display: grid;
-    gap: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
   }
 
   .video-item {
     display: grid;
     grid-template-columns: 132px 1fr;
-    gap: 1rem;
-    padding: 0.85rem;
+    gap: 0.9rem;
+    padding: 0.75rem;
     text-align: start;
     cursor: pointer;
     align-items: center;
@@ -1115,328 +2189,111 @@ const orgSchema = {
 
   .video-item__thumb {
     position: relative;
-    aspect-ratio: 16 / 9;
-    border-radius: var(--radius-sm);
+    border-radius: 12px;
     overflow: hidden;
-    border: 1px solid var(--border-subtle);
-  }
-
-  .video-item__thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    aspect-ratio: 16 / 10;
   }
 
   .video-duration {
     position: absolute;
-    inset-block-end: 4px;
-    inset-inline-end: 4px;
-    font-size: 0.7rem;
-    font-weight: 700;
-    padding: 0.1rem 0.4rem;
-    border-radius: 4px;
-    background: rgba(17, 17, 17, 0.85);
+    right: 6px;
+    bottom: 6px;
+    padding: 0.15rem 0.45rem;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.78);
     color: #ffffff;
+    font-size: 0.7rem;
+    font-family: var(--font-mono);
   }
 
   .video-item__info h4 {
-    margin: 0.35rem 0 0.2rem;
+    margin: 0.35rem 0 0.25rem;
     font-size: 0.98rem;
   }
 
   .video-item__info p {
     margin: 0;
-    font-size: 0.84rem;
+    font-size: 0.82rem;
     color: var(--text-secondary);
   }
 
   .video-dialog {
-    width: min(92vw, 720px);
-    padding: 0;
     border: 1px solid var(--border-strong);
-    border-radius: var(--radius-lg);
-    background-color: var(--bg-surface);
+    border-radius: 22px;
+    padding: 0;
+    max-width: 680px;
+    width: calc(100% - 2rem);
+    background: var(--bg-surface);
     color: var(--text-primary);
-    box-shadow: var(--shadow-lg);
   }
 
   .video-dialog::backdrop {
-    background: rgba(11, 13, 18, 0.68);
-    backdrop-filter: blur(6px);
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px);
   }
 
   .video-dialog__head {
     display: flex;
-    align-items: center;
     justify-content: space-between;
+    align-items: center;
     padding: 0.85rem 1.15rem;
-    border-block-end: 1px solid var(--border-subtle);
   }
 
   .video-dialog__stage {
     position: relative;
     aspect-ratio: 16 / 9;
-    background: #141413;
-    overflow: hidden;
-  }
-
-  .video-dialog__stage img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .video-dialog__bars {
-    position: absolute;
-    inset-block-end: 1rem;
-    inset-inline-start: 1rem;
-    display: flex;
-    align-items: flex-end;
-    gap: 4px;
-    height: 24px;
-    padding: 0.35rem 0.6rem;
-    border-radius: var(--radius-pill);
-    background: rgba(17, 17, 17, 0.78);
-  }
-
-  .video-dialog__bars span {
-    width: 3px;
-    background: #2dd4bf;
-    border-radius: 2px;
-    animation: eqBar 1s ease-in-out infinite alternate;
-  }
-
-  .video-dialog__bars span:nth-child(2) { animation-delay: 0.2s; }
-  .video-dialog__bars span:nth-child(3) { animation-delay: 0.4s; }
-  .video-dialog__bars span:nth-child(4) { animation-delay: 0.1s; }
-  .video-dialog__bars span:nth-child(5) { animation-delay: 0.35s; }
-
-  @keyframes eqBar {
-    0% { height: 5px; }
-    100% { height: 18px; }
+    background: #000;
   }
 
   .video-dialog__body {
-    padding: 1.35rem;
-    display: grid;
-    gap: 0.65rem;
-    justify-items: start;
-  }
-
-  .video-dialog__body h3 {
-    margin: 0;
-  }
-
-  .video-dialog__body p {
-    margin: 0;
-    color: var(--text-secondary);
-  }
-
-  .desks-grid {
-    display: grid;
-    gap: 1rem;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
-  }
-
-  .desk-card__head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-block-end: 0.25rem;
-  }
-
-  .desk-card__icon-bare {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .circle-action-icon {
-    width: 30px;
-    height: 30px;
-    border-radius: var(--radius-pill);
-    border: 1px solid var(--border-subtle);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--text-muted);
-    transition: color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
-  }
-
-  .desk-card:hover .circle-action-icon {
-    color: var(--text-primary);
-    border-color: var(--border-strong);
-    transform: translateX(2px);
-  }
-
-  .stats-bento {
-    display: grid;
-    gap: 1.25rem;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  }
-
-  .stat-tile {
-    background-color: var(--bg-subtle);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
-    padding: 1.6rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-  }
-
-  .stat-value {
-    font-family: var(--font-display);
-    font-size: clamp(2.1rem, 3.6vw, 2.85rem);
-    font-weight: 800;
-    line-height: 1.05;
-    letter-spacing: -0.03em;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .stat-value--blue {
-    background-image: linear-gradient(135deg, #4f7cff, #8b5cf6);
-  }
-
-  .stat-value--pink {
-    background-image: linear-gradient(135deg, #ec4899, #f97316);
-  }
-
-  .stat-value--teal {
-    background-image: linear-gradient(135deg, #0f766e, #3b82f6);
-  }
-
-  .stat-value--coral {
-    background-image: linear-gradient(135deg, #f97316, #ec4899);
-  }
-
-  .stat-label {
-    font-weight: 700;
-    font-size: 1rem;
-    color: var(--text-primary);
-  }
-
-  .stat-desc {
-    margin: 0;
-    font-size: 0.88rem;
-    color: var(--text-secondary);
-  }
-
-  .desk-card__title {
-    font-size: 1.05rem;
-    margin-block: 0.25rem 0;
-  }
-
-  .desk-card__desc {
-    margin: 0;
-    font-size: 0.88rem;
-    color: var(--text-secondary);
-  }
-
-  .service-card__title {
-    font-size: 1.2rem;
-    margin-block: 0.25rem 0;
-  }
-
-  .service-card__desc {
-    margin: 0;
-    color: var(--text-secondary);
-    font-size: 0.94rem;
-  }
-
-  .service-card__link {
-    margin-block-start: auto;
-    padding-block-start: 0.75rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-weight: 600;
-    color: var(--accent-primary);
-  }
-
-  .workflow-step {
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    font-weight: 800;
-    color: var(--accent-primary);
-  }
-
-  .workflow-title {
-    font-size: 1.08rem;
-    margin-block: 0.15rem 0;
-  }
-
-  .workflow-desc {
-    margin: 0;
-    font-size: 0.9rem;
-    color: var(--text-secondary);
+    padding: 1.25rem 1.5rem 1.5rem;
   }
 
   .newsletter-box {
     display: grid;
+    grid-template-columns: 1fr auto;
     gap: 1.5rem;
     align-items: center;
-  }
-
-  @media (min-width: 820px) {
-    .newsletter-box {
-      grid-template-columns: 1fr auto;
-    }
+    padding: 2rem;
+    border-radius: 24px;
+    background: var(--bg-page);
+    border: 1px solid var(--border-subtle);
   }
 
   .newsletter-form {
     display: flex;
-    flex-wrap: wrap;
     gap: 0.65rem;
+    flex-wrap: wrap;
   }
 
-  @media (min-width: 640px) {
-    .newsletter-form {
-      flex-wrap: nowrap;
-    }
-  }
-
-  .newsletter-form input {
-    flex: 1 1 240px;
-    min-width: min(100%, 240px);
-    padding: 0.72rem 1rem;
-    border-radius: var(--radius-sm);
+  .newsletter-form input[type='email'] {
+    min-width: 240px;
+    padding: 0.7rem 1rem;
+    border-radius: 9999px;
     border: 1px solid var(--border-strong);
-    background-color: var(--bg-surface);
+    background: var(--bg-surface);
   }
 
   .newsletter-msg {
     grid-column: 1 / -1;
     margin: 0;
-    color: var(--accent-primary);
+    color: #16a34a;
     font-weight: 600;
   }
 
-  .cta-band {
-    background-color: var(--bg-dark-band);
-    color: var(--text-on-dark);
-    padding-block: clamp(3rem, 5vw, 4.25rem);
-  }
+  @media (max-width: 960px) {
+    .photon-glass-grid,
+    .photon-bento-grid,
+    .photon-infra-grid,
+    .photon-security-row,
+    .photon-channels-grid,
+    .video-showcase,
+    .newsletter-box {
+      grid-template-columns: 1fr;
+    }
 
-  .cta-band__inner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
-  }
-
-  .cta-band__title {
-    color: var(--text-on-dark);
-    font-size: clamp(1.5rem, 2.8vw, 2.1rem);
-    margin-block-end: 0.4rem;
-  }
-
-  .cta-band__sub {
-    color: var(--text-on-dark-muted);
-    margin: 0;
-    max-width: 56ch;
+    .photon-cap-grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

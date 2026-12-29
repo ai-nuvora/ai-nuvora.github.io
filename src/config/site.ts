@@ -26,8 +26,9 @@ export const LOCALE_LIST: Locale[] = ['en', 'es', 'hi', 'ar', 'fr', 'pt'];
  */
 export const SITE_CONFIG = {
   name: 'Nuvora',
-  fullTitle: 'Nuvora — AI, Technology & Search Growth Publication',
-  tagline: 'Independent AI tools coverage, technical SEO playbooks, and editorial partnerships.',
+  fullTitle: 'Nuvora — Web Development, SEO Rankings & Meta Ads',
+  tagline:
+    'Custom SEO-first web development, technical & local SEO, Meta & Google Ads, $300 guest posts, and $200 link insertions built to scale.',
   siteUrl: 'https://ai-nuvora.github.io',
   defaultLocale: 'en' as Locale,
 
@@ -47,9 +48,11 @@ export const SITE_CONFIG = {
   },
 
   socials: {
-    x: 'https://x.com/ainuvora',
+    instagram: 'https://www.instagram.com/nuvora.ai',
     linkedin: 'https://www.linkedin.com/company/nuvora-ai',
-    github: 'https://github.com/ai-nuvora',
+    facebook: 'https://www.facebook.com/nuvora.ai',
+    pinterest: 'https://www.pinterest.com/nuvoraai',
+    x: 'https://x.com/ainuvora',
   },
 
   analytics: {

@@ -3,6 +3,7 @@ import { SITE_CONFIG, type Locale } from '../config/site';
 import { getTranslations } from '../i18n/utils';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import PhotonSpectrumBand from '../components/PhotonSpectrumBand.astro';
 
 interface Props {
   locale: Locale;
@@ -57,12 +58,17 @@ const contentMap = {
 const doc = contentMap[page];
 ---
 <BaseLayout title={`${doc.title} | ${SITE_CONFIG.name}`} description={doc.summary} locale={locale} canonicalPath={doc.path}>
-  <section class="section">
+  <section class="photon-page-hero">
     <div class="container container--narrow">
       <span class="eyebrow"><Icon name="file-text" size={14} /> {t.footer.legal}</span>
-      <h1 style="font-size: clamp(1.9rem, 3.6vw, 2.75rem); margin-block: 0.65rem 0.75rem;">{doc.title}</h1>
+      <h1>{doc.title}</h1>
       <p class="lead">{doc.summary}</p>
-      <div class="prose" style="margin-block-start: 2rem;">
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container container--narrow">
+      <div class="photon-prose-card prose reveal">
         {doc.sections.map((s) => (
           <>
             <h2>{s.h}</h2>
@@ -72,4 +78,6 @@ const doc = contentMap[page];
       </div>
     </div>
   </section>
+
+  <PhotonSpectrumBand locale={locale} />
 </BaseLayout>

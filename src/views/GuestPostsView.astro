@@ -1,8 +1,10 @@
 ---
 import { SITE_CONFIG, type Locale } from '../config/site';
+import { PARTNER_SITES, PLACEMENT_PRICING } from '../config/network';
 import { getTranslations, localePath } from '../i18n/utils';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import PhotonSpectrumBand from '../components/PhotonSpectrumBand.astro';
 
 interface Props {
   locale: Locale;
@@ -12,72 +14,131 @@ const { locale } = Astro.props;
 const t = getTranslations(locale);
 ---
 <BaseLayout
-  title={`${t.footer.guestPosts} | ${SITE_CONFIG.name}`}
-  description="Editorial guidelines, accepted niches, turnaround SLA, and submission workflow for guest posts on Nuvora."
+  title={`${t.footer.guestPosts} (${PLACEMENT_PRICING.guestPost}) | ${SITE_CONFIG.name}`}
+  description="Editorial guest posts ($300) across Nuvora and partner websites—human-edited, permanent dofollow links, and 24–48h turnaround."
   locale={locale}
   canonicalPath="/services/guest-posts/"
 >
-  <section class="section">
+  <section class="photon-page-hero">
     <div class="container container--narrow">
       <span class="eyebrow"><Icon name="pen-tool" size={14} /> {t.eyebrows.services}</span>
-      <h1 class="subpage-title">{t.footer.guestPosts} — Write for Nuvora</h1>
+      <h1>{t.footer.guestPosts} &mdash; Write for Nuvora</h1>
       <p class="lead">
         We welcome original, practical articles on AI tools, SaaS engineering, automation, and technical SEO. Every submission is reviewed by human editors for accuracy, originality, and reader value.
       </p>
+    </div>
+  </section>
 
-      <div class="grid grid--2" style="margin-block: 2rem;">
-        <div class="card">
-          <div class="card__body">
-            <span class="badge">Accepted Niches</span>
-            <h3>What We Publish</h3>
-            <ul class="clean-list">
-              <li><Icon name="check" size={16} /> AI tools, agents &amp; developer workflows</li>
-              <li><Icon name="check" size={16} /> Technical SEO, schema &amp; growth playbooks</li>
-              <li><Icon name="check" size={16} /> SaaS reviews, comparisons &amp; case studies</li>
-              <li><Icon name="check" size={16} /> No-code / API automation tutorials</li>
-            </ul>
-          </div>
+  <section class="section">
+    <div class="container container--narrow">
+      <div class="grid grid--2" style="margin-block: 0 2rem;">
+        <div class="photon-bento-tile photon-bento-tile--forest reveal">
+          <span class="photon-mono-kicker">// ACCEPTED NICHES</span>
+          <h3>What We Publish</h3>
+          <ul class="clean-list" style="color: rgba(255,255,255,0.9);">
+            <li><Icon name="check" size={16} /> AI tools, agents &amp; developer workflows</li>
+            <li><Icon name="check" size={16} /> Technical SEO, schema &amp; growth playbooks</li>
+            <li><Icon name="check" size={16} /> SaaS reviews, comparisons &amp; case studies</li>
+            <li><Icon name="check" size={16} /> No-code / API automation tutorials</li>
+          </ul>
         </div>
-        <div class="card">
-          <div class="card__body">
-            <span class="badge badge--amber">Editorial Standards</span>
-            <h3>Quality Checklist</h3>
-            <ul class="clean-list">
-              <li><Icon name="check" size={16} /> 1,000+ words, 100% original &amp; fact-checked</li>
-              <li><Icon name="check" size={16} /> Clear structure (H2/H3, tables, takeaways)</li>
-              <li><Icon name="check" size={16} /> Max 1–2 relevant, natural contextual links</li>
-              <li><Icon name="check" size={16} /> 24–48h editorial turnaround SLA</li>
-            </ul>
-          </div>
+        <div class="photon-bento-tile photon-bento-tile--dark reveal">
+          <span class="photon-mono-kicker" style="color: #4bb3fd;">// EDITORIAL STANDARDS</span>
+          <h3>Quality Checklist</h3>
+          <ul class="clean-list">
+            <li><Icon name="check" size={16} /> 1,000+ words, 100% original &amp; fact-checked</li>
+            <li><Icon name="check" size={16} /> Clear structure (H2/H3, tables, takeaways)</li>
+            <li><Icon name="check" size={16} /> Max 1&ndash;2 relevant, natural contextual links</li>
+            <li><Icon name="check" size={16} /> 24&ndash;48h editorial turnaround SLA</li>
+          </ul>
         </div>
       </div>
 
-      <div class="cta-box">
+      <div class="photon-bento-tile photon-bento-tile--peach reveal" style="margin-block-end: 2rem; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
         <div>
-          <h3>Ready to submit a pitch or draft?</h3>
-          <p>Send your topic idea and target URL to our editorial desk.</p>
+          <span class="photon-mono-kicker">// TRANSPARENT RATE &middot; ALL NICHES SUPPORTED</span>
+          <h2 style="margin: 0.25rem 0 0.25rem; font-size: 1.75rem;">{PLACEMENT_PRICING.guestPost} per Guest Post</h2>
+          <p style="margin: 0;">Includes human editorial review, permanent dofollow placement, and fast indexing. Email <a href={`mailto:${SITE_CONFIG.contact.email}`} style="text-decoration:underline; font-weight:600;">{SITE_CONFIG.contact.email}</a> for bulk rates.</p>
         </div>
-        <a href={localePath(locale, '/contact/')} class="btn btn--primary">
-          Submit Pitch
+        <a href={`${localePath(locale, '/contact/')}?service=guest-post`} class="photon-pill-btn photon-pill-btn--black">
+          <span>Book Guest Post ({PLACEMENT_PRICING.guestPost})</span>
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+
+      <div style="margin-block-end: 2rem;">
+        <span class="photon-mono-kicker" style="color: var(--accent-primary);">// PUBLISHER NETWORK &middot; ALL WEBSITE NICHES</span>
+        <h2 style="margin: 0.35rem 0 1rem; font-size: 1.45rem;">Available Partner Websites</h2>
+        <div class="grid grid--3">
+          {PARTNER_SITES.map((site) => (
+            <a href={site.url} target="_blank" rel="noopener noreferrer" class={`photon-bento-tile photon-bento-tile--${site.accent} reveal`}>
+              <span class="photon-mono-kicker">// {site.niche}</span>
+              <h3 style="margin: 0.2rem 0 0; font-size: 1.15rem;">{site.name}</h3>
+              <p style="margin: 0; font-size: 0.88rem;">{site.desc}</p>
+              <span style="margin-block-start: auto; font-family: var(--font-mono); font-size: 0.74rem; opacity: 0.85;">{site.url.replace(/^https?:\/\//, '').replace(/\/$/, '')} &nearr;</span>
+            </a>
+          ))}
+          <a
+            href={`mailto:${SITE_CONFIG.contact.email}?subject=Guest%20Post%20Website%20List%20%26%20Rates`}
+            class="photon-bento-tile photon-bento-tile--dark reveal"
+            style="border-style: dashed; border-color: rgba(75, 179, 253, 0.45);"
+          >
+            <span class="photon-mono-kicker" style="color: #4bb3fd;">// MORE WEBSITES &amp; RATES</span>
+            <h3 style="margin: 0.2rem 0 0; font-size: 1.15rem;">All Niches &amp; Bulk Rates</h3>
+            <p style="margin: 0; font-size: 0.88rem;">Email us for our full multi-niche site sheet &amp; volume discounts.</p>
+            <span style="margin-block-start: auto; font-family: var(--font-mono); font-size: 0.74rem; color: #4bb3fd;">Mail {SITE_CONFIG.contact.email} &rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="photon-bento-tile photon-bento-tile--blue reveal" style="flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
+        <div>
+          <span class="photon-mono-kicker">// SUBMISSION DESK</span>
+          <h3 style="margin: 0.25rem 0 0.25rem;">Ready to submit a pitch or draft?</h3>
+          <p style="margin: 0;">Send your topic idea and target URL to our editorial desk.</p>
+        </div>
+        <a href={`${localePath(locale, '/contact/')}?service=guest-post`} class="photon-pill-btn photon-pill-btn--black">
+          <span>Submit Pitch</span>
           <Icon name="arrow-right" size={16} />
         </a>
       </div>
     </div>
   </section>
+
+  <section class="section" style="background: #000000; color: #ffffff;">
+    <div class="container container--narrow">
+      <span class="photon-mono-kicker" style="color: #4bb3fd;">// ALSO AVAILABLE</span>
+      <h2 class="section__title" style="color: #ffffff; margin: 0.35rem 0 1.25rem;">Pair Guest Posts With Full Growth</h2>
+      <div class="grid grid--3">
+        <a href={localePath(locale, '/services/link-insertions/')} class="photon-bento-tile photon-bento-tile--dark reveal">
+          <span class="photon-mono-kicker" style="color: #4bb3fd;">$200</span>
+          <h3 style="margin: 0; font-size: 1.05rem;">Link Insertions</h3>
+          <p style="margin: 0; font-size: 0.86rem;">Niche edits inside indexed guides.</p>
+        </a>
+        <a href={localePath(locale, '/services/web-development/')} class="photon-bento-tile photon-bento-tile--dark reveal">
+          <span class="photon-mono-kicker" style="color: #4bb3fd;">ENGINEERING</span>
+          <h3 style="margin: 0; font-size: 1.05rem;">Web Development</h3>
+          <p style="margin: 0; font-size: 0.86rem;">Fast sites built to rank.</p>
+        </a>
+        <a href={localePath(locale, '/services/digital-marketing/')} class="photon-bento-tile photon-bento-tile--dark reveal">
+          <span class="photon-mono-kicker" style="color: #4bb3fd;">PAID ADS</span>
+          <h3 style="margin: 0; font-size: 1.05rem;">Meta &amp; Google Ads</h3>
+          <p style="margin: 0; font-size: 0.86rem;">Full-funnel lead acquisition.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <PhotonSpectrumBand locale={locale} />
 </BaseLayout>
 
 <style>
-  .subpage-title {
-    font-size: clamp(1.9rem, 3.6vw, 2.75rem);
-    margin-block: 0.65rem 0.75rem;
-  }
   .clean-list {
     list-style: none;
     padding: 0;
     margin: 0.5rem 0 0;
     display: grid;
-    gap: 0.6rem;
-    color: var(--text-secondary);
+    gap: 0.65rem;
     font-size: 0.94rem;
   }
   .clean-list li {
@@ -85,18 +146,4 @@ const t = getTranslations(locale);
     align-items: center;
     gap: 0.5rem;
   }
-  .cta-box {
-    margin-block-start: 2rem;
-    padding: 1.5rem;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--border-strong);
-    background-color: var(--bg-subtle);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-  }
-  .cta-box h3 { margin-block-end: 0.25rem; }
-  .cta-box p { margin: 0; color: var(--text-secondary); }
 </style>

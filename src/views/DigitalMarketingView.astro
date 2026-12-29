@@ -1,0 +1,244 @@
+---
+import { SITE_CONFIG, type Locale } from '../config/site';
+import { getTranslations, localePath } from '../i18n/utils';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import PhotonSpectrumBand from '../components/PhotonSpectrumBand.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+
+const channels = [
+  { step: 'META', title: 'Meta Ads (FB & IG)', desc: 'Dynamic creative testing, Advantage+ shopping & lead forms, CAPI server tracking, and retargeting.' },
+  { step: 'GOOGLE', title: 'Google Search & PMax', desc: 'High-intent exact/phrase keyword campaigns, negative keyword sculpting, and ROAS bidding.' },
+  { step: 'FUNNELS', title: 'CRO Landing Pages', desc: 'Fast, message-matched landing pages engineered to turn paid clicks into qualified leads.' },
+  { step: 'ANALYTICS', title: 'Attribution & Reporting', desc: 'Clean GA4 conversion events, UTM governance, and weekly CPL / ROAS optimization.' },
+];
+
+const faqs = [
+  { q: 'Do you manage both Meta Ads and Google Ads together?', a: 'Yes. We pair demand-capture Google Search ads with demand-generation Meta (Facebook & Instagram) creative funnels.' },
+  { q: 'Can you build the landing pages for our ad campaigns?', a: 'Yes—our Web Development desk builds ultra-fast, message-matched landing pages to maximize Quality Score and conversion rates.' },
+  { q: 'How does paid advertising help our organic SEO?', a: 'Paid search immediately identifies the highest-converting keywords and messaging, which we then lock into permanent SEO pages and link building.' },
+];
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Meta Ads, Google Ads & Digital Marketing',
+  provider: { '@type': 'Organization', name: SITE_CONFIG.name, url: SITE_CONFIG.siteUrl },
+  description: 'Full-funnel Meta Ads, Google Search & Performance Max campaigns, AI video ad creatives, and landing page CRO.',
+  areaServed: 'Global',
+};
+---
+<BaseLayout
+  title={`Meta Ads, Google Ads & Digital Marketing | ${SITE_CONFIG.name}`}
+  description="Full-funnel digital marketing: Meta Ads (Facebook & Instagram), Google Search & Performance Max, creative testing, and CRO."
+  locale={locale}
+  canonicalPath="/services/digital-marketing/"
+  schema={serviceSchema}
+>
+  <section class="photon-page-hero">
+    <div class="container">
+      <div style="max-width: 72ch;">
+        <span class="eyebrow"><Icon name="trending-up" size={14} /> {t.eyebrows.services}</span>
+        <h1>Meta Ads, Google Ads &amp; Full-Funnel Digital Marketing</h1>
+        <p class="lead">
+          Pair organic SEO authority with high-intent paid acquisition. We manage Meta Ads, Google Search &amp; Shopping campaigns, retargeting funnels, and conversion rate optimization.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.85rem; margin-block-start: 1.5rem;">
+          <a href={`${localePath(locale, '/contact/')}?service=digital-marketing`} class="photon-pill-btn photon-pill-btn--white">
+            <span>Launch Your Ad Campaign</span>
+            <Icon name="arrow-right" size={16} />
+          </a>
+          <a href={localePath(locale, '/services/web-development/')} class="btn btn--outline">
+            <span>See Landing Page Builds</span>
+          </a>
+          <a href={localePath(locale, '/services/seo/')} class="btn btn--outline">
+            <span>Pair With SEO Rankings</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Campaign & Video Ad Studio (Ploy-inspired) -->
+  <section class="section">
+    <div class="container">
+      <div class="ploy-demo-box reveal">
+        <span class="photon-mono-kicker" style="color: #4bb3fd;">// INTERACTIVE CAMPAIGN STUDIO</span>
+        <h2 style="color: #ffffff; margin: 0.35rem 0 0.25rem; font-size: clamp(1.45rem, 2.6vw, 2rem);">
+          Select an Acquisition Channel to Inspect Strategy
+        </h2>
+        <p style="color: #a1a1aa; margin: 0; max-width: 62ch;">
+          Switch between Meta Ads, Google Search &amp; PMax, and AI Video Creative loops to see deliverables and launch options.
+        </p>
+
+        <div class="ploy-tab-bar" role="tablist" aria-label="Paid acquisition channels">
+          <button type="button" class="ploy-tab is-active" data-ad-preset="meta" role="tab" aria-selected="true">Meta Ads (FB &amp; IG)</button>
+          <button type="button" class="ploy-tab" data-ad-preset="google" role="tab" aria-selected="false">Google Search &amp; PMax</button>
+          <button type="button" class="ploy-tab" data-ad-preset="video" role="tab" aria-selected="false">Video &amp; UGC Creatives</button>
+        </div>
+
+        <div class="grid grid--3">
+          <div class="photon-bento-tile photon-bento-tile--dark" style="background: rgba(255,255,255,0.04);">
+            <span class="photon-mono-kicker" style="color: #4bb3fd;">// PRIMARY OBJECTIVE</span>
+            <strong id="ad-metric" style="font-size: 1.65rem; line-height: 1.15; color: #f472b6;">ROAS + Lead Volume</strong>
+            <p id="ad-detail" style="margin: 0; font-size: 0.88rem;">Hook-tested Reels/Stories + Advantage+ retargeting with CAPI tracking.</p>
+          </div>
+          <div class="photon-bento-tile photon-bento-tile--dark" style="background: rgba(255,255,255,0.04);">
+            <span class="photon-mono-kicker" style="color: #4bb3fd;">// FUNNEL PAIRING</span>
+            <h3 id="ad-funnel-title" style="margin: 0.2rem 0 0; font-size: 1.15rem;">Dedicated CRO Landing Page</h3>
+            <p id="ad-funnel-desc" style="margin: 0; font-size: 0.88rem;">Matched offer headline, instant form &amp; WhatsApp/CRM routing.</p>
+          </div>
+          <a href={`${localePath(locale, '/contact/')}?service=digital-marketing`} class="photon-bento-tile photon-bento-tile--violet">
+            <span class="photon-mono-kicker">// LAUNCH CAMPAIGN</span>
+            <h3 id="ad-cta-title" style="margin: 0.2rem 0 0; font-size: 1.15rem;">Book Meta Ads Sprint</h3>
+            <p style="margin: 0; font-size: 0.88rem;">Includes pixel/CAPI audit, creative brief &amp; campaign setup.</p>
+            <span class="photon-bento-tile__cta">Start Campaign <Icon name="arrow-right" size={14} /></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clickable Bento Cards -->
+  <section class="section" style="padding-block-start: 0;">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <span class="photon-mono-kicker" style="color: var(--accent-primary);">// PAID ACQUISITION STACK</span>
+          <h2 class="section__title" style="margin-top: 0.35rem;">Performance Campaigns Built for Profitable Scale</h2>
+        </div>
+      </div>
+      <div class="grid grid--2">
+        <a href={`${localePath(locale, '/contact/')}?service=digital-marketing`} class="photon-bento-tile photon-bento-tile--violet reveal">
+          <span class="photon-mono-kicker">// META ADS</span>
+          <h3>Facebook &amp; Instagram Performance</h3>
+          <p>Hook-tested creatives, Advantage+ &amp; lookalike audiences, pixel/CAPI tracking, and full-funnel retargeting.</p>
+          <span class="photon-bento-tile__cta">Book Meta Ads <Icon name="arrow-right" size={14} /></span>
+        </a>
+        <a href={`${localePath(locale, '/contact/')}?service=digital-marketing`} class="photon-bento-tile photon-bento-tile--teal reveal">
+          <span class="photon-mono-kicker">// GOOGLE ADS</span>
+          <h3>Search, Display &amp; PMax Campaigns</h3>
+          <p>High-intent keyword bidding, negative keyword hygiene, ad copy testing, and GA4 conversion attribution.</p>
+          <span class="photon-bento-tile__cta">Book Google Ads <Icon name="arrow-right" size={14} /></span>
+        </a>
+        <a href={localePath(locale, '/services/web-development/')} class="photon-bento-tile photon-bento-tile--royal reveal">
+          <span class="photon-mono-kicker">// CREATIVE &amp; CRO</span>
+          <h3>Ad Creatives &amp; Landing Funnels</h3>
+          <p>Dedicated landing pages matched to ad intent, A/B headline tests, and fast lead-capture forms.</p>
+          <span class="photon-bento-tile__cta">Explore Landing Builds <Icon name="arrow-right" size={14} /></span>
+        </a>
+        <a href={localePath(locale, '/services/seo/')} class="photon-bento-tile photon-bento-tile--dark reveal">
+          <span class="photon-mono-kicker" style="color: #4bb3fd;">// INTEGRATED GROWTH</span>
+          <h3>Paid + Organic Compounding</h3>
+          <p>Use paid search data to validate winning keywords, then lock in permanent rankings with SEO &amp; link building.</p>
+          <span class="photon-bento-tile__cta" style="color: #4bb3fd;">Pair With SEO <Icon name="arrow-right" size={14} /></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background: #000000; color: #ffffff;">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <span class="photon-mono-kicker" style="color: #4bb3fd;">// EXECUTION PILLARS</span>
+          <h2 class="section__title" style="color: #ffffff; margin-top: 0.35rem;">How We Scale ROAS &amp; Qualified Leads</h2>
+        </div>
+      </div>
+      <div class="grid grid--4">
+        {channels.map((c) => (
+          <a href={`${localePath(locale, '/contact/')}?service=digital-marketing`} class="photon-bento-tile photon-bento-tile--dark reveal">
+            <span class="photon-mono-kicker" style="color: #4bb3fd;">// {c.step}</span>
+            <h3 style="margin: 0.25rem 0 0; font-size: 1.1rem;">{c.title}</h3>
+            <p style="margin: 0; font-size: 0.88rem;">{c.desc}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--subtle">
+    <div class="container container--narrow">
+      <span class="photon-mono-kicker" style="color: var(--accent-primary);">// FAQ</span>
+      <h2 class="section__title" style="margin-block: 0.35rem 1.5rem;">Digital Marketing Questions</h2>
+      <div class="faq-list">
+        {faqs.map((f) => (
+          <details class="faq-item">
+            <summary>
+              <span>{f.q}</span>
+              <Icon name="chevron-down" size={18} />
+            </summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <PhotonSpectrumBand
+    locale={locale}
+    title="Ready to Scale Meta & Google Ads?"
+    subtitle="Send your product or service URL and monthly target—we will map a full-funnel paid + organic plan."
+    primaryHref={`${localePath(locale, '/contact/')}?service=digital-marketing`}
+    primaryLabel="Book Campaign Strategy"
+    secondaryHref={localePath(locale, '/services/')}
+    secondaryLabel="View All Services"
+  />
+
+  <script is:inline>
+    (function () {
+      const presets = {
+        meta: {
+          metric: 'ROAS + Lead Volume',
+          detail: 'Hook-tested Reels/Stories + Advantage+ retargeting with CAPI tracking.',
+          funnelTitle: 'Dedicated CRO Landing Page',
+          funnelDesc: 'Matched offer headline, instant form & WhatsApp/CRM routing.',
+          ctaTitle: 'Book Meta Ads Sprint',
+        },
+        google: {
+          metric: 'High-Intent Capture',
+          detail: 'Exact & phrase search campaigns, negative keyword hygiene & PMax.',
+          funnelTitle: 'Quality Score 9–10 Pages',
+          funnelDesc: 'Sub-second Astro pages tuned for lower CPC and higher conversions.',
+          ctaTitle: 'Book Google Ads Sprint',
+        },
+        video: {
+          metric: '3x Hook Retention',
+          detail: 'AI UGC scripts, Reels/Shorts variations & rapid creative iteration.',
+          funnelTitle: 'Multi-Platform Creative Kit',
+          funnelDesc: 'Formatted for Instagram Reels, Facebook Feed, YouTube Shorts & TikTok.',
+          ctaTitle: 'Book Video Ad Sprint',
+        },
+      };
+      const tabs = document.querySelectorAll('[data-ad-preset]');
+      const mEl = document.getElementById('ad-metric');
+      const dEl = document.getElementById('ad-detail');
+      const ftEl = document.getElementById('ad-funnel-title');
+      const fdEl = document.getElementById('ad-funnel-desc');
+      const cEl = document.getElementById('ad-cta-title');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const key = tab.getAttribute('data-ad-preset') || 'meta';
+          const data = presets[key] || presets.meta;
+          tabs.forEach(function (t) {
+            t.classList.remove('is-active');
+            t.setAttribute('aria-selected', 'false');
+          });
+          tab.classList.add('is-active');
+          tab.setAttribute('aria-selected', 'true');
+          if (mEl) mEl.textContent = data.metric;
+          if (dEl) dEl.textContent = data.detail;
+          if (ftEl) ftEl.textContent = data.funnelTitle;
+          if (fdEl) fdEl.textContent = data.funnelDesc;
+          if (cEl) cEl.textContent = data.ctaTitle;
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

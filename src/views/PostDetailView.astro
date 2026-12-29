@@ -5,6 +5,7 @@ import { getTranslations, localePath } from '../i18n/utils';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import PostCard from '../components/PostCard.astro';
+import PhotonSpectrumBand from '../components/PhotonSpectrumBand.astro';
 
 interface Props {
   post: CollectionEntry<'posts'>;
@@ -70,7 +71,7 @@ const breadcrumbSchema = {
   showReadingProgress={true}
 >
   <article class="post-page">
-    <header class="post-hero">
+    <header class="post-hero photon-page-hero">
       <div class="container container--narrow">
         <div class="post-hero__meta">
           <span class="badge">{post.data.category}</span>
@@ -84,10 +85,10 @@ const breadcrumbSchema = {
 
         <div class="post-byline">
           <div class="post-byline__author">
-            <img src={SITE_CONFIG.logo.iconColor} alt={post.data.author} width="38" height="38" />
+            <img src={SITE_CONFIG.logo.iconWhite} alt={post.data.author} width="38" height="38" />
             <div>
-              <strong>{post.data.author}</strong>
-              <span>{post.data.authorRole}</span>
+              <strong style="color:#ffffff;">{post.data.author}</strong>
+              <span style="color:#a1a1aa;">{post.data.authorRole}</span>
             </div>
           </div>
           <div class="post-share">
@@ -176,6 +177,8 @@ const breadcrumbSchema = {
     </div>
   </section>
 
+  <PhotonSpectrumBand locale={locale} />
+
   <script is:inline>
     (function () {
       const btn = document.getElementById('copy-link-btn');
@@ -255,8 +258,14 @@ const breadcrumbSchema = {
   }
 
   .post-byline__author img {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    object-fit: contain;
+    padding: 4px;
+    background: rgba(255, 255, 255, 0.08);
     border-radius: var(--radius-pill);
-    border: 1px solid var(--border-subtle);
+    border: 1px solid rgba(255, 255, 255, 0.16);
   }
 
   .post-byline__author div {

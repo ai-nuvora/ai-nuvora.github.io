@@ -1,9 +1,11 @@
 ---
 import { getCollection } from 'astro:content';
 import { SITE_CONFIG, type Locale } from '../config/site';
+import { PARTNER_SITES, PLACEMENT_PRICING } from '../config/network';
 import { getTranslations, localePath } from '../i18n/utils';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import PhotonSpectrumBand from '../components/PhotonSpectrumBand.astro';
 
 interface Props {
   locale: Locale;
@@ -16,21 +18,60 @@ const eligiblePosts = (await getCollection('posts'))
   .sort((a, b) => b.data.date.localeCompare(a.data.date));
 ---
 <BaseLayout
-  title={`${t.footer.linkInsertions} | ${SITE_CONFIG.name}`}
-  description="Contextual link insertion (niche edit) opportunities inside existing indexed Nuvora guides and articles."
+  title={`${t.footer.linkInsertions} (${PLACEMENT_PRICING.linkInsertion}) | ${SITE_CONFIG.name}`}
+  description="Contextual link insertions ($200) inside indexed Nuvora guides and partner websites across AI, SaaS, Tech, Business & Travel."
   locale={locale}
   canonicalPath="/services/link-insertions/"
 >
-  <section class="section">
+  <section class="photon-page-hero">
     <div class="container">
-      <div style="max-width: 68ch; margin-block-end: 2.5rem;">
+      <div style="max-width: 68ch;">
         <span class="eyebrow"><Icon name="link-2" size={14} /> {t.eyebrows.services}</span>
-        <h1 style="font-size: clamp(1.9rem, 3.6vw, 2.75rem); margin-block: 0.65rem 0.75rem;">
-          {t.footer.linkInsertions} (Niche Edits)
-        </h1>
+        <h1>{t.footer.linkInsertions} (Niche Edits)</h1>
         <p class="lead">
           Place relevant, editorially approved references inside existing indexed Nuvora articles and evergreen guides. Browse eligible placements below.
         </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="photon-bento-tile photon-bento-tile--forest reveal" style="margin-block-end: 2rem; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
+        <div>
+          <span class="photon-mono-kicker">// TRANSPARENT RATE &middot; ALL NICHES SUPPORTED</span>
+          <h2 style="margin: 0.25rem 0 0.25rem; font-size: 1.75rem;">{PLACEMENT_PRICING.linkInsertion} per Link Insertion</h2>
+          <p style="margin: 0;">Contextual niche edits inside already-indexed articles. Email <a href={`mailto:${SITE_CONFIG.contact.email}`} style="color:#ffffff; text-decoration:underline; font-weight:600;">{SITE_CONFIG.contact.email}</a> for bulk rates.</p>
+        </div>
+        <a href={`${localePath(locale, '/contact/')}?service=link-insertion`} class="photon-pill-btn photon-pill-btn--white">
+          <span>Request Link Insertion ({PLACEMENT_PRICING.linkInsertion})</span>
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+
+      <div style="margin-block-end: 2.5rem;">
+        <span class="photon-mono-kicker" style="color: var(--accent-primary);">// PUBLISHER NETWORK &middot; ALL WEBSITE NICHES</span>
+        <h2 style="margin: 0.35rem 0 1rem; font-size: 1.45rem;">Partner Websites for Niche Edits</h2>
+        <div class="grid grid--3">
+          {PARTNER_SITES.map((site) => (
+            <a href={site.url} target="_blank" rel="noopener noreferrer" class={`photon-bento-tile photon-bento-tile--${site.accent} reveal`}>
+              <span class="photon-mono-kicker">// {site.niche}</span>
+              <h3 style="margin: 0.2rem 0 0; font-size: 1.15rem;">{site.name}</h3>
+              <p style="margin: 0; font-size: 0.88rem;">{site.desc}</p>
+              <span style="margin-block-start: auto; font-family: var(--font-mono); font-size: 0.74rem; opacity: 0.85;">{site.url.replace(/^https?:\/\//, '').replace(/\/$/, '')} &nearr;</span>
+            </a>
+          ))}
+          <a
+            href={`mailto:${SITE_CONFIG.contact.email}?subject=Link%20Insertion%20Website%20List%20%26%20Rates`}
+            class="photon-bento-tile photon-bento-tile--dark reveal"
+            style="border-style: dashed; border-color: rgba(75, 179, 253, 0.45);"
+          >
+            <span class="photon-mono-kicker" style="color: #4bb3fd;">// MORE WEBSITES &amp; RATES</span>
+            <h3 style="margin: 0.2rem 0 0; font-size: 1.15rem;">All Niches &amp; Bulk Rates</h3>
+            <p style="margin: 0; font-size: 0.88rem;">Email us for our full niche-edit inventory &amp; custom package rates.</p>
+            <span style="margin-block-start: auto; font-family: var(--font-mono); font-size: 0.74rem; color: #4bb3fd;">Mail {SITE_CONFIG.contact.email} &rarr;</span>
+          </a>
+        </div>
       </div>
 
       <div class="grid grid--3">
@@ -45,7 +86,7 @@ const eligiblePosts = (await getCollection('posts'))
                 <a href={localePath(locale, `/posts/${post.id}/`)}>{post.data.title}</a>
               </h2>
               <p style="font-size:0.9rem; color:var(--text-secondary); margin:0 0 0.75rem;">{post.data.excerpt}</p>
-              <a href={localePath(locale, '/contact/')} class="btn btn--outline" style="margin-block-start:auto;">
+              <a href={`${localePath(locale, '/contact/')}?service=link-insertion`} class="btn btn--outline" style="margin-block-start:auto;">
                 Request Placement
                 <Icon name="arrow-right" size={15} />
               </a>
@@ -55,4 +96,6 @@ const eligiblePosts = (await getCollection('posts'))
       </div>
     </div>
   </section>
+
+  <PhotonSpectrumBand locale={locale} />
 </BaseLayout>

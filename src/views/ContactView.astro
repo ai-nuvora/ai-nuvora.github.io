@@ -3,6 +3,7 @@ import { SITE_CONFIG, type Locale } from '../config/site';
 import { getTranslations } from '../i18n/utils';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import PhotonSpectrumBand from '../components/PhotonSpectrumBand.astro';
 
 interface Props {
   locale: Locale;
@@ -17,14 +18,18 @@ const t = getTranslations(locale);
   locale={locale}
   canonicalPath="/contact/"
 >
-  <section class="section">
+  <section class="photon-page-hero">
     <div class="container">
-      <div style="max-width: 64ch; margin-block-end: 2.5rem;">
+      <div style="max-width: 64ch;">
         <span class="eyebrow"><Icon name="mail" size={14} /> {t.eyebrows.officePartnerships}</span>
-        <h1 style="font-size: clamp(1.9rem, 3.6vw, 2.75rem); margin-block: 0.65rem 0.75rem;">{t.nav.contact}</h1>
+        <h1>{t.nav.contact}</h1>
         <p class="lead">Have a guest post pitch, link insertion request, or SEO audit scope? Reach our editorial desk directly.</p>
       </div>
+    </div>
+  </section>
 
+  <section class="section">
+    <div class="container">
       <div class="contact-grid">
         <form
           class="card contact-form"
@@ -49,9 +54,11 @@ const t = getTranslations(locale);
             <div class="form-field">
               <label for="c-type">Inquiry Type *</label>
               <select id="c-type" name="type" required>
+                <option value="web-development">Web Development &amp; Ranking Site</option>
+                <option value="digital-marketing">Meta Ads, Google Ads &amp; Digital Marketing</option>
+                <option value="seo">SEO &amp; Content Strategy</option>
                 <option value="guest-post">Guest Post / Write for Us</option>
                 <option value="link-insertion">Link Insertion (Niche Edit)</option>
-                <option value="seo">SEO &amp; Content Strategy</option>
                 <option value="other">General Editorial / Partnership</option>
               </select>
             </div>
@@ -75,24 +82,46 @@ const t = getTranslations(locale);
           </div>
         </form>
 
-        <aside class="contact-sidebar">
-          <div class="card">
-            <div class="card__body">
-              <span class="badge">Direct Channels</span>
-              <h3>Editorial Desk</h3>
-              <p><strong>Email:</strong> <a href={`mailto:${SITE_CONFIG.contact.email}`}>{SITE_CONFIG.contact.email}</a></p>
-              <p><strong>WhatsApp:</strong> <a href={`https://wa.me/${SITE_CONFIG.contact.whatsappNumber}`} target="_blank" rel="noopener noreferrer">{SITE_CONFIG.contact.whatsappDisplay}</a></p>
-              <p><strong>Response SLA:</strong> {SITE_CONFIG.contact.responseSla}</p>
-              <p><strong>Desk:</strong> {SITE_CONFIG.contact.location}</p>
+        <aside class="contact-sidebar" style="display: flex; flex-direction: column; gap: 1.15rem;">
+          <div class="photon-bento-tile photon-bento-tile--dark">
+            <span class="photon-mono-kicker" style="color: #4bb3fd;">// DIRECT CHANNELS</span>
+            <h3 style="margin: 0.25rem 0 0.5rem;">Editorial &amp; Growth Desk</h3>
+            <p><strong>Email:</strong> <a href={`mailto:${SITE_CONFIG.contact.email}`} style="color:#ffffff; text-decoration:underline;">{SITE_CONFIG.contact.email}</a></p>
+            <p><strong>WhatsApp:</strong> <a href={`https://wa.me/${SITE_CONFIG.contact.whatsappNumber}`} target="_blank" rel="noopener noreferrer" style="color:#ffffff; text-decoration:underline;">{SITE_CONFIG.contact.whatsappDisplay}</a></p>
+            <p><strong>Response SLA:</strong> {SITE_CONFIG.contact.responseSla}</p>
+            <p><strong>Desk:</strong> {SITE_CONFIG.contact.location}</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; margin-block-start: 0.75rem;">
+              <a href={`https://wa.me/${SITE_CONFIG.contact.whatsappNumber}`} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" style="color:#4ade80;"><Icon name="whatsapp" size={20} /></a>
+              <a href={SITE_CONFIG.socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" style="color:#f472b6;"><Icon name="instagram" size={20} /></a>
+              <a href={SITE_CONFIG.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" style="color:#60a5fa;"><Icon name="linkedin" size={20} /></a>
+              <a href={SITE_CONFIG.socials.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" style="color:#93c5fd;"><Icon name="facebook" size={20} /></a>
+              <a href={SITE_CONFIG.socials.pinterest} target="_blank" rel="noopener noreferrer" aria-label="Pinterest" style="color:#fca5a5;"><Icon name="pinterest" size={20} /></a>
+              <a href={SITE_CONFIG.socials.x} target="_blank" rel="noopener noreferrer" aria-label="X" style="color:#ffffff;"><Icon name="x-brand" size={18} /></a>
             </div>
+          </div>
+
+          <div class="photon-bento-tile photon-bento-tile--forest">
+            <span class="photon-mono-kicker">// WHAT HAPPENS NEXT</span>
+            <h3 style="margin: 0.25rem 0 0.35rem;">24h Editorial Review</h3>
+            <p style="margin: 0; font-size: 0.9rem;">1. We review your target URL &amp; topic fit.<br/>2. You receive exact placement or audit options.<br/>3. Published live with full indexing check.</p>
           </div>
         </aside>
       </div>
     </div>
   </section>
 
+  <PhotonSpectrumBand locale={locale} />
+
   <script is:inline define:vars={{ email: SITE_CONFIG.contact.email, endpoint: SITE_CONFIG.forms.contactEndpoint }}>
     (function () {
+      const params = new URLSearchParams(window.location.search);
+      const preselect = params.get('service');
+      const typeSelect = document.getElementById('c-type');
+      if (preselect && typeSelect) {
+        const opt = Array.from(typeSelect.options).find((o) => o.value === preselect);
+        if (opt) typeSelect.value = preselect;
+      }
+
       const form = document.getElementById('contact-form');
       const status = document.getElementById('contact-status');
       const submitBtn = document.getElementById('contact-submit-btn');

@@ -13,8 +13,13 @@ const { post, locale } = Astro.props;
 const href = localePath(locale, `/posts/${post.id}/`);
 ---
 <article class="card reveal post-card" data-category={post.data.category} data-type={post.data.type} data-title={post.data.title.toLowerCase()}>
-  <a href={href} class="card__media">
-    <img src={post.data.coverImage} alt={post.data.coverAlt} loading="lazy" width="640" height="360" />
+  <a href={href} class="card__media" style="position: relative;">
+    <img src={post.data.coverImage} alt={post.data.coverAlt} loading="lazy" decoding="async" width="640" height="360" />
+    {post.data.featured ? (
+      <span class="vs-card-pill vs-card-pill--pink">Staff Pick</span>
+    ) : post.data.linkInsertionEligible ? (
+      <span class="vs-card-pill vs-card-pill--blue">Indexed</span>
+    ) : null}
   </a>
   <div class="card__body">
     <div class="post-card__meta">

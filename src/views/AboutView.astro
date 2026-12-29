@@ -1,8 +1,10 @@
 ---
+import { getCollection } from 'astro:content';
 import { SITE_CONFIG, type Locale } from '../config/site';
 import { getTranslations, localePath } from '../i18n/utils';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import PhotonSpectrumBand from '../components/PhotonSpectrumBand.astro';
 
 interface Props {
   locale: Locale;
@@ -10,6 +12,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = getTranslations(locale);
+const allPosts = await getCollection('posts');
 ---
 <BaseLayout
   title={`${t.nav.about} | ${SITE_CONFIG.name}`}
@@ -17,29 +20,125 @@ const t = getTranslations(locale);
   locale={locale}
   canonicalPath="/about/"
 >
-  <section class="section">
-    <div class="container container--narrow">
-      <span class="eyebrow"><Icon name="shield-check" size={14} /> {t.eyebrows.officePartnerships}</span>
-      <h1 style="font-size: clamp(1.9rem, 3.6vw, 2.75rem); margin-block: 0.65rem 0.75rem;">
-        About {SITE_CONFIG.name}
-      </h1>
-      <p class="lead">
-        Nuvora is an independent AI, software, and search growth publication built for founders, operators, and modern marketing teams.
-      </p>
-
-      <div class="prose" style="margin-block-start: 2rem;">
-        <h2>Our Editorial Mission</h2>
-        <p>
-          Most AI coverage recycles press releases without testing real workflows. Our desk evaluates tools hands-on, documents technical SEO practices on live domains, and publishes concise briefings that save teams hours of trial and error.
+  <!-- 1. Pure Black Photon Hero -->
+  <section class="photon-page-hero">
+    <div class="container">
+      <div style="max-width: 72ch;">
+        <span class="eyebrow"><Icon name="shield-check" size={14} /> {t.eyebrows.officePartnerships}</span>
+        <h1>Independent AI &amp; Search Intelligence, Built for Real Operators.</h1>
+        <p class="lead">
+          Nuvora evaluates AI tools hands-on, tests technical SEO frameworks on live domains, and publishes verified playbooks across 6 native languages.
         </p>
-
-        <h2>E-E-A-T &amp; Fact-Checking Standards</h2>
-        <ul>
-          <li><strong>First-Hand Testing:</strong> Guides and tool comparisons are grounded in verifiable workflows, reproducible checklists, and primary documentation.</li>
-          <li><strong>Clear Labeling:</strong> Sponsored contributions and editorial partnerships are reviewed for accuracy and clearly governed by our <a href={localePath(locale, '/editorial-policy/')}>Editorial Policy</a>.</li>
-          <li><strong>Continuous Updates:</strong> Evergreen playbooks include explicit update dates as search algorithms and AI pricing evolve.</li>
-        </ul>
       </div>
     </div>
   </section>
+
+  <!-- 2. Color-Coded Scale Bento -->
+  <section class="section">
+    <div class="container">
+      <div class="grid grid--4">
+        <div class="photon-bento-tile photon-bento-tile--forest reveal">
+          <span class="photon-mono-kicker">// LOCALES</span>
+          <strong style="font-size: 2.35rem; line-height: 1;">6</strong>
+          <p style="margin: 0; font-size: 0.9rem;">EN, ES, HI, AR (RTL), FR &amp; PT with full hreflang.</p>
+        </div>
+        <div class="photon-bento-tile photon-bento-tile--royal reveal">
+          <span class="photon-mono-kicker">// DESKS</span>
+          <strong style="font-size: 2.35rem; line-height: 1;">5</strong>
+          <p style="margin: 0; font-size: 0.9rem;">AI Tools, SEO, SaaS, Automation &amp; Tech News.</p>
+        </div>
+        <div class="photon-bento-tile photon-bento-tile--peach reveal">
+          <span class="photon-mono-kicker">// LIBRARY</span>
+          <strong style="font-size: 2.35rem; line-height: 1;">{allPosts.length}+</strong>
+          <p style="margin: 0; font-size: 0.9rem;">Indexed guides, tool benchmarks &amp; briefings.</p>
+        </div>
+        <div class="photon-bento-tile photon-bento-tile--dark reveal">
+          <span class="photon-mono-kicker" style="color: #4bb3fd;">// TURNAROUND</span>
+          <strong style="font-size: 2.35rem; line-height: 1;">24h</strong>
+          <p style="margin: 0; font-size: 0.9rem;">Editorial review SLA (Mon–Sat).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Dark Glassmorphic Methodology & E-E-A-T Showcase -->
+  <section class="section" style="background: #000000; color: #ffffff;">
+    <div class="container">
+      <div class="grid grid--2" style="align-items: start; gap: 2rem;">
+        <div class="photon-bento-tile photon-bento-tile--dark reveal" style="padding: 2rem;">
+          <span class="photon-mono-kicker" style="color: #4bb3fd;">// EDITORIAL METHODOLOGY</span>
+          <h2 style="font-size: clamp(1.5rem, 2.6vw, 2.1rem); margin: 0.35rem 0 0.75rem;">
+            Why teams trust Nuvora over generic AI blogs
+          </h2>
+          <p style="margin: 0 0 1.25rem;">
+            Most AI coverage recycles press releases without testing real workflows. Our desk evaluates software hands-on, documents technical SEO practices on production domains, and publishes concise briefings grounded in verifiable evidence.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+            <a href={localePath(locale, '/editorial-policy/')} class="photon-pill-btn photon-pill-btn--white">
+              Read Editorial Policy
+            </a>
+            <a href={localePath(locale, '/guides/')} class="photon-pill-btn photon-pill-btn--outline" style="background: transparent; color: #ffffff; border-color: rgba(255,255,255,0.25);">
+              Explore Guides
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid--2" style="gap: 1rem;">
+          <div class="photon-bento-tile photon-bento-tile--dark reveal">
+            <span class="photon-mono-kicker" style="color: #4bb3fd;">01</span>
+            <h3 style="margin: 0; font-size: 1.05rem;">First-Hand Testing</h3>
+            <p style="margin: 0; font-size: 0.86rem;">Every guide is built on reproducible checklists and primary docs.</p>
+          </div>
+          <div class="photon-bento-tile photon-bento-tile--dark reveal">
+            <span class="photon-mono-kicker" style="color: #4bb3fd;">02</span>
+            <h3 style="margin: 0; font-size: 1.05rem;">Clear Labeling</h3>
+            <p style="margin: 0; font-size: 0.86rem;">Partner placements follow strict editorial accuracy &amp; disclosure rules.</p>
+          </div>
+          <div class="photon-bento-tile photon-bento-tile--dark reveal">
+            <span class="photon-mono-kicker" style="color: #4bb3fd;">03</span>
+            <h3 style="margin: 0; font-size: 1.05rem;">Continuous Updates</h3>
+            <p style="margin: 0; font-size: 0.86rem;">Playbooks carry explicit update dates as models &amp; SERPs shift.</p>
+          </div>
+          <div class="photon-bento-tile photon-bento-tile--dark reveal">
+            <span class="photon-mono-kicker" style="color: #4bb3fd;">04</span>
+            <h3 style="margin: 0; font-size: 1.05rem;">LLM Citability</h3>
+            <p style="margin: 0; font-size: 0.86rem;">Structured JSON-LD, llms.txt &amp; answer-first formatting.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 5 Coverage Desks Directory -->
+  <section class="section">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <span class="photon-mono-kicker" style="color: var(--accent-primary);">// {t.eyebrows.coverageDesks}</span>
+          <h2 class="section__title" style="margin-top: 0.35rem;">{t.sections.desksTitle}</h2>
+          <p class="section__sub">{t.sections.desksSub}</p>
+        </div>
+      </div>
+      <div class="grid grid--3">
+        {t.desks.map((desk, idx) => {
+          const styles = [
+            'photon-bento-tile--blue',
+            'photon-bento-tile--forest',
+            'photon-bento-tile--peach',
+            'photon-bento-tile--violet',
+            'photon-bento-tile--teal',
+          ];
+          return (
+            <a href={`${localePath(locale, '/blog/')}?category=${encodeURIComponent(desk.category)}`} class={`photon-bento-tile ${styles[idx % styles.length]} reveal`}>
+              <span class="photon-mono-kicker">// DESK 0{idx + 1}</span>
+              <h3 style="margin: 0.25rem 0 0; font-size: 1.2rem;">{desk.title}</h3>
+              <p style="margin: 0; font-size: 0.9rem;">{desk.desc}</p>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <PhotonSpectrumBand locale={locale} />
 </BaseLayout>
