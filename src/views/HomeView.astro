@@ -19,12 +19,27 @@ const leadPost = allPosts.find((p) => p.data.featured) ?? allPosts[0];
 const newsPosts = allPosts.filter((p) => p.data.type === 'news').slice(0, 3);
 const guidePosts = allPosts.filter((p) => p.data.type === 'guide').slice(0, 3);
 const blogPosts = allPosts.filter((p) => p.data.type === 'blog').slice(0, 3);
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE_CONFIG.name,
+  url: SITE_CONFIG.siteUrl,
+  logo: `${SITE_CONFIG.siteUrl}${SITE_CONFIG.logo.iconColor}`,
+  sameAs: [SITE_CONFIG.socials.x, SITE_CONFIG.socials.linkedin, SITE_CONFIG.socials.github],
+  contactPoint: {
+    '@type': 'ContactPoint',
+    email: SITE_CONFIG.contact.email,
+    contactType: 'editorial',
+  },
+};
 ---
 <BaseLayout
   title={SITE_CONFIG.fullTitle}
   description={SITE_CONFIG.tagline}
   locale={locale}
   canonicalPath="/"
+  schema={orgSchema}
 >
   {SITE_CONFIG.announcementTicker.enabled && leadPost && (
     <div class="dispatch-bar">
@@ -55,6 +70,11 @@ const blogPosts = allPosts.filter((p) => p.data.type === 'blog').slice(0, 3);
           <a href={localePath(locale, '/services/')} class="btn btn--outline">
             {t.hero.ctaSecondary}
           </a>
+        </div>
+        <div class="hero-trust" aria-label="Editorial standards">
+          <span><Icon name="globe" size={14} /> 6 Languages</span>
+          <span><Icon name="layers" size={14} /> 5 Coverage Desks</span>
+          <span><Icon name="shield-check" size={14} /> E-E-A-T Verified</span>
         </div>
       </div>
 
@@ -325,6 +345,24 @@ const blogPosts = allPosts.filter((p) => p.data.type === 'blog').slice(0, 3);
     display: flex;
     flex-wrap: wrap;
     gap: 0.85rem;
+  }
+
+  .hero-trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.15rem;
+    margin-block-start: 1.5rem;
+    padding-block-start: 1.15rem;
+    border-block-start: 1px solid var(--border-subtle);
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  .hero-trust span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
   }
 
   .hero-lead__top {

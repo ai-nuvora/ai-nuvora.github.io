@@ -1,4 +1,5 @@
 ---
+import { getCollection } from 'astro:content';
 import { LANGUAGES, LOCALE_LIST, SITE_CONFIG, type Locale } from '../config/site';
 import { getAlternateLinks, getTranslations, localePath, stripLocalePrefix } from '../i18n/utils';
 import Icon from '../components/Icon.astro';
@@ -51,6 +52,18 @@ const baseWebSiteSchema = {
 };
 
 const schemas = Array.isArray(schema) ? [baseWebSiteSchema, ...schema] : schema ? [baseWebSiteSchema, schema] : [baseWebSiteSchema];
+
+const allSearchPosts = (await getCollection('posts'))
+  .sort((a, b) => b.data.date.localeCompare(a.data.date))
+  .map((p) => ({
+    title: p.data.title,
+    url: localePath(locale, `/posts/${p.id}/`),
+    category: p.data.category,
+    type: p.data.type,
+    excerpt: p.data.excerpt,
+    date: p.data.date,
+    tags: p.data.tags ?? [],
+  }));
 ---
 <!doctype html>
 <html lang={lang.code} dir={lang.dir}>
@@ -148,6 +161,10 @@ const schemas = Array.isArray(schema) ? [baseWebSiteSchema, ...schema] : schema 
             </select>
           </div>
 
+          <button type="button" class="icon-btn" id="search-modal-open" aria-label={t.filters.searchPlaceholder} title="Search (Ctrl+K)">
+            <Icon name="search" size={18} />
+          </button>
+
           <button type="button" class="icon-btn" id="theme-toggle" aria-label={t.common.themeToggle} title={t.common.themeToggle}>
             <span class="theme-icon-sun"><Icon name="sun" size={18} /></span>
             <span class="theme-icon-moon"><Icon name="moon" size={18} /></span>
@@ -240,6 +257,19 @@ const schemas = Array.isArray(schema) ? [baseWebSiteSchema, ...schema] : schema 
       </div>
     </footer>
 
+    <dialog id="search-dialog" class="search-dialog" aria-label={t.filters.searchPlaceholder}>
+      <div class="search-dialog__head">
+        <Icon name="search" size={18} />
+        <input id="global-search-input" type="search" placeholder={t.filters.searchPlaceholder} autocomplete="off" />
+        <kbd class="search-kbd">ESC</kbd>
+      </div>
+      <div id="global-search-results" class="search-dialog__results"></div>
+    </dialog>
+
+    <button type="button" id="back-to-top" class="back-to-top icon-btn" aria-label="Back to top" title="Back to top" hidden>
+      <Icon name="chevron-down" size={18} />
+    </button>
+
     <div class="mobile-sticky-cta">
       <a href={`https://wa.me/${SITE_CONFIG.contact.whatsappNumber}`} target="_blank" rel="noopener noreferrer" class="btn btn--primary">
         <Icon name="message-circle" size={18} />
@@ -311,17 +341,97 @@ const schemas = Array.isArray(schema) ? [baseWebSiteSchema, ...schema] : schema 
         }
 
         const progress = document.getElementById('reading-progress');
-        if (progress) {
+        const backToTop = document.getElementById('back-to-top');
+        if (progress || backToTop) {
           window.addEventListener(
             'scroll',
             function () {
-              const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-              const ratio = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
-              progress.style.transform = 'scaleX(' + ratio + ')';
+              if (progress) {
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const ratio = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+                progress.style.transform = 'scaleX(' + ratio + ')';
+              }
+              if (backToTop) {
+                backToTop.hidden = window.scrollY < 500;
+              }
             },
             { passive: true }
           );
         }
+        if (backToTop) {
+          backToTop.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
+      })();
+    </script>
+
+    <script is:inline define:vars={{ searchIndex: allSearchPosts, noResultsText: t.filters.noResults }}>
+      (function () {
+        const dialog = document.getElementById('search-dialog');
+        const openBtn = document.getElementById('search-modal-open');
+        const input = document.getElementById('global-search-input');
+        const results = document.getElementById('global-search-results');
+        if (!dialog || !openBtn || !input || !results) return;
+
+        function renderResults(query) {
+          const q = (query || '').trim().toLowerCase();
+          const matched = q
+            ? searchIndex.filter(function (item) {
+                return (
+                  item.title.toLowerCase().includes(q) ||
+                  item.category.toLowerCase().includes(q) ||
+                  item.excerpt.toLowerCase().includes(q) ||
+                  item.tags.some(function (tag) { return tag.toLowerCase().includes(q); })
+                );
+              })
+            : searchIndex.slice(0, 6);
+
+          results.replaceChildren();
+          if (matched.length === 0) {
+            const p = document.createElement('p');
+            p.className = 'search-empty';
+            p.textContent = noResultsText;
+            results.appendChild(p);
+            return;
+          }
+
+          matched.slice(0, 8).forEach(function (item) {
+            const a = document.createElement('a');
+            a.href = item.url;
+            a.className = 'search-result-item';
+            const meta = document.createElement('span');
+            meta.className = 'search-result-meta';
+            meta.textContent = item.category + ' · ' + item.date;
+            const title = document.createElement('strong');
+            title.textContent = item.title;
+            a.appendChild(meta);
+            a.appendChild(title);
+            results.appendChild(a);
+          });
+        }
+
+        function openSearch() {
+          if (typeof dialog.showModal === 'function') {
+            dialog.showModal();
+            input.value = '';
+            renderResults('');
+            setTimeout(function () { input.focus(); }, 20);
+          }
+        }
+
+        openBtn.addEventListener('click', openSearch);
+        input.addEventListener('input', function () { renderResults(input.value); });
+        dialog.addEventListener('click', function (e) {
+          if (e.target === dialog) dialog.close();
+        });
+        document.addEventListener('keydown', function (e) {
+          if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            if (dialog.open) dialog.close();
+            else openSearch();
+          }
+        });
       })();
     </script>
 
@@ -560,6 +670,100 @@ const schemas = Array.isArray(schema) ? [baseWebSiteSchema, ...schema] : schema 
         inset-block-end: 1rem;
         inset-inline-end: 1rem;
         z-index: 50;
+      }
+
+      .back-to-top {
+        position: fixed;
+        inset-block-end: 4.5rem;
+        inset-inline-end: 1.25rem;
+        z-index: 45;
+        box-shadow: var(--shadow-md);
+      }
+
+      .back-to-top svg {
+        transform: rotate(180deg);
+      }
+
+      .search-dialog {
+        width: min(92vw, 620px);
+        padding: 0;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-lg);
+        background-color: var(--bg-surface);
+        color: var(--text-primary);
+        box-shadow: var(--shadow-lg);
+        margin-block-start: 10vh;
+      }
+
+      .search-dialog::backdrop {
+        background: rgba(11, 14, 20, 0.58);
+        backdrop-filter: blur(4px);
+      }
+
+      .search-dialog__head {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.9rem 1.15rem;
+        border-block-end: 1px solid var(--border-subtle);
+        color: var(--text-muted);
+      }
+
+      .search-dialog__head input {
+        flex: 1;
+        border: none;
+        background: transparent;
+        outline: none;
+        font-size: 1rem;
+        color: var(--text-primary);
+      }
+
+      .search-kbd {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        padding: 0.15rem 0.45rem;
+        border-radius: 4px;
+        border: 1px solid var(--border-strong);
+        color: var(--text-muted);
+      }
+
+      .search-dialog__results {
+        max-height: 55vh;
+        overflow-y: auto;
+        padding: 0.5rem;
+        display: grid;
+        gap: 0.25rem;
+      }
+
+      .search-result-item {
+        display: grid;
+        gap: 0.2rem;
+        padding: 0.75rem 0.9rem;
+        border-radius: var(--radius-sm);
+        transition: background-color var(--duration-fast) var(--ease-out);
+      }
+
+      .search-result-item:hover {
+        background-color: var(--bg-subtle);
+      }
+
+      .search-result-meta {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--accent-primary);
+      }
+
+      .search-empty {
+        padding: 1.5rem;
+        text-align: center;
+        color: var(--text-muted);
+        margin: 0;
+      }
+
+      @media (min-width: 960px) {
+        .back-to-top {
+          inset-block-end: 1.5rem;
+        }
       }
 
       @media (min-width: 960px) {
