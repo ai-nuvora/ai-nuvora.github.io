@@ -6,7 +6,7 @@ language: "en"
 date: "2026-12-27"
 author: "Nuvora Editorial Desk"
 authorRole: "Video & Automation"
-coverImage: "/images/posts/enterprise-ai-pricing.svg"
+coverImage: "/images/posts/ai-faceless-shorts.webp"
 coverAlt: "AI faceless YouTube Shorts generation and video SEO pipeline"
 readTime: "6 min read"
 excerpt: "How creators and SaaS marketers build faceless YouTube Shorts channels that rank in YouTube Search and feed high-intent traffic to landing pages."
@@ -19,7 +19,7 @@ tags: ["faceless youtube shorts", "video seo", "ai video", "automation"]
 
 Short-form vertical video isn't just for entertainment—YouTube Shorts and Google's video carousels increasingly surface **concise 45-second explainers** for SaaS, AI tools, and how-to queries.
 
-![Enterprise AI model tiers for video and script generation](/images/posts/enterprise-ai-pricing.svg)
+![Enterprise AI model tiers for video and script generation](/images/posts/ai-video-broll-studio.webp)
 
 ## Anatomy of a High-Retention Faceless Short
 
@@ -27,13 +27,13 @@ Short-form vertical video isn't just for entertainment—YouTube Shorts and Goog
 2. **Dynamic Captions & Visual B-Roll (3–35s):** Keep cuts every 2–3 seconds with high-contrast kinetic captions.
 3. **Clear Next Step (35–45s):** Point viewers to a pinned comment or comparison guide on your site.
 
-![AI content briefs applied to video scripting](/images/posts/content-briefs-rank.svg)
+![AI content briefs applied to video scripting](/images/posts/ai-video-upscale-pro.webp)
 
 ## Video SEO Signals That Matter
 
 - Put your primary target keyword in the **spoken audio**, **video title**, and **first 2 lines of the description**.
 - Embed relevant Shorts inside your long-form blog guides to boost dwell time and cross-channel discovery.
 
-![AI automation pipelines for video publishing](/images/posts/ai-automation-workflows.svg)
+![AI automation pipelines for video publishing](/images/posts/content-repurposing-seo.webp)
 
 Explore our [5 Practical AI Automation Workflows](/posts/ai-automation-workflows-teams/) for more pipeline ideas.

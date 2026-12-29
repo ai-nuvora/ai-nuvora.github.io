@@ -6,7 +6,7 @@ language: "en"
 date: "2026-12-28"
 author: "Nuvora Editorial Desk"
 authorRole: "Content & AI Tools"
-coverImage: "/images/posts/content-briefs-rank.svg"
+coverImage: "/images/posts/ai-blog-automation.jpg"
 coverAlt: "AI long-form SEO writer outline and entity structure"
 readTime: "8 min read"
 excerpt: "How growth teams combine AI long-form writers, SERP entity scoring, and human editorial review to publish ranking articles at scale."
@@ -19,7 +19,7 @@ tags: ["ai seo writer", "content marketing", "serp optimization", "ai tools"]
 
 One-click AI blog generators rarely survive Google Core Updates. The winning workflow in 2027 pairs **SERP-grounded content briefs** with long-form drafting assistants and strict human fact-checking.
 
-![AI content briefs and structured outline](/images/posts/content-briefs-rank.svg)
+![AI content briefs and structured outline](/images/posts/content-repurposing-seo.webp)
 
 ## What Separates Ranking Drafts from Generic AI Slop
 
@@ -30,7 +30,7 @@ One-click AI blog generators rarely survive Google Core Updates. The winning wor
 | **Internal Links** | None or hallucinated URLs | Mapped to pillar pages and service hubs |
 | **E-E-A-T** | Anonymous output | Clear author role, date, and testing notes |
 
-![AI automation pipelines for editorial QA](/images/posts/ai-automation-workflows.svg)
+![AI automation pipelines for editorial QA](/images/posts/marketing-automation-hub.webp)
 
 ## Recommended 4-Step Publishing Pipeline
 

@@ -6,7 +6,7 @@ language: "en"
 date: "2026-12-26"
 author: "Nuvora Editorial Desk"
 authorRole: "Social & Distribution"
-coverImage: "/images/posts/content-briefs-rank.svg"
+coverImage: "/images/posts/social-hooks-growth.webp"
 coverAlt: "AI hook generator frameworks for LinkedIn and X B2B distribution"
 readTime: "5 min read"
 excerpt: "How B2B founders and marketers turn long-form SEO guides into high-impression LinkedIn carousels and X threads using structured hook frameworks."
@@ -19,7 +19,7 @@ tags: ["ai hook generator", "linkedin growth", "b2b marketing", "content distrib
 
 Publishing a great SEO guide is only half the job—**social distribution** on LinkedIn and X drives initial reader signals, newsletter signups, and natural editorial backlinks from journalists and founders.
 
-![Structured content briefs and hook outlines](/images/posts/content-briefs-rank.svg)
+![Structured content briefs and hook outlines](/images/posts/content-repurposing-seo.webp)
 
 ## 4 Proven B2B Hook Formulas
 
@@ -28,12 +28,12 @@ Publishing a great SEO guide is only half the job—**social distribution** on L
 3. **The Time-Saved Checklist:** *"Steal our 7-point Technical SEO checklist before your next domain migration."*
 4. **The Cost Comparison:** *"Fast-tier vs. Reasoning-tier LLM routing: how we cut API spend by 62%."*
 
-![Editorial link building through distribution](/images/posts/editorial-link-building.svg)
+![Editorial link building through distribution](/images/posts/outreach-backlinks-b2b.webp)
 
 ## Connecting Social Posts Back to SEO
 
 Never drop bare links in the main post if platform reach drops—summarize the core framework visually, engage in replies, and link to your deep-dive guide as the **reference playbook**.
 
-![AI search indexing and brand authority signals](/images/posts/ai-search-indexing.svg)
+![AI search indexing and brand authority signals](/images/posts/ai-citation-engine.webp)
 
 Ready to amplify your content? Explore [Nuvora Services](/services/).

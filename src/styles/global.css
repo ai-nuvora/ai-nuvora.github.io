@@ -24,6 +24,21 @@ body {
     color var(--duration-med) var(--ease-out);
 }
 
+main {
+  animation: pageEnter 420ms var(--ease-out) both;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 img {
   max-width: 100%;
   display: block;
@@ -221,14 +236,44 @@ h1, h2, h3, h4 {
   background-color: var(--bg-subtle);
 }
 
-.card__media img {
+.card__media main {
+  animation: pageEnter 420ms var(--ease-out) both;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 420ms var(--ease-out);
 }
 
-.card:hover .card__media img {
+.card:hover .card__media main {
+  animation: pageEnter 420ms var(--ease-out) both;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+img {
   transform: scale(1.03);
 }
 
@@ -288,16 +333,35 @@ h1, h2, h3, h4 {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
 }
 
-/* Reveal Animations (GPU composited) */
+/* Reveal Animations (GPU composited + staggered grid rhythm) */
 .reveal {
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 520ms var(--ease-out), transform 520ms var(--ease-out);
+  transform: translateY(18px) scale(0.985);
+  transition: opacity 560ms var(--ease-out), transform 560ms var(--ease-out);
 }
 
 .reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
+}
+
+.grid > .reveal:nth-child(2),
+.desks-grid > .reveal:nth-child(2) {
+  transition-delay: 80ms;
+}
+
+.grid > .reveal:nth-child(3),
+.desks-grid > .reveal:nth-child(3) {
+  transition-delay: 160ms;
+}
+
+.grid > .reveal:nth-child(4),
+.desks-grid > .reveal:nth-child(4) {
+  transition-delay: 240ms;
+}
+
+.desks-grid > .reveal:nth-child(5) {
+  transition-delay: 300ms;
 }
 
 /* Reading Progress Bar */
@@ -341,7 +405,22 @@ h1, h2, h3, h4 {
   margin-block: 0 1.25rem;
 }
 
-.prose img {
+.prose main {
+  animation: pageEnter 420ms var(--ease-out) both;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+img {
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;

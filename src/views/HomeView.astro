@@ -45,7 +45,10 @@ const orgSchema = {
   {SITE_CONFIG.announcementTicker.enabled && leadPost && (
     <div class="dispatch-bar">
       <div class="container dispatch-bar__inner">
-        <span class="badge">{t.eyebrows.dailyDispatch}</span>
+        <span class="badge">
+          <span class="live-dot" aria-hidden="true"></span>
+          {t.eyebrows.dailyDispatch}
+        </span>
         <a href={localePath(locale, `/posts/${leadPost.id}/`)} class="dispatch-bar__link">
           {leadPost.data.title}
           <Icon name="arrow-right" size={14} />
@@ -247,10 +250,10 @@ const orgSchema = {
           data-video-title="How Answer Engines Cite SaaS &amp; AI Blogs in 2027"
           data-video-duration="04:45"
           data-video-summary="Walkthrough of structured H2/H3 formatting, schema markup, and contextual link placements that earn citations in Google AI Overviews and Perplexity."
-          data-video-image="/images/posts/ai-search-indexing.svg"
+          data-video-image="/images/posts/ai-citation-engine.webp"
           data-video-link={localePath(locale, '/posts/ai-search-indexing-shift-briefing/')}
         >
-          <img src="/images/posts/ai-search-indexing.svg" alt="Video walkthrough: How Answer Engines Cite SaaS and AI Blogs" loading="lazy" width="960" height="540" />
+          <img src="/images/posts/ai-citation-engine.webp" alt="Video walkthrough: How Answer Engines Cite SaaS and AI Blogs" loading="lazy" width="960" height="540" />
           <div class="video-stage__scrim"></div>
           <div class="video-stage__play" aria-hidden="true">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
@@ -268,11 +271,11 @@ const orgSchema = {
             data-video-title="Editorial Link Building &amp; Niche Edits Playbook"
             data-video-duration="05:20"
             data-video-summary="Step-by-step framework for vetting high-relevance AI domains, natural anchor text ratios, and contextual link insertions."
-            data-video-image="/images/posts/editorial-link-building.svg"
+            data-video-image="/images/posts/seo-analytics-dashboard.webp"
             data-video-link={localePath(locale, '/posts/editorial-link-building-playbook/')}
           >
             <div class="video-item__thumb">
-              <img src="/images/posts/editorial-link-building.svg" alt="Editorial Link Building Video" loading="lazy" width="320" height="180" />
+              <img src="/images/posts/seo-analytics-dashboard.webp" alt="Editorial Link Building Video" loading="lazy" width="320" height="180" />
               <span class="video-duration">05:20</span>
             </div>
             <div class="video-item__info">
@@ -288,11 +291,11 @@ const orgSchema = {
             data-video-title="AI UGC Video Ads &amp; Faceless Shorts Workflow"
             data-video-duration="06:12"
             data-video-summary="How performance marketing teams script, generate, and test AI UGC ads and faceless YouTube Shorts for paid &amp; organic acquisition."
-            data-video-image="/images/posts/ai-automation-workflows.svg"
+            data-video-image="/images/posts/ai-video-broll-studio.webp"
             data-video-link={localePath(locale, '/posts/ai-ugc-video-ads-tiktok-meta/')}
           >
             <div class="video-item__thumb">
-              <img src="/images/posts/ai-automation-workflows.svg" alt="AI Video Ads Workflow" loading="lazy" width="320" height="180" />
+              <img src="/images/posts/ai-video-broll-studio.webp" alt="AI Video Ads Workflow" loading="lazy" width="320" height="180" />
               <span class="video-duration">06:12</span>
             </div>
             <div class="video-item__info">
@@ -308,11 +311,11 @@ const orgSchema = {
             data-video-title="Technical SEO Audit for New &amp; Migrated Domains"
             data-video-duration="04:10"
             data-video-summary="Complete crawlability, hreflang, canonical tag, and XML sitemap verification checklist before production launch."
-            data-video-image="/images/posts/technical-seo-checklist.svg"
+            data-video-image="/images/posts/seo-traffic-growth.webp"
             data-video-link={localePath(locale, '/posts/technical-seo-checklist-new-domains/')}
           >
             <div class="video-item__thumb">
-              <img src="/images/posts/technical-seo-checklist.svg" alt="Technical SEO Checklist Video" loading="lazy" width="320" height="180" />
+              <img src="/images/posts/seo-traffic-growth.webp" alt="Technical SEO Checklist Video" loading="lazy" width="320" height="180" />
               <span class="video-duration">04:10</span>
             </div>
             <div class="video-item__info">
@@ -656,6 +659,21 @@ const orgSchema = {
     align-items: center;
     gap: 0.75rem;
     overflow: hidden;
+  }
+
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: var(--radius-pill);
+    background-color: var(--accent-primary);
+    box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.55);
+    animation: livePulse 2s ease-out infinite;
+  }
+
+  @keyframes livePulse {
+    0% { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.55); }
+    70% { box-shadow: 0 0 0 7px rgba(15, 118, 110, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0); }
   }
 
   .dispatch-bar__link {

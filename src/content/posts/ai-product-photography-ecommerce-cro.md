@@ -6,7 +6,7 @@ language: "en"
 date: "2026-12-26"
 author: "Nuvora Editorial Desk"
 authorRole: "E-Commerce & CRO"
-coverImage: "/images/posts/ai-seo-tools.jpg"
+coverImage: "/images/posts/ai-video-upscale-pro.webp"
 coverAlt: "AI product photography and e-commerce conversion optimization workspace"
 readTime: "6 min read"
 excerpt: "How Shopify and DTC brands use AI product photography background generators to launch studio-grade PDP visuals and boost conversion rates."
@@ -27,12 +27,12 @@ High-converting product detail pages (PDPs) and Google Shopping feeds depend on 
 - **Image SEO & Alt Text:** Descriptive filenames, `width`/`height` attributes, and WebP/AVIF compression keep Core Web Vitals fast.
 - **A/B Testing Hero Angles:** Test studio vs. outdoor lifestyle contexts without booking a new photoshoot.
 
-![Lean SaaS stack for e-commerce teams](/images/posts/saas-productivity-stack.svg)
+![Lean SaaS stack for e-commerce teams](/images/posts/ai-ugc-social-ads.webp)
 
 ## Quality Guardrails for Brand Consistency
 
 Always preserve **100% of the real product geometry, labels, and typography**—use AI only for lighting, shadows, and background environments.
 
-![Technical SEO checklist for e-commerce sites](/images/posts/technical-seo-checklist.svg)
+![Technical SEO checklist for e-commerce sites](/images/posts/seo-analytics-dashboard.webp)
 
 Check our [Technical SEO Checklist](/posts/technical-seo-checklist-new-domains/) to ensure your product pages index cleanly.
