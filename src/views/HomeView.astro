@@ -14,6 +14,7 @@ const { locale } = Astro.props;
 const t = getTranslations(locale);
 const allPosts = (await getCollection('posts')).sort((a, b) => b.data.date.localeCompare(a.data.date));
 
+const deskIcons = ['sparkles', 'layers', 'trending-up', 'briefcase', 'newspaper'] as const;
 const leadPost = allPosts.find((p) => p.data.featured) ?? allPosts[0];
 const newsPosts = allPosts.filter((p) => p.data.type === 'news').slice(0, 3);
 const guidePosts = allPosts.filter((p) => p.data.type === 'guide').slice(0, 3);
@@ -132,11 +133,11 @@ const blogPosts = allPosts.filter((p) => p.data.type === 'blog').slice(0, 3);
         </div>
       </div>
       <div class="desks-grid">
-        {t.desks.map((desk) => (
+        {t.desks.map((desk, idx) => (
           <a href={`${localePath(locale, '/blog/')}?category=${encodeURIComponent(desk.category)}`} class="card desk-card reveal">
             <div class="card__body">
               <div class="desk-card__icon">
-                <Icon name="compass" size={20} />
+                <Icon name={deskIcons[idx % deskIcons.length]} size={20} />
               </div>
               <h3 class="desk-card__title">{desk.title}</h3>
               <p class="desk-card__desc">{desk.desc}</p>
@@ -446,8 +447,15 @@ const blogPosts = allPosts.filter((p) => p.data.type === 'blog').slice(0, 3);
     gap: 0.65rem;
   }
 
+  @media (min-width: 640px) {
+    .newsletter-form {
+      flex-wrap: nowrap;
+    }
+  }
+
   .newsletter-form input {
-    min-width: min(100%, 260px);
+    flex: 1 1 240px;
+    min-width: min(100%, 240px);
     padding: 0.72rem 1rem;
     border-radius: var(--radius-sm);
     border: 1px solid var(--border-strong);

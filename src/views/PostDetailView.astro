@@ -17,7 +17,11 @@ const { Content, headings } = await render(post);
 const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
 
 const allPosts = (await getCollection('posts')).sort((a, b) => b.data.date.localeCompare(a.data.date));
-const related = allPosts.filter((p) => p.id !== post.id).slice(0, 3);
+const otherPosts = allPosts.filter((p) => p.id !== post.id);
+const sameCategory = otherPosts.filter((p) => p.data.category === post.data.category);
+const sameType = otherPosts.filter((p) => p.data.category !== post.data.category && p.data.type === post.data.type);
+const remainder = otherPosts.filter((p) => p.data.category !== post.data.category && p.data.type !== post.data.type);
+const related = [...sameCategory, ...sameType, ...remainder].slice(0, 3);
 
 const canonicalPath = `/posts/${post.id}/`;
 const articleUrl = `${SITE_CONFIG.siteUrl}${localePath(locale, canonicalPath)}`;
@@ -98,7 +102,7 @@ const breadcrumbSchema = {
               class="btn btn--outline btn--sm"
               aria-label="Share on X"
             >
-              <Icon name="share-2" size={15} />
+              <Icon name="x-brand" size={15} />
             </a>
           </div>
         </div>

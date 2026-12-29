@@ -28,7 +28,15 @@ const {
 
 const lang = LANGUAGES[locale];
 const t = getTranslations(locale);
-const cleanRoute = stripLocalePrefix(canonicalPath);
+const navItems = [
+  { route: '/news/', label: t.nav.news },
+  { route: '/guides/', label: t.nav.guides },
+  { route: '/blog/', label: t.nav.blog },
+  { route: '/services/', label: t.nav.services },
+  { route: '/about/', label: t.nav.about },
+  { route: '/contact/', label: t.nav.contact },
+];
+const isNavActive = (route: string) => cleanRoute === route || (route !== '/' && cleanRoute.startsWith(route));
 const canonicalUrl = `${SITE_CONFIG.siteUrl}${localePath(locale, cleanRoute)}`;
 const alternates = getAlternateLinks(cleanRoute);
 const fullOgImage = ogImage.startsWith('http') ? ogImage : `${SITE_CONFIG.siteUrl}${ogImage}`;
@@ -119,12 +127,11 @@ const schemas = Array.isArray(schema) ? [baseWebSiteSchema, ...schema] : schema 
         </a>
 
         <nav class="desktop-nav" aria-label="Primary navigation">
-          <a href={localePath(locale, '/news/')}>{t.nav.news}</a>
-          <a href={localePath(locale, '/guides/')}>{t.nav.guides}</a>
-          <a href={localePath(locale, '/blog/')}>{t.nav.blog}</a>
-          <a href={localePath(locale, '/services/')}>{t.nav.services}</a>
-          <a href={localePath(locale, '/about/')}>{t.nav.about}</a>
-          <a href={localePath(locale, '/contact/')}>{t.nav.contact}</a>
+          {navItems.map((item) => (
+            <a href={localePath(locale, item.route)} aria-current={isNavActive(item.route) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          ))}
         </nav>
 
         <div class="header-actions">
@@ -189,7 +196,7 @@ const schemas = Array.isArray(schema) ? [baseWebSiteSchema, ...schema] : schema 
           <p class="footer-tagline">{t.footer.tagline}</p>
           <div class="footer-socials">
             <a href={`mailto:${SITE_CONFIG.contact.email}`} aria-label="Email"><Icon name="mail" size={18} /></a>
-            <a href={SITE_CONFIG.socials.x} target="_blank" rel="noopener noreferrer" aria-label="X"><Icon name="share-2" size={18} /></a>
+            <a href={SITE_CONFIG.socials.x} target="_blank" rel="noopener noreferrer" aria-label="X"><Icon name="x-brand" size={18} /></a>
             <a href={SITE_CONFIG.socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Icon name="github" size={18} /></a>
             <a href="/rss.xml" aria-label="RSS"><Icon name="rss" size={18} /></a>
           </div>
@@ -259,15 +266,24 @@ const schemas = Array.isArray(schema) ? [baseWebSiteSchema, ...schema] : schema 
         const openBtn = document.getElementById('mobile-menu-open');
         const closeBtn = document.getElementById('mobile-menu-close');
         if (drawer && openBtn && closeBtn) {
+          const closeDrawer = function () {
+            drawer.classList.remove('is-open');
+            drawer.setAttribute('aria-hidden', 'true');
+            openBtn.setAttribute('aria-expanded', 'false');
+          };
           openBtn.addEventListener('click', function () {
             drawer.classList.add('is-open');
             drawer.setAttribute('aria-hidden', 'false');
             openBtn.setAttribute('aria-expanded', 'true');
           });
-          closeBtn.addEventListener('click', function () {
-            drawer.classList.remove('is-open');
-            drawer.setAttribute('aria-hidden', 'true');
-            openBtn.setAttribute('aria-expanded', 'false');
+          closeBtn.addEventListener('click', closeDrawer);
+          drawer.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', closeDrawer);
+          });
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
+              closeDrawer();
+            }
           });
         }
 
@@ -282,7 +298,7 @@ const schemas = Array.isArray(schema) ? [baseWebSiteSchema, ...schema] : schema 
                 }
               });
             },
-            { threshold: 0.08 }
+            { rootMargin: '80px 0px', threshold: 0.01 }
           );
           reveals.forEach(function (el) {
             io.observe(el);
@@ -314,7 +330,7 @@ const schemas = Array.isArray(schema) ? [baseWebSiteSchema, ...schema] : schema 
         inset-block-start: 0;
         z-index: 60;
         height: var(--header-height);
-        background-color: color-mix(in srgb, var(--bg-page) 88%, transparent);
+        background-color: color-mix(in srgb, var(--bg-page) 95%, transparent);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
         border-block-end: 1px solid var(--border-subtle);
@@ -360,8 +376,13 @@ const schemas = Array.isArray(schema) ? [baseWebSiteSchema, ...schema] : schema 
         color: var(--text-secondary);
       }
 
-      .desktop-nav a:hover {
+      .desktop-nav a:hover,
+      .desktop-nav a[aria-current='page'] {
         color: var(--accent-primary);
+      }
+
+      .desktop-nav a[aria-current='page'] {
+        font-weight: 600;
       }
 
       .header-actions {
