@@ -1,0 +1,28 @@
+{
+  "name": "ai-nuvora.github.io",
+  "version": "1.0.0",
+  "description": "Nuvora is an AI and technology platform covering AI tools, emerging technologies, software, SaaS, startups, guides, reviews, comparisons, and practical insights to help readers discover and understand the latest digital innovations.",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ai-nuvora/ai-nuvora.github.io.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ai-nuvora/ai-nuvora.github.io/issues"
+  },
+  "homepage": "https://github.com/ai-nuvora/ai-nuvora.github.io#readme",
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.4",
+    "lucide-static": "^1.96.0"
+  }
+}

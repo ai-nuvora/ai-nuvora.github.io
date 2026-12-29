@@ -1,0 +1,11 @@
+---
+import type { Locale } from "../../config/site";
+import ArchiveView from "../../views/ArchiveView.astro";
+
+export function getStaticPaths() {
+  return ["es", "hi", "ar", "fr", "pt"].map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Locale };
+---
+<ArchiveView locale={lang} mode="all" />

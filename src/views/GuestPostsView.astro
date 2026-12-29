@@ -1,0 +1,102 @@
+---
+import { SITE_CONFIG, type Locale } from '../config/site';
+import { getTranslations, localePath } from '../i18n/utils';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+---
+<BaseLayout
+  title={`${t.footer.guestPosts} | ${SITE_CONFIG.name}`}
+  description="Editorial guidelines, accepted niches, turnaround SLA, and submission workflow for guest posts on Nuvora."
+  locale={locale}
+  canonicalPath="/services/guest-posts/"
+>
+  <section class="section">
+    <div class="container container--narrow">
+      <span class="eyebrow"><Icon name="pen-tool" size={14} /> {t.eyebrows.services}</span>
+      <h1 class="subpage-title">{t.footer.guestPosts} — Write for Nuvora</h1>
+      <p class="lead">
+        We welcome original, practical articles on AI tools, SaaS engineering, automation, and technical SEO. Every submission is reviewed by human editors for accuracy, originality, and reader value.
+      </p>
+
+      <div class="grid grid--2" style="margin-block: 2rem;">
+        <div class="card">
+          <div class="card__body">
+            <span class="badge">Accepted Niches</span>
+            <h3>What We Publish</h3>
+            <ul class="clean-list">
+              <li><Icon name="check" size={16} /> AI tools, agents &amp; developer workflows</li>
+              <li><Icon name="check" size={16} /> Technical SEO, schema &amp; growth playbooks</li>
+              <li><Icon name="check" size={16} /> SaaS reviews, comparisons &amp; case studies</li>
+              <li><Icon name="check" size={16} /> No-code / API automation tutorials</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__body">
+            <span class="badge badge--amber">Editorial Standards</span>
+            <h3>Quality Checklist</h3>
+            <ul class="clean-list">
+              <li><Icon name="check" size={16} /> 1,000+ words, 100% original &amp; fact-checked</li>
+              <li><Icon name="check" size={16} /> Clear structure (H2/H3, tables, takeaways)</li>
+              <li><Icon name="check" size={16} /> Max 1–2 relevant, natural contextual links</li>
+              <li><Icon name="check" size={16} /> 24–48h editorial turnaround SLA</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-box">
+        <div>
+          <h3>Ready to submit a pitch or draft?</h3>
+          <p>Send your topic idea and target URL to our editorial desk.</p>
+        </div>
+        <a href={localePath(locale, '/contact/')} class="btn btn--primary">
+          Submit Pitch
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .subpage-title {
+    font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+    margin-block: 0.65rem 0.75rem;
+  }
+  .clean-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 0;
+    display: grid;
+    gap: 0.6rem;
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+  }
+  .clean-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .cta-box {
+    margin-block-start: 2rem;
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-strong);
+    background-color: var(--bg-subtle);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .cta-box h3 { margin-block-end: 0.25rem; }
+  .cta-box p { margin: 0; color: var(--text-secondary); }
+</style>

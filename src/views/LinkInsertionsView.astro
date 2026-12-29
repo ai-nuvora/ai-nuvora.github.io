@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+import { SITE_CONFIG, type Locale } from '../config/site';
+import { getTranslations, localePath } from '../i18n/utils';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const eligiblePosts = (await getCollection('posts'))
+  .filter((p) => p.data.linkInsertionEligible)
+  .sort((a, b) => b.data.date.localeCompare(a.data.date));
+---
+<BaseLayout
+  title={`${t.footer.linkInsertions} | ${SITE_CONFIG.name}`}
+  description="Contextual link insertion (niche edit) opportunities inside existing indexed Nuvora guides and articles."
+  locale={locale}
+  canonicalPath="/services/link-insertions/"
+>
+  <section class="section">
+    <div class="container">
+      <div style="max-width: 68ch; margin-block-end: 2.5rem;">
+        <span class="eyebrow"><Icon name="link-2" size={14} /> {t.eyebrows.services}</span>
+        <h1 style="font-size: clamp(1.9rem, 3.6vw, 2.75rem); margin-block: 0.65rem 0.75rem;">
+          {t.footer.linkInsertions} (Niche Edits)
+        </h1>
+        <p class="lead">
+          Place relevant, editorially approved references inside existing indexed Nuvora articles and evergreen guides. Browse eligible placements below.
+        </p>
+      </div>
+
+      <div class="grid grid--3">
+        {eligiblePosts.map((post) => (
+          <div class="card reveal">
+            <div class="card__body">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="badge">{post.data.category}</span>
+                <span style="font-size:0.8rem; color:var(--text-muted);">{post.data.type}</span>
+              </div>
+              <h2 style="font-size:1.1rem; margin-block:0.35rem 0;">
+                <a href={localePath(locale, `/posts/${post.id}/`)}>{post.data.title}</a>
+              </h2>
+              <p style="font-size:0.9rem; color:var(--text-secondary); margin:0 0 0.75rem;">{post.data.excerpt}</p>
+              <a href={localePath(locale, '/contact/')} class="btn btn--outline" style="margin-block-start:auto;">
+                Request Placement
+                <Icon name="arrow-right" size={15} />
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

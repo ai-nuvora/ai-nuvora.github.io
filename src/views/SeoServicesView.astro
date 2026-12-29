@@ -1,0 +1,59 @@
+---
+import { SITE_CONFIG, type Locale } from '../config/site';
+import { getTranslations, localePath } from '../i18n/utils';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+---
+<BaseLayout
+  title={`${t.footer.seoServices} | ${SITE_CONFIG.name}`}
+  description="Technical SEO audits, topic clusters, content brief systems, and custom-domain migration services."
+  locale={locale}
+  canonicalPath="/services/seo/"
+>
+  <section class="section">
+    <div class="container container--narrow">
+      <span class="eyebrow"><Icon name="trending-up" size={14} /> {t.eyebrows.services}</span>
+      <h1 style="font-size: clamp(1.9rem, 3.6vw, 2.75rem); margin-block: 0.65rem 0.75rem;">
+        {t.footer.seoServices} &amp; Content Strategy
+      </h1>
+      <p class="lead">
+        Data-backed technical SEO audits, topical authority mapping, and clean domain migration engineered for Google Search and AI answer engines.
+      </p>
+
+      <div class="grid grid--2" style="margin-block: 2rem;">
+        <div class="card"><div class="card__body">
+          <span class="badge">Technical</span>
+          <h3>Technical SEO Audits</h3>
+          <p style="color:var(--text-secondary); margin:0;">Crawlability, Core Web Vitals, canonicals, hreflang, XML sitemaps, and JSON-LD structured data.</p>
+        </div></div>
+        <div class="card"><div class="card__body">
+          <span class="badge">Authority</span>
+          <h3>Topic Clusters &amp; Briefs</h3>
+          <p style="color:var(--text-secondary); margin:0;">Search-intent keyword clustering, internal linking blueprints, and editor-ready content briefs.</p>
+        </div></div>
+        <div class="card"><div class="card__body">
+          <span class="badge">AI Search</span>
+          <h3>GEO &amp; AI Citability</h3>
+          <p style="color:var(--text-secondary); margin:0;">Answer-first formatting, entity clarity, and structured tables built for AI Overviews &amp; Perplexity.</p>
+        </div></div>
+        <div class="card"><div class="card__body">
+          <span class="badge">Migration</span>
+          <h3>Domain Cutover &amp; 301s</h3>
+          <p style="color:var(--text-secondary); margin:0;">Zero-traffic-loss staging-to-production domain cutovers, 301 redirect maps, and GSC setup.</p>
+        </div></div>
+      </div>
+
+      <a href={localePath(locale, '/contact/')} class="btn btn--primary">
+        Book an SEO Consultation
+        <Icon name="arrow-right" size={16} />
+      </a>
+    </div>
+  </section>
+</BaseLayout>

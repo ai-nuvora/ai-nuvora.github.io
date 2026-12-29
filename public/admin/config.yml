@@ -1,0 +1,28 @@
+backend:
+  name: github
+  repo: ai-nuvora/ai-nuvora.github.io
+  branch: main
+
+media_folder: "public/images/posts"
+public_folder: "/images/posts"
+
+collections:
+  - name: "posts"
+    label: "Editorial Posts (Blogs, Guides, News)"
+    folder: "src/content/posts"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Type", name: "type", widget: "select", options: ["blog", "guide", "news", "review"], default: "blog" }
+      - { label: "Category", name: "category", widget: "string", default: "AI Tools" }
+      - { label: "Language", name: "language", widget: "select", options: ["en", "es", "hi", "ar", "fr", "pt"], default: "en" }
+      - { label: "Publish Date", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - { label: "Author", name: "author", widget: "string", default: "Nuvora Editorial Desk" }
+      - { label: "Cover Image", name: "coverImage", widget: "image" }
+      - { label: "Cover Alt Text", name: "coverAlt", widget: "string" }
+      - { label: "Read Time", name: "readTime", widget: "string", default: "5 min read" }
+      - { label: "Excerpt", name: "excerpt", widget: "text" }
+      - { label: "Featured", name: "featured", widget: "boolean", default: false }
+      - { label: "Link Insertion Eligible", name: "linkInsertionEligible", widget: "boolean", default: true }
+      - { label: "Body", name: "body", widget: "markdown" }

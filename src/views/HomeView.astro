@@ -1,0 +1,489 @@
+---
+import { getCollection } from 'astro:content';
+import { SITE_CONFIG, type Locale } from '../config/site';
+import { getTranslations, localePath } from '../i18n/utils';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import PostCard from '../components/PostCard.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const allPosts = (await getCollection('posts')).sort((a, b) => b.data.date.localeCompare(a.data.date));
+
+const leadPost = allPosts.find((p) => p.data.featured) ?? allPosts[0];
+const newsPosts = allPosts.filter((p) => p.data.type === 'news').slice(0, 3);
+const guidePosts = allPosts.filter((p) => p.data.type === 'guide').slice(0, 3);
+const blogPosts = allPosts.filter((p) => p.data.type === 'blog').slice(0, 3);
+---
+<BaseLayout
+  title={SITE_CONFIG.fullTitle}
+  description={SITE_CONFIG.tagline}
+  locale={locale}
+  canonicalPath="/"
+>
+  {SITE_CONFIG.announcementTicker.enabled && leadPost && (
+    <div class="dispatch-bar">
+      <div class="container dispatch-bar__inner">
+        <span class="badge">{t.eyebrows.dailyDispatch}</span>
+        <a href={localePath(locale, `/posts/${leadPost.id}/`)} class="dispatch-bar__link">
+          {leadPost.data.title}
+          <Icon name="arrow-right" size={14} />
+        </a>
+      </div>
+    </div>
+  )}
+
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-copy reveal is-visible">
+        <span class="eyebrow">
+          <Icon name="sparkles" size={14} />
+          {t.eyebrows.officePartnerships}
+        </span>
+        <h1 class="hero-title">{t.hero.headline}</h1>
+        <p class="lead hero-sub">{t.hero.subheadline}</p>
+        <div class="hero-actions">
+          <a href={localePath(locale, '/guides/')} class="btn btn--primary">
+            {t.hero.ctaPrimary}
+            <Icon name="arrow-right" size={16} />
+          </a>
+          <a href={localePath(locale, '/services/')} class="btn btn--outline">
+            {t.hero.ctaSecondary}
+          </a>
+        </div>
+      </div>
+
+      {leadPost && (
+        <article class="card hero-lead reveal is-visible">
+          <a href={localePath(locale, `/posts/${leadPost.id}/`)} class="card__media">
+            <img src={leadPost.data.coverImage} alt={leadPost.data.coverAlt} width="800" height="450" />
+          </a>
+          <div class="card__body">
+            <div class="hero-lead__top">
+              <span class="badge badge--amber">{t.hero.leadStoryLabel}</span>
+              <span class="hero-lead__date">{leadPost.data.date}</span>
+            </div>
+            <h2 class="hero-lead__title">
+              <a href={localePath(locale, `/posts/${leadPost.id}/`)}>{leadPost.data.title}</a>
+            </h2>
+            <p class="hero-lead__excerpt">{leadPost.data.excerpt}</p>
+            <a href={localePath(locale, `/posts/${leadPost.id}/`)} class="hero-lead__cta">
+              {t.hero.readArticle}
+              <Icon name="arrow-right" size={15} />
+            </a>
+          </div>
+        </article>
+      )}
+    </div>
+  </section>
+
+  <!-- Latest News Strip -->
+  <section class="section section--subtle">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <span class="eyebrow"><Icon name="newspaper" size={14} /> {t.eyebrows.dailyDispatch}</span>
+          <h2 class="section__title">{t.sections.latestNewsTitle}</h2>
+          <p class="section__sub">{t.sections.latestNewsSub}</p>
+        </div>
+        <a href={localePath(locale, '/news/')} class="btn btn--outline">
+          {t.sections.viewAllNews}
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+      <div class="grid grid--3">
+        {newsPosts.map((post) => <PostCard post={post} locale={locale} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- In-Depth Guides -->
+  <section class="section">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <span class="eyebrow"><Icon name="book-open" size={14} /> {t.eyebrows.featuredGuides}</span>
+          <h2 class="section__title">{t.sections.guidesTitle}</h2>
+          <p class="section__sub">{t.sections.guidesSub}</p>
+        </div>
+        <a href={localePath(locale, '/guides/')} class="btn btn--outline">
+          {t.sections.viewAllGuides}
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+      <div class="grid grid--3">
+        {guidePosts.map((post) => <PostCard post={post} locale={locale} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 Core Coverage Desks -->
+  <section class="section section--subtle">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <span class="eyebrow"><Icon name="layers" size={14} /> {t.eyebrows.coverageDesks}</span>
+          <h2 class="section__title">{t.sections.desksTitle}</h2>
+          <p class="section__sub">{t.sections.desksSub}</p>
+        </div>
+      </div>
+      <div class="desks-grid">
+        {t.desks.map((desk) => (
+          <a href={`${localePath(locale, '/blog/')}?category=${encodeURIComponent(desk.category)}`} class="card desk-card reveal">
+            <div class="card__body">
+              <div class="desk-card__icon">
+                <Icon name="compass" size={20} />
+              </div>
+              <h3 class="desk-card__title">{desk.title}</h3>
+              <p class="desk-card__desc">{desk.desc}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Daily Blog -->
+  <section class="section">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <span class="eyebrow"><Icon name="pen-tool" size={14} /> {t.eyebrows.dailyBlog}</span>
+          <h2 class="section__title">{t.sections.blogTitle}</h2>
+          <p class="section__sub">{t.sections.blogSub}</p>
+        </div>
+        <a href={localePath(locale, '/blog/')} class="btn btn--outline">
+          {t.sections.viewAllBlog}
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+      <div class="grid grid--3">
+        {blogPosts.map((post) => <PostCard post={post} locale={locale} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Services & Partnerships -->
+  <section class="section section--subtle">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <span class="eyebrow"><Icon name="briefcase" size={14} /> {t.eyebrows.services}</span>
+          <h2 class="section__title">{t.sections.servicesTitle}</h2>
+          <p class="section__sub">{t.sections.servicesSub}</p>
+        </div>
+      </div>
+      <div class="grid grid--3">
+        {t.serviceCards.map((srv) => (
+          <div class="card service-card reveal">
+            <div class="card__body">
+              <span class="badge">{srv.badge}</span>
+              <h3 class="service-card__title">{srv.title}</h3>
+              <p class="service-card__desc">{srv.desc}</p>
+              <a href={localePath(locale, srv.href)} class="service-card__link">
+                {srv.cta}
+                <Icon name="arrow-right" size={15} />
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-Step Workflow -->
+  <section class="section">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <span class="eyebrow"><Icon name="check-circle-2" size={14} /> {t.eyebrows.workflow}</span>
+          <h2 class="section__title">{t.sections.workflowTitle}</h2>
+          <p class="section__sub">{t.sections.workflowSub}</p>
+        </div>
+      </div>
+      <div class="grid grid--4">
+        {t.workflowSteps.map((w) => (
+          <div class="card workflow-card reveal">
+            <div class="card__body">
+              <span class="workflow-step">{w.step}</span>
+              <h3 class="workflow-title">{w.title}</h3>
+              <p class="workflow-desc">{w.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="section section--subtle">
+    <div class="container newsletter-box reveal">
+      <div>
+        <h2 class="section__title">{t.sections.newsletterTitle}</h2>
+        <p class="section__sub">{t.sections.newsletterSub}</p>
+      </div>
+      <form class="newsletter-form" id="newsletter-form">
+        <label for="newsletter-email" class="sr-only">{t.sections.newsletterPlaceholder}</label>
+        <input id="newsletter-email" type="email" required placeholder={t.sections.newsletterPlaceholder} />
+        <button type="submit" class="btn btn--primary">{t.sections.newsletterButton}</button>
+      </form>
+      <p class="newsletter-msg" id="newsletter-msg" hidden>{t.sections.newsletterSuccess}</p>
+    </div>
+  </section>
+
+  <!-- Dark CTA Band -->
+  <section class="cta-band">
+    <div class="container cta-band__inner reveal">
+      <div>
+        <h2 class="cta-band__title">{t.sections.ctaBandTitle}</h2>
+        <p class="cta-band__sub">{t.sections.ctaBandSub}</p>
+      </div>
+      <a href={localePath(locale, '/contact/')} class="btn btn--dark-cta">
+        {t.sections.ctaBandBtn}
+        <Icon name="arrow-right" size={16} />
+      </a>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const form = document.getElementById('newsletter-form');
+      const msg = document.getElementById('newsletter-msg');
+      if (form && msg) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          form.reset();
+          msg.hidden = false;
+        });
+      }
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .dispatch-bar {
+    border-block-end: 1px solid var(--border-subtle);
+    background-color: var(--bg-surface);
+    padding-block: 0.6rem;
+    font-size: 0.875rem;
+  }
+
+  .dispatch-bar__inner {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    overflow: hidden;
+  }
+
+  .dispatch-bar__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .dispatch-bar__link:hover {
+    color: var(--accent-primary);
+  }
+
+  .hero-section {
+    padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .hero-grid {
+    display: grid;
+    gap: 2.25rem;
+    align-items: center;
+  }
+
+  @media (min-width: 960px) {
+    .hero-grid {
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+  }
+
+  .hero-title {
+    font-size: clamp(2.15rem, 4.5vw, 3.35rem);
+    margin-block: 0.9rem 1rem;
+  }
+
+  .hero-sub {
+    margin-block: 0 1.75rem;
+    max-width: 54ch;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  .hero-lead__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .hero-lead__date {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .hero-lead__title {
+    font-size: 1.35rem;
+    margin-block: 0.25rem 0;
+  }
+
+  .hero-lead__title a:hover {
+    color: var(--accent-primary);
+  }
+
+  .hero-lead__excerpt {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+  }
+
+  .hero-lead__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+    color: var(--accent-primary);
+    margin-block-start: 0.5rem;
+  }
+
+  .desks-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  }
+
+  .desk-card__icon {
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--accent-primary-soft);
+    color: var(--accent-primary);
+  }
+
+  .desk-card__title {
+    font-size: 1.05rem;
+    margin-block: 0.25rem 0;
+  }
+
+  .desk-card__desc {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+
+  .service-card__title {
+    font-size: 1.2rem;
+    margin-block: 0.25rem 0;
+  }
+
+  .service-card__desc {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+  }
+
+  .service-card__link {
+    margin-block-start: auto;
+    padding-block-start: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+    color: var(--accent-primary);
+  }
+
+  .workflow-step {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--accent-primary);
+  }
+
+  .workflow-title {
+    font-size: 1.08rem;
+    margin-block: 0.15rem 0;
+  }
+
+  .workflow-desc {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+
+  .newsletter-box {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  @media (min-width: 820px) {
+    .newsletter-box {
+      grid-template-columns: 1fr auto;
+    }
+  }
+
+  .newsletter-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .newsletter-form input {
+    min-width: min(100%, 260px);
+    padding: 0.72rem 1rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background-color: var(--bg-surface);
+  }
+
+  .newsletter-msg {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--accent-primary);
+    font-weight: 600;
+  }
+
+  .cta-band {
+    background-color: var(--bg-dark-band);
+    color: var(--text-on-dark);
+    padding-block: clamp(3rem, 5vw, 4.25rem);
+  }
+
+  .cta-band__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .cta-band__title {
+    color: var(--text-on-dark);
+    font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+    margin-block-end: 0.4rem;
+  }
+
+  .cta-band__sub {
+    color: var(--text-on-dark-muted);
+    margin: 0;
+    max-width: 56ch;
+  }
+</style>

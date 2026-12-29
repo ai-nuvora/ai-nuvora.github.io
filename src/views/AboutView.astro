@@ -1,0 +1,45 @@
+---
+import { SITE_CONFIG, type Locale } from '../config/site';
+import { getTranslations, localePath } from '../i18n/utils';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+---
+<BaseLayout
+  title={`${t.nav.about} | ${SITE_CONFIG.name}`}
+  description="About Nuvora — our editorial desk, E-E-A-T operating standards, and independent AI & search coverage."
+  locale={locale}
+  canonicalPath="/about/"
+>
+  <section class="section">
+    <div class="container container--narrow">
+      <span class="eyebrow"><Icon name="shield-check" size={14} /> {t.eyebrows.officePartnerships}</span>
+      <h1 style="font-size: clamp(1.9rem, 3.6vw, 2.75rem); margin-block: 0.65rem 0.75rem;">
+        About {SITE_CONFIG.name}
+      </h1>
+      <p class="lead">
+        Nuvora is an independent AI, software, and search growth publication built for founders, operators, and modern marketing teams.
+      </p>
+
+      <div class="prose" style="margin-block-start: 2rem;">
+        <h2>Our Editorial Mission</h2>
+        <p>
+          Most AI coverage recycles press releases without testing real workflows. Our desk evaluates tools hands-on, documents technical SEO practices on live domains, and publishes concise briefings that save teams hours of trial and error.
+        </p>
+
+        <h2>E-E-A-T &amp; Fact-Checking Standards</h2>
+        <ul>
+          <li><strong>First-Hand Testing:</strong> Guides and tool comparisons are grounded in verifiable workflows, reproducible checklists, and primary documentation.</li>
+          <li><strong>Clear Labeling:</strong> Sponsored contributions and editorial partnerships are reviewed for accuracy and clearly governed by our <a href={localePath(locale, '/editorial-policy/')}>Editorial Policy</a>.</li>
+          <li><strong>Continuous Updates:</strong> Evergreen playbooks include explicit update dates as search algorithms and AI pricing evolve.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

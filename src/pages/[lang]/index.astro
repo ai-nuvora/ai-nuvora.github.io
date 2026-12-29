@@ -1,0 +1,11 @@
+---
+import type { Locale } from "../../config/site";
+import HomeView from "../../views/HomeView.astro";
+
+export function getStaticPaths() {
+  return ["es", "hi", "ar", "fr", "pt"].map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Locale };
+---
+<HomeView locale={lang} />
