@@ -96,16 +96,16 @@ h1, h2, h3, h4 {
   line-height: 1.65;
 }
 
-/* Buttons */
+/* Buttons — Monochrome Dome-Lit Pills */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.72rem 1.25rem;
-  border-radius: var(--radius-sm);
+  padding: 0.68rem 1.35rem;
+  border-radius: var(--radius-pill);
   font-weight: 600;
-  font-size: 0.9375rem;
+  font-size: 0.9rem;
   border: 1px solid transparent;
   cursor: pointer;
   transition: transform var(--duration-fast) var(--ease-out),
@@ -119,28 +119,37 @@ h1, h2, h3, h4 {
 }
 
 .btn--primary {
-  background-color: var(--accent-primary);
+  background-color: #111111;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.14), transparent);
   color: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 
 [data-theme='dark'] .btn--primary {
-  color: #062825;
+  background-color: #ffffff;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(244, 244, 245, 0.95));
+  color: #111111;
 }
 
 .btn--primary:hover {
-  background-color: var(--accent-primary-hover);
-  box-shadow: var(--shadow-sm);
+  background-color: #27272a;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+[data-theme='dark'] .btn--primary:hover {
+  background-color: #e4e4e7;
 }
 
 .btn--outline {
   background-color: var(--bg-surface);
   border-color: var(--border-strong);
   color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
 }
 
 .btn--outline:hover {
-  border-color: var(--accent-primary);
-  color: var(--accent-primary);
+  border-color: var(--text-primary);
+  color: var(--text-primary);
 }
 
 .btn--ghost {
@@ -156,11 +165,12 @@ h1, h2, h3, h4 {
 
 .btn--dark-cta {
   background-color: #ffffff;
-  color: #10141d;
+  color: #111111;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
 }
 
 .btn--dark-cta:hover {
-  background-color: #e2e8f0;
+  background-color: #f4f4f5;
 }
 
 /* Badges & Pills */
