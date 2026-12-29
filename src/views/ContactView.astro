@@ -26,8 +26,18 @@ const t = getTranslations(locale);
       </div>
 
       <div class="contact-grid">
-        <form class="card contact-form" id="contact-form">
+        <form
+          class="card contact-form"
+          id="contact-form"
+          action={SITE_CONFIG.forms.contactEndpoint || '#'}
+          method="POST"
+        >
           <div class="card__body">
+            <input type="hidden" name="form_type" value="nuvora_contact" />
+            <div style="position:absolute; left:-9999px; width:0; height:0; opacity:0; pointer-events:none;" aria-hidden="true">
+              <label for="c-hp">Leave this blank</label>
+              <input id="c-hp" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
+            </div>
             <div class="form-field">
               <label for="c-name">Full Name *</label>
               <input id="c-name" name="name" type="text" required placeholder="Alex Morgan" />
@@ -57,13 +67,11 @@ const t = getTranslations(locale);
               <label for="c-msg">Project Details *</label>
               <textarea id="c-msg" name="message" rows="4" required placeholder="Share your topic, target anchor/URL, or goals..."></textarea>
             </div>
-            <button type="submit" class="btn btn--primary">
-              Send Inquiry
+            <button type="submit" class="btn btn--primary" id="contact-submit-btn">
+              <span>Send Inquiry</span>
               <Icon name="send" size={16} />
             </button>
-            <p id="contact-status" class="contact-status" hidden>
-              Thank you! Your inquiry is ready—we have also prepared a direct email draft for fastest response.
-            </p>
+            <p id="contact-status" class="contact-status" hidden></p>
           </div>
         </form>
 
@@ -83,26 +91,73 @@ const t = getTranslations(locale);
     </div>
   </section>
 
-  <script is:inline define:vars={{ email: SITE_CONFIG.contact.email }}>
+  <script is:inline define:vars={{ email: SITE_CONFIG.contact.email, endpoint: SITE_CONFIG.forms.contactEndpoint }}>
     (function () {
       const form = document.getElementById('contact-form');
       const status = document.getElementById('contact-status');
-      if (form && status) {
-        form.addEventListener('submit', function (e) {
-          e.preventDefault();
-          const data = new FormData(form);
-          const subject = encodeURIComponent('[Nuvora Inquiry] ' + (data.get('type') || 'General'));
-          const body = encodeURIComponent(
-            'Name: ' + data.get('name') + '\n' +
-            'Email: ' + data.get('email') + '\n' +
-            'URL: ' + (data.get('url') || '-') + '\n' +
-            'Timeline: ' + (data.get('budget') || '-') + '\n\n' +
-            data.get('message')
-          );
+      const submitBtn = document.getElementById('contact-submit-btn');
+      const loadedAt = Date.now();
+      if (!form || !status) return;
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const data = new FormData(form);
+        const hp = String(data.get('_gotcha') || '').trim();
+        if (hp.length > 0 || Date.now() - loadedAt < 1000) {
+          form.reset();
+          status.textContent = 'Thank you! Your inquiry has been received.';
           status.hidden = false;
-          window.location.href = 'mailto:' + email + '?subject=' + subject + '&body=' + body;
-        });
-      }
+          return;
+        }
+
+        if (endpoint) {
+          const origHtml = submitBtn ? submitBtn.innerHTML : '';
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+          }
+          try {
+            const res = await fetch(endpoint, {
+              method: 'POST',
+              body: data,
+              headers: { Accept: 'application/json' },
+            });
+            if (res.ok) {
+              form.reset();
+              status.textContent = 'Thank you! Your message has been sent to the Nuvora Editorial Desk.';
+              status.classList.remove('is-error');
+              status.hidden = false;
+            } else {
+              status.textContent = 'Could not submit right now. Please try again or email ' + email + '.';
+              status.classList.add('is-error');
+              status.hidden = false;
+            }
+          } catch (err) {
+            status.textContent = 'Network error. Please email ' + email + ' directly.';
+            status.classList.add('is-error');
+            status.hidden = false;
+          } finally {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = origHtml;
+            }
+          }
+          return;
+        }
+
+        const subject = encodeURIComponent('[Nuvora Inquiry] ' + (data.get('type') || 'General'));
+        const body = encodeURIComponent(
+          'Name: ' + data.get('name') + '\n' +
+          'Email: ' + data.get('email') + '\n' +
+          'URL: ' + (data.get('url') || '-') + '\n' +
+          'Timeline: ' + (data.get('budget') || '-') + '\n\n' +
+          data.get('message')
+        );
+        status.textContent = 'Thank you! Your inquiry is ready—we have also prepared a direct email draft for fastest response.';
+        status.classList.remove('is-error');
+        status.hidden = false;
+        window.location.href = 'mailto:' + email + '?subject=' + subject + '&body=' + body;
+      });
     })();
   </script>
 </BaseLayout>
@@ -138,6 +193,9 @@ const t = getTranslations(locale);
     color: var(--accent-primary);
     font-weight: 600;
     margin: 0.5rem 0 0;
+  }
+  .contact-status.is-error {
+    color: #dc2626;
   }
   .contact-sidebar p {
     margin: 0.25rem 0;

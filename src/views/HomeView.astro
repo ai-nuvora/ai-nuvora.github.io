@@ -56,6 +56,7 @@ const orgSchema = {
 
   <section class="hero-section">
     <div class="hero-mesh" aria-hidden="true"></div>
+    <canvas id="hero-snow" class="hero-snow" aria-hidden="true"></canvas>
     <div class="container hero-grid">
       <div class="hero-copy reveal is-visible">
         <span class="eyebrow">
@@ -165,6 +166,65 @@ const orgSchema = {
       </div>
       <div class="grid grid--3">
         {guidePosts.map((post) => <PostCard post={post} locale={locale} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Visual Editorial Bento Showcase (Middle Visual Anchor) -->
+  <section class="section">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <span class="eyebrow"><Icon name="sparkles" size={14} /> Visual Playbooks &amp; Research</span>
+          <h2 class="section__title">Inside the Nuvora Editorial Engine</h2>
+          <p class="section__sub">Hands-on AI workflows, visual architecture diagrams, and link-worthy research built for modern teams.</p>
+        </div>
+      </div>
+
+      <div class="visual-bento">
+        <a href={localePath(locale, '/posts/best-ai-seo-tools-2026/')} class="visual-bento__feature reveal">
+          <img src="/images/posts/ai-seo-tools.jpg" alt="AI SEO Editorial Research Workspace" loading="lazy" width="900" height="560" />
+          <div class="visual-bento__scrim"></div>
+          <div class="visual-bento__overlay">
+            <div class="visual-bento__pills">
+              <span class="glass-pill">E-E-A-T Verified</span>
+              <span class="glass-pill">GEO Ready</span>
+              <span class="glass-pill">2026 Edition</span>
+            </div>
+            <h3>Tested AI SEO &amp; Search Growth Stack</h3>
+            <p>Side-by-side benchmarks, SERP grounding checks, and real workflow comparisons.</p>
+          </div>
+        </a>
+
+        <div class="visual-bento__stack">
+          <a href={localePath(locale, '/services/link-insertions/')} class="card visual-bento__card reveal">
+            <div class="card__body">
+              <div class="visual-bento__thumbs">
+                <img src="/images/posts/editorial-link-building.svg" alt="Editorial Link Building Diagram" loading="lazy" width="400" height="225" />
+                <img src="/images/posts/technical-seo-checklist.svg" alt="Technical SEO Architecture" loading="lazy" width="400" height="225" />
+              </div>
+              <div class="visual-bento__meta">
+                <h4>Authority &amp; Technical SEO</h4>
+                <span class="circle-action-icon" aria-hidden="true"><Icon name="arrow-right" size={14} /></span>
+              </div>
+              <p>Contextual niche placements, canonical mapping, and schema blueprints.</p>
+            </div>
+          </a>
+
+          <a href={localePath(locale, '/news/')} class="card visual-bento__card reveal">
+            <div class="card__body">
+              <div class="visual-bento__thumbs">
+                <img src="/images/posts/ai-search-indexing.svg" alt="AI Search Indexing" loading="lazy" width="400" height="225" />
+                <img src="/images/posts/ai-automation-workflows.svg" alt="AI Automation Pipelines" loading="lazy" width="400" height="225" />
+              </div>
+              <div class="visual-bento__meta">
+                <h4>AI Search &amp; Automation Briefings</h4>
+                <span class="circle-action-icon" aria-hidden="true"><Icon name="arrow-right" size={14} /></span>
+              </div>
+              <p>Daily dispatches on answer engines, token economics, and agent pipelines.</p>
+            </div>
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -279,10 +339,13 @@ const orgSchema = {
         <h2 class="section__title">{t.sections.newsletterTitle}</h2>
         <p class="section__sub">{t.sections.newsletterSub}</p>
       </div>
-      <form class="newsletter-form" id="newsletter-form">
+      <form class="newsletter-form" id="newsletter-form" action={SITE_CONFIG.forms.newsletterEndpoint || '#'} method="POST">
+        <div style="position:absolute; left:-9999px; width:0; height:0; opacity:0; pointer-events:none;" aria-hidden="true">
+          <input name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
+        </div>
         <label for="newsletter-email" class="sr-only">{t.sections.newsletterPlaceholder}</label>
-        <input id="newsletter-email" type="email" required placeholder={t.sections.newsletterPlaceholder} />
-        <button type="submit" class="btn btn--primary">{t.sections.newsletterButton}</button>
+        <input id="newsletter-email" name="email" type="email" required placeholder={t.sections.newsletterPlaceholder} />
+        <button type="submit" class="btn btn--primary" id="newsletter-submit-btn">{t.sections.newsletterButton}</button>
       </form>
       <p class="newsletter-msg" id="newsletter-msg" hidden>{t.sections.newsletterSuccess}</p>
     </div>
@@ -330,16 +393,99 @@ const orgSchema = {
     </div>
   </section>
 
-  <script is:inline>
+  <script is:inline define:vars={{ newsletterEndpoint: SITE_CONFIG.forms.newsletterEndpoint }}>
     (function () {
       const form = document.getElementById('newsletter-form');
       const msg = document.getElementById('newsletter-msg');
+      const btn = document.getElementById('newsletter-submit-btn');
       if (form && msg) {
-        form.addEventListener('submit', function (e) {
+        form.addEventListener('submit', async function (e) {
           e.preventDefault();
-          form.reset();
-          msg.hidden = false;
+          const fd = new FormData(form);
+          if (String(fd.get('_gotcha') || '').trim()) {
+            form.reset();
+            msg.hidden = false;
+            return;
+          }
+          if (newsletterEndpoint) {
+            const orig = btn ? btn.textContent : '';
+            if (btn) { btn.disabled = true; btn.textContent = '...'; }
+            try {
+              const res = await fetch(newsletterEndpoint, {
+                method: 'POST',
+                body: fd,
+                headers: { Accept: 'application/json' },
+              });
+              if (res.ok) {
+                form.reset();
+                msg.hidden = false;
+              }
+            } finally {
+              if (btn) { btn.disabled = false; btn.textContent = orig; }
+            }
+          } else {
+            form.reset();
+            msg.hidden = false;
+          }
         });
+      }
+
+      // Ambient Snowfall / Starlight Drift in Hero
+      const canvas = document.getElementById('hero-snow');
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (canvas && !reducedMotion) {
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          let width = 0;
+          let height = 0;
+          const flakes = [];
+          const COUNT = 46;
+
+          function resize() {
+            const rect = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : { width: window.innerWidth, height: 600 };
+            width = canvas.width = rect.width;
+            height = canvas.height = rect.height;
+          }
+
+          function initFlakes() {
+            flakes.length = 0;
+            for (let i = 0; i < COUNT; i++) {
+              flakes.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: 1.1 + Math.random() * 2.2,
+                vy: 0.28 + Math.random() * 0.55,
+                vx: (Math.random() - 0.5) * 0.35,
+                alpha: 0.22 + Math.random() * 0.45,
+              });
+            }
+          }
+
+          function draw() {
+            ctx.clearRect(0, 0, width, height);
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            for (let i = 0; i < flakes.length; i++) {
+              const f = flakes[i];
+              f.y += f.vy;
+              f.x += f.vx + Math.sin(f.y * 0.012) * 0.22;
+              if (f.y > height + 6) { f.y = -6; f.x = Math.random() * width; }
+              if (f.x > width + 6) f.x = -6;
+              if (f.x < -6) f.x = width + 6;
+              ctx.beginPath();
+              ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+              ctx.fillStyle = isDark
+                ? 'rgba(255, 255, 255, ' + f.alpha + ')'
+                : 'rgba(79, 124, 255, ' + (f.alpha * 0.65) + ')';
+              ctx.fill();
+            }
+            requestAnimationFrame(draw);
+          }
+
+          resize();
+          initFlakes();
+          window.addEventListener('resize', resize, { passive: true });
+          requestAnimationFrame(draw);
+        }
       }
     })();
   </script>
@@ -387,11 +533,26 @@ const orgSchema = {
     height: 130%;
     pointer-events: none;
     z-index: 0;
+    animation: heroMeshFloat 18s ease-in-out infinite alternate;
     background:
       radial-gradient(45% 45% at 75% 28%, rgba(79, 124, 255, 0.16), transparent 70%),
       radial-gradient(40% 45% at 88% 58%, rgba(236, 72, 153, 0.12), transparent 70%),
       radial-gradient(42% 45% at 55% 75%, rgba(249, 115, 22, 0.1), transparent 70%),
       radial-gradient(45% 45% at 20% 40%, rgba(15, 118, 110, 0.1), transparent 70%);
+  }
+
+  .hero-snow {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @keyframes heroMeshFloat {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(-1.5%, 2%, 0) scale(1.04); }
   }
 
   [data-theme='dark'] .hero-mesh {
@@ -565,6 +726,125 @@ const orgSchema = {
     font-weight: 600;
     color: var(--accent-primary);
     margin-block-start: 0.5rem;
+  }
+
+  .visual-bento {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 960px) {
+    .visual-bento {
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: stretch;
+    }
+  }
+
+  .visual-bento__feature {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    min-height: 360px;
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: flex-end;
+    box-shadow: var(--shadow-md);
+  }
+
+  .visual-bento__feature img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 500ms var(--ease-out);
+  }
+
+  .visual-bento__feature:hover img {
+    transform: scale(1.04);
+  }
+
+  .visual-bento__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(17, 17, 17, 0.88) 10%, rgba(17, 17, 17, 0.25) 60%, transparent);
+  }
+
+  .visual-bento__overlay {
+    position: relative;
+    z-index: 1;
+    padding: 1.75rem;
+    color: #ffffff;
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .visual-bento__overlay h3 {
+    color: #ffffff;
+    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+    margin: 0;
+  }
+
+  .visual-bento__overlay p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.82);
+    max-width: 46ch;
+    font-size: 0.95rem;
+  }
+
+  .visual-bento__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .glass-pill {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+  }
+
+  .visual-bento__stack {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .visual-bento__thumbs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .visual-bento__thumbs img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .visual-bento__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-block-start: 0.25rem;
+  }
+
+  .visual-bento__meta h4 {
+    margin: 0;
+    font-size: 1.08rem;
+  }
+
+  .visual-bento__card p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
   }
 
   .desks-grid {

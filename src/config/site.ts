@@ -57,6 +57,12 @@ export const SITE_CONFIG = {
     gscVerification: '',  // Google Search Console meta content
   },
 
+  forms: {
+    // Add your Formspree endpoint URLs (e.g. "https://formspree.io/f/xxxxxxxx")
+    contactEndpoint: '',
+    newsletterEndpoint: '',
+  },
+
   announcementTicker: {
     enabled: true,
     badge: 'DAILY DISPATCH',
