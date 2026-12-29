@@ -1,0 +1,9 @@
+{
+  "install": "python3 --version >/dev/null && echo 'Static site environment ready'",
+  "terminals": [
+    {
+      "name": "Static Preview",
+      "command": "python3 -m http.server 8080"
+    }
+  ]
+}
