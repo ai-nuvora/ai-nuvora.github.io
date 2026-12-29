@@ -28,6 +28,7 @@ const {
 
 const lang = LANGUAGES[locale];
 const t = getTranslations(locale);
+const cleanRoute = stripLocalePrefix(canonicalPath);
 const navItems = [
   { route: '/news/', label: t.nav.news },
   { route: '/guides/', label: t.nav.guides },
