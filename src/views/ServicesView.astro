@@ -107,32 +107,43 @@ const faqSchema = {
         ))}
       </div>
 
-      <div class="grid grid--2" style="margin-block-end: 2.5rem;">
+      <div class="grid grid--4" style="margin-block-end: 2.5rem;">
+        <a href={localePath(locale, '/services/web-development/')} class="photon-bento-tile photon-bento-tile--blue reveal">
+          <span class="photon-mono-kicker">// WEB DEVELOPMENT</span>
+          <strong style="font-size: 2.15rem; line-height: 1;">{PLACEMENT_PRICING.webDevelopment}</strong>
+          <p style="margin: 0;">Custom websites built to rank under NDA with 100/100 Core Web Vitals.</p>
+          <span class="photon-bento-tile__cta">Explore Builds <Icon name="arrow-right" size={14} /></span>
+        </a>
+        <a href={localePath(locale, '/services/seo/')} class="photon-bento-tile photon-bento-tile--violet reveal">
+          <span class="photon-mono-kicker">// MONTHLY SEO</span>
+          <strong style="font-size: 2.15rem; line-height: 1;">{PLACEMENT_PRICING.seoMonthly}</strong>
+          <p style="margin: 0;">Full-spectrum monthly SEO retainer to rank your websites on Google &amp; AI.</p>
+          <span class="photon-bento-tile__cta">Explore SEO <Icon name="arrow-right" size={14} /></span>
+        </a>
         <a href={localePath(locale, '/services/guest-posts/')} class="photon-bento-tile photon-bento-tile--peach reveal">
           <span class="photon-mono-kicker">// GUEST POST RATE</span>
-          <strong style="font-size: 2.25rem; line-height: 1;">{PLACEMENT_PRICING.guestPost}</strong>
-          <p style="margin: 0;">Permanent editorial guest post placement across Nuvora &amp; partner websites in any niche.</p>
-          <span class="photon-bento-tile__cta">View Guidelines &amp; Sites <Icon name="arrow-right" size={14} /></span>
+          <strong style="font-size: 2.15rem; line-height: 1;">{PLACEMENT_PRICING.guestPost}</strong>
+          <p style="margin: 0;">Permanent editorial guest post placement across Nuvora &amp; partner websites.</p>
+          <span class="photon-bento-tile__cta">View Guidelines <Icon name="arrow-right" size={14} /></span>
         </a>
         <a href={localePath(locale, '/services/link-insertions/')} class="photon-bento-tile photon-bento-tile--forest reveal">
           <span class="photon-mono-kicker">// LINK INSERTION RATE</span>
-          <strong style="font-size: 2.25rem; line-height: 1;">{PLACEMENT_PRICING.linkInsertion}</strong>
-          <p style="margin: 0;">Contextual niche edit inside existing indexed articles across our publisher network.</p>
-          <span class="photon-bento-tile__cta">Browse Eligible Guides <Icon name="arrow-right" size={14} /></span>
+          <strong style="font-size: 2.15rem; line-height: 1;">{PLACEMENT_PRICING.linkInsertion}</strong>
+          <p style="margin: 0;">Contextual niche edit inside existing indexed articles across our network.</p>
+          <span class="photon-bento-tile__cta">Browse Guides <Icon name="arrow-right" size={14} /></span>
         </a>
       </div>
 
       <div style="margin-block-end: 2.5rem;">
-        <span class="photon-mono-kicker" style="color: #4bb3fd;">// OUR PUBLISHER NETWORK · ALL WEBSITE TYPES</span>
-        <h2 class="section__title" style="color: #ffffff; margin-block: 0.35rem 1rem;">Partner Websites for Guest Posts &amp; Niche Edits</h2>
+        <span class="photon-mono-kicker" style="color: #4bb3fd;">// OUR PUBLISHER NETWORK &middot; ALL WEBSITE TYPES</span>
+        <h2 class="section__title" style="color: #ffffff; margin-block: 0.35rem 1rem;">Partner Publications for Guest Posts &amp; Niche Edits</h2>
         <div class="grid grid--3">
           {PARTNER_SITES.map((site) => (
-            <a href={site.url} target="_blank" rel="noopener noreferrer" class={`photon-bento-tile photon-bento-tile--${site.accent} reveal`}>
+            <div class={`photon-bento-tile photon-bento-tile--${site.accent} reveal`}>
               <span class="photon-mono-kicker">// {site.niche}</span>
               <h3 style="margin: 0.2rem 0 0; font-size: 1.15rem;">{site.name}</h3>
               <p style="margin: 0; font-size: 0.88rem;">{site.desc}</p>
-              <span style="margin-block-start: auto; font-family: var(--font-mono); font-size: 0.74rem; opacity: 0.85;">{site.url.replace(/^https?:\/\//, '').replace(/\/$/, '')} &nearr;</span>
-            </a>
+            </div>
           ))}
           <a
             href={`mailto:${SITE_CONFIG.contact.email}?subject=Partner%20Websites%20%26%20Rates%20Inquiry`}

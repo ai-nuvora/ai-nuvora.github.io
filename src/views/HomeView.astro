@@ -53,8 +53,8 @@ const serviceCatalogSchema = {
     '@type': 'OfferCatalog',
     name: 'Nuvora Services',
     itemListElement: [
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Web Development Built to Rank (NDA + 100/100 CWV)' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Technical, Local, E-Commerce & AI Search (GEO) SEO' } },
+      { '@type': 'Offer', price: '749', priceCurrency: 'USD', itemOffered: { '@type': 'Service', name: 'Web Development Built to Rank (NDA + 100/100 CWV)' } },
+      { '@type': 'Offer', price: '900', priceCurrency: 'USD', itemOffered: { '@type': 'Service', name: 'Monthly SEO & AI Search (GEO) Rankings' } },
       { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Meta Ads, Google Ads & CRO Landing Pages' } },
       { '@type': 'Offer', price: '300', priceCurrency: 'USD', itemOffered: { '@type': 'Service', name: 'Editorial Guest Posting' } },
       { '@type': 'Offer', price: '200', priceCurrency: 'USD', itemOffered: { '@type': 'Service', name: 'Contextual Link Insertions (Niche Edits)' } },
@@ -693,29 +693,40 @@ export const dispatch = await nuvora.publish(&#123;
         </a>
       </div>
 
-      <div class="grid grid--2" style="margin-block-end: 1.5rem;">
+      <div class="grid grid--4" style="margin-block-end: 1.5rem;">
+        <a href={localePath(locale, '/services/web-development/')} class="photon-bento-tile photon-bento-tile--blue reveal">
+          <span class="photon-mono-kicker">// WEB DEVELOPMENT</span>
+          <strong style="font-size: 2.15rem; line-height: 1;">{PLACEMENT_PRICING.webDevelopment}</strong>
+          <p style="margin: 0;">Custom websites built to rank under NDA with 100/100 Core Web Vitals.</p>
+          <span class="photon-mono-kicker" style="margin-block-start: auto; opacity: 0.9;">Explore builds &rarr;</span>
+        </a>
+        <a href={localePath(locale, '/services/seo/')} class="photon-bento-tile photon-bento-tile--violet reveal">
+          <span class="photon-mono-kicker">// MONTHLY SEO</span>
+          <strong style="font-size: 2.15rem; line-height: 1;">{PLACEMENT_PRICING.seoMonthly}</strong>
+          <p style="margin: 0;">Monthly SEO retainer to rank your websites across Google &amp; AI search.</p>
+          <span class="photon-mono-kicker" style="margin-block-start: auto; opacity: 0.9;">See SEO plan &rarr;</span>
+        </a>
         <a href={localePath(locale, '/services/guest-posts/')} class="photon-bento-tile photon-bento-tile--peach reveal">
           <span class="photon-mono-kicker">// GUEST POSTING</span>
-          <strong style="font-size: 2.35rem; line-height: 1;">{PLACEMENT_PRICING.guestPost}</strong>
-          <p style="margin: 0;">Human-edited full article publication with permanent dofollow link on any network site.</p>
-          <span class="photon-mono-kicker" style="margin-block-start: auto; opacity: 0.9;">Mail {SITE_CONFIG.contact.email} for bulk rates &rarr;</span>
+          <strong style="font-size: 2.15rem; line-height: 1;">{PLACEMENT_PRICING.guestPost}</strong>
+          <p style="margin: 0;">Human-edited full article publication with permanent dofollow link.</p>
+          <span class="photon-mono-kicker" style="margin-block-start: auto; opacity: 0.9;">Mail {SITE_CONFIG.contact.email} &rarr;</span>
         </a>
         <a href={localePath(locale, '/services/link-insertions/')} class="photon-bento-tile photon-bento-tile--forest reveal">
-          <span class="photon-mono-kicker">// LINK INSERTIONS (NICHE EDITS)</span>
-          <strong style="font-size: 2.35rem; line-height: 1;">{PLACEMENT_PRICING.linkInsertion}</strong>
-          <p style="margin: 0;">Contextual anchor placement inside already-indexed, authority-building articles.</p>
-          <span class="photon-mono-kicker" style="margin-block-start: auto; opacity: 0.9;">Mail {SITE_CONFIG.contact.email} for full rate card &rarr;</span>
+          <span class="photon-mono-kicker">// LINK INSERTIONS</span>
+          <strong style="font-size: 2.15rem; line-height: 1;">{PLACEMENT_PRICING.linkInsertion}</strong>
+          <p style="margin: 0;">Contextual anchor placement inside already-indexed articles.</p>
+          <span class="photon-mono-kicker" style="margin-block-start: auto; opacity: 0.9;">Mail {SITE_CONFIG.contact.email} &rarr;</span>
         </a>
       </div>
 
       <div class="grid grid--3">
         {PARTNER_SITES.map((site) => (
-          <a href={site.url} target="_blank" rel="noopener noreferrer" class={`photon-bento-tile photon-bento-tile--${site.accent} reveal`}>
+          <div class={`photon-bento-tile photon-bento-tile--${site.accent} reveal`}>
             <span class="photon-mono-kicker">// {site.niche}</span>
             <h3 style="margin: 0.2rem 0 0; font-size: 1.15rem;">{site.name}</h3>
             <p style="margin: 0; font-size: 0.88rem;">{site.desc}</p>
-            <span style="margin-block-start: auto; font-family: var(--font-mono); font-size: 0.74rem; opacity: 0.85;">{site.url.replace(/^https?:\/\//, '').replace(/\/$/, '')} &nearr;</span>
-          </a>
+          </div>
         ))}
         <a
           href={`mailto:${SITE_CONFIG.contact.email}?subject=Partner%20Websites%20%26%20Rates%20Inquiry`}

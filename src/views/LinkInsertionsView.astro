@@ -54,12 +54,11 @@ const eligiblePosts = (await getCollection('posts'))
         <h2 style="margin: 0.35rem 0 1rem; font-size: 1.45rem;">Partner Websites for Niche Edits</h2>
         <div class="grid grid--3">
           {PARTNER_SITES.map((site) => (
-            <a href={site.url} target="_blank" rel="noopener noreferrer" class={`photon-bento-tile photon-bento-tile--${site.accent} reveal`}>
+            <div class={`photon-bento-tile photon-bento-tile--${site.accent} reveal`}>
               <span class="photon-mono-kicker">// {site.niche}</span>
               <h3 style="margin: 0.2rem 0 0; font-size: 1.15rem;">{site.name}</h3>
               <p style="margin: 0; font-size: 0.88rem;">{site.desc}</p>
-              <span style="margin-block-start: auto; font-family: var(--font-mono); font-size: 0.74rem; opacity: 0.85;">{site.url.replace(/^https?:\/\//, '').replace(/\/$/, '')} &nearr;</span>
-            </a>
+            </div>
           ))}
           <a
             href={`mailto:${SITE_CONFIG.contact.email}?subject=Link%20Insertion%20Website%20List%20%26%20Rates`}
