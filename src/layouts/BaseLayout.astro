@@ -392,42 +392,34 @@ const allSearchPosts = (await getCollection('posts'))
       <div class="ask-nuvora-dialog__head">
         <div style="display:flex; align-items:center; gap:0.5rem;">
           <span class="live-dot" aria-hidden="true"></span>
-          <strong>Ask Nuvora</strong>
+          <strong>Ask Nuvora Assistant</strong>
         </div>
         <button type="button" class="icon-btn" id="ask-nuvora-close" aria-label="Close Ask Nuvora">
           <Icon name="x" size={18} />
         </button>
       </div>
       <div class="ask-nuvora-dialog__body">
-        <p style="margin:0 0 0.9rem; font-size:0.9rem; color:var(--text-secondary);">
-          Quickly jump to services, check placement rates, or email our desk for the full website list:
-        </p>
-        <div class="ask-nuvora-quick-list">
-          <a href={localePath(locale, '/services/guest-posts/')}>
-            <strong>Guest Posts &mdash; $300</strong>
-            <span>Permanent placements across 5+ partner sites &rarr;</span>
-          </a>
-          <a href={localePath(locale, '/services/link-insertions/')}>
-            <strong>Link Insertions &mdash; $200</strong>
-            <span>Contextual niche edits in indexed guides &rarr;</span>
-          </a>
-          <a href={localePath(locale, '/services/web-development/')}>
-            <strong>Web Development &mdash; $749</strong>
-            <span>Fast Astro &amp; Next.js sites built to rank &rarr;</span>
-          </a>
-          <a href={localePath(locale, '/services/seo/')}>
-            <strong>Monthly SEO &mdash; $900/mo</strong>
-            <span>Technical, Local, E-Commerce &amp; AI rankings &rarr;</span>
-          </a>
-          <a href={localePath(locale, '/services/digital-marketing/')}>
-            <strong>Meta Ads &amp; Google Ads</strong>
-            <span>Full-funnel paid acquisition &amp; CRO &rarr;</span>
-          </a>
-          <a href={`mailto:${SITE_CONFIG.contact.email}?subject=Website%20List%20%26%20Rates%20Inquiry`}>
-            <strong>Email for More Websites &amp; Bulk Rates</strong>
-            <span>{SITE_CONFIG.contact.email} &rarr;</span>
-          </a>
+        <div class="ask-chat-messages" id="ask-chat-messages" aria-live="polite">
+          <div class="ask-msg ask-msg--bot">
+            <p>Hi! Ask me about <strong>Web Development ($749)</strong>, <strong>Monthly SEO ($900/mo)</strong>, <strong>Meta &amp; Google Ads</strong>, <strong>Guest Posts ($300)</strong>, <strong>Link Insertions ($200)</strong>, or any AI/SEO topic.</p>
+          </div>
         </div>
+
+        <div class="ask-chat-chips" aria-label="Quick questions">
+          <button type="button" class="ask-chip" data-ask-q="Web Development $749 & NDA">Web Dev ($749)</button>
+          <button type="button" class="ask-chip" data-ask-q="Monthly SEO $900/mo">Monthly SEO ($900)</button>
+          <button type="button" class="ask-chip" data-ask-q="Guest Post $300 & partner sites">Guest Post ($300)</button>
+          <button type="button" class="ask-chip" data-ask-q="Link Insertion $200">Niche Edit ($200)</button>
+          <button type="button" class="ask-chip" data-ask-q="Meta Ads & Google Ads">Meta &amp; Google Ads</button>
+        </div>
+
+        <form class="ask-chat-form" id="ask-chat-form">
+          <label for="ask-chat-input" class="sr-only">Ask Nuvora a question</label>
+          <input id="ask-chat-input" type="text" placeholder="Ask about rates, SEO, websites, or articles..." autocomplete="off" required />
+          <button type="submit" class="ask-chat-send" aria-label="Send message">
+            <Icon name="send" size={15} />
+          </button>
+        </form>
       </div>
     </dialog>
 
@@ -531,6 +523,8 @@ const allSearchPosts = (await getCollection('posts'))
         if (askBtn && askDialog) {
           askBtn.addEventListener('click', function () {
             if (typeof askDialog.showModal === 'function') askDialog.showModal();
+            const inp = document.getElementById('ask-chat-input');
+            if (inp) setTimeout(function () { inp.focus(); }, 60);
           });
           if (askClose) {
             askClose.addEventListener('click', function () { askDialog.close(); });
@@ -593,7 +587,7 @@ const allSearchPosts = (await getCollection('posts'))
             a.className = 'search-result-item';
             const meta = document.createElement('span');
             meta.className = 'search-result-meta';
-            meta.textContent = item.category + ' &middot; ' + item.date;
+            meta.textContent = item.category + ' · ' + item.date;
             const title = document.createElement('strong');
             title.textContent = item.title;
             a.appendChild(meta);
@@ -622,6 +616,82 @@ const allSearchPosts = (await getCollection('posts'))
             if (dialog.open) dialog.close();
             else openSearch();
           }
+        });
+
+        // Interactive Ask Nuvora Chatbot Engine
+        const chatForm = document.getElementById('ask-chat-form');
+        const chatInput = document.getElementById('ask-chat-input');
+        const chatBox = document.getElementById('ask-chat-messages');
+        const chatChips = document.querySelectorAll('.ask-chip');
+        const baseLocalePrefix = window.location.pathname.match(/^\/(es|hi|ar|fr|pt)(\/|$)/) ? '/' + window.location.pathname.split('/')[1] : '';
+
+        function appendMsg(role, html) {
+          if (!chatBox) return;
+          const div = document.createElement('div');
+          div.className = 'ask-msg ask-msg--' + role;
+          div.innerHTML = html;
+          chatBox.appendChild(div);
+          chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function buildBotReply(raw) {
+          const q = raw.toLowerCase();
+          if (q.includes('web') || q.includes('site') || q.includes('749') || q.includes('build') || q.includes('nda')) {
+            return '<p><strong>Web Development starts at $749</strong> under strict mutual NDA with 100% source-code ownership and 95–100 Core Web Vitals.</p><p>We build SaaS, Agency, E-Commerce, Editorial, Ad Funnels &amp; Custom Portals. <a href="' + baseLocalePrefix + '/services/web-development/">Explore Website Types &rarr;</a> or <a href="' + baseLocalePrefix + '/contact/?service=web-development">Request Quote &rarr;</a></p>';
+          }
+          if (q.includes('seo') || q.includes('rank') || q.includes('900') || q.includes('geo') || q.includes('local')) {
+            return '<p><strong>Monthly SEO is $900/month</strong> — covering Technical SEO, On-Page Clusters, Off-Page Authority, Local SEO, E-Commerce SEO, and AI Search (GEO).</p><p><a href="' + baseLocalePrefix + '/services/seo/">See All 6 SEO Types &rarr;</a> or <a href="' + baseLocalePrefix + '/contact/?service=seo">Book SEO Audit &rarr;</a></p>';
+          }
+          if (q.includes('guest') || q.includes('300') || q.includes('post') || q.includes('partner') || q.includes('nyvora') || q.includes('aivora') || q.includes('zentrevo') || q.includes('nofakey') || q.includes('wanderlust')) {
+            return '<p><strong>Guest Posts are $300</strong> (permanent dofollow, human-edited, 24–48h SLA) across Nuvora and partner publications (Nyvora AI, Aivora AI, Zentrevo, NoFakey AI, Wanderlust Blog, plus more niches via email).</p><p><a href="' + baseLocalePrefix + '/services/guest-posts/">View Guest Post Guidelines &rarr;</a> or <a href="mailto:editorial@nuvora.ai?subject=Guest%20Post%20Rates">Mail editorial@nuvora.ai &rarr;</a></p>';
+          }
+          if (q.includes('link') || q.includes('insert') || q.includes('niche') || q.includes('200') || q.includes('backlink')) {
+            return '<p><strong>Link Insertions (Niche Edits) are $200</strong> inside already-indexed, high-authority guides across all niches.</p><p><a href="' + baseLocalePrefix + '/services/link-insertions/">Browse Eligible Guides &rarr;</a> or <a href="' + baseLocalePrefix + '/contact/?service=link-insertion">Request Placement &rarr;</a></p>';
+          }
+          if (q.includes('ad') || q.includes('meta') || q.includes('google') || q.includes('facebook') || q.includes('instagram') || q.includes('marketing')) {
+            return '<p>We run full-funnel <strong>Meta Ads (FB &amp; IG)</strong>, <strong>Google Search &amp; PMax</strong>, AI video creatives, and CRO landing pages.</p><p><a href="' + baseLocalePrefix + '/services/digital-marketing/">Explore Paid Ads &rarr;</a> or <a href="' + baseLocalePrefix + '/contact/?service=digital-marketing">Launch Campaign &rarr;</a></p>';
+          }
+          if (q.includes('price') || q.includes('rate') || q.includes('cost') || q.includes('bulk') || q.includes('contact') || q.includes('email')) {
+            return '<p><strong>Nuvora Rate Card:</strong><br>• Web Development: <strong>$749+</strong><br>• Monthly SEO: <strong>$900/mo</strong><br>• Guest Post: <strong>$300</strong><br>• Link Insertion: <strong>$200</strong></p><p>Email <a href="mailto:editorial@nuvora.ai?subject=Rates%20%26%20Website%20List">editorial@nuvora.ai</a> for full website inventory &amp; bulk rates.</p>';
+          }
+          const matches = searchIndex.filter(function (item) {
+            return item.title.toLowerCase().includes(q) || item.category.toLowerCase().includes(q) || item.excerpt.toLowerCase().includes(q);
+          }).slice(0, 3);
+          if (matches.length > 0) {
+            return '<p>Here are matching guides on Nuvora:</p><ul>' + matches.map(function (m) {
+              return '<li><a href="' + m.url + '">' + m.title + '</a></li>';
+            }).join('') + '</ul>';
+          }
+          return '<p>I can help with <strong>Web Development ($749)</strong>, <strong>Monthly SEO ($900/mo)</strong>, <strong>Meta &amp; Google Ads</strong>, <strong>Guest Posts ($300)</strong>, or <strong>Link Insertions ($200)</strong>.</p><p><a href="' + baseLocalePrefix + '/contact/">Contact our desk &rarr;</a> or email <a href="mailto:editorial@nuvora.ai">editorial@nuvora.ai</a>.</p>';
+        }
+
+        function handleQuestion(text) {
+          const clean = (text || '').trim();
+          if (!clean) return;
+          const userDiv = document.createElement('div');
+          userDiv.className = 'ask-msg ask-msg--user';
+          userDiv.textContent = clean;
+          if (chatBox) {
+            chatBox.appendChild(userDiv);
+            chatBox.scrollTop = chatBox.scrollHeight;
+          }
+          setTimeout(function () {
+            appendMsg('bot', buildBotReply(clean));
+          }, 140);
+        }
+
+        if (chatForm && chatInput) {
+          chatForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const val = chatInput.value;
+            chatInput.value = '';
+            handleQuestion(val);
+          });
+        }
+        chatChips.forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            handleQuestion(chip.getAttribute('data-ask-q') || chip.textContent || '');
+          });
         });
       })();
     </script>
