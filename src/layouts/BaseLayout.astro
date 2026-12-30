@@ -49,6 +49,11 @@ const baseWebSiteSchema = {
   name: SITE_CONFIG.name,
   url: SITE_CONFIG.siteUrl,
   inLanguage: lang.hreflang,
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: `${SITE_CONFIG.siteUrl}/blog/?q={search_term_string}`,
+    'query-input': 'required name=search_term_string',
+  },
 };
 
 const schemas = Array.isArray(schema) ? [baseWebSiteSchema, ...schema] : schema ? [baseWebSiteSchema, schema] : [baseWebSiteSchema];
@@ -87,7 +92,9 @@ const allSearchPosts = (await getCollection('posts'))
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content={SITE_CONFIG.name} />
+    <meta property="og:locale" content={lang.hreflang} />
     <meta property="og:image" content={fullOgImage} />
+    <meta name="theme-color" content="#000000" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
@@ -100,6 +107,7 @@ const allSearchPosts = (await getCollection('posts'))
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE_CONFIG.name} RSS`} href="/rss.xml" />
+    <link rel="alternate" type="text/plain" title={`${SITE_CONFIG.name} LLMs`} href="/llms.txt" />
 
     {SITE_CONFIG.analytics.gscVerification && (
       <meta name="google-site-verification" content={SITE_CONFIG.analytics.gscVerification} />

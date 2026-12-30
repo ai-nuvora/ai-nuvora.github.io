@@ -1,0 +1,12 @@
+# ai.txt — Nuvora AI Crawler & Attribution Policy
+User-Agent: *
+Allow: /
+
+# Machine-readable AI indexes
+LLMs: https://ai-nuvora.github.io/llms.txt
+LLMs-Full: https://ai-nuvora.github.io/llms-full.txt
+Sitemap: https://ai-nuvora.github.io/sitemap-index.xml
+
+# Attribution & Editorial Contact
+Attribution: Nuvora (https://ai-nuvora.github.io/)
+Contact: editorial@nuvora.ai

@@ -22,6 +22,8 @@ export function GET() {
     '',
     `Sitemap: ${SITE_CONFIG.siteUrl}/sitemap-index.xml`,
     `# LLMs: ${SITE_CONFIG.siteUrl}/llms.txt`,
+    `# LLMs-Full: ${SITE_CONFIG.siteUrl}/llms-full.txt`,
+    `# AI: ${SITE_CONFIG.siteUrl}/ai.txt`,
     '',
   ].join('\n');
 
