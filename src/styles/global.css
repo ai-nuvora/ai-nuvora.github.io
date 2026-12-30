@@ -335,9 +335,9 @@ img {
 
 /* Section spacing */
 .section {
-  padding-block: clamp(3rem, 6vw, 4.75rem);
+  padding-block: clamp(2.15rem, 4vw, 3.25rem);
   content-visibility: auto;
-  contain-intrinsic-size: 1px 520px;
+  contain-intrinsic-size: 1px 460px;
 }
 
 .section--subtle {

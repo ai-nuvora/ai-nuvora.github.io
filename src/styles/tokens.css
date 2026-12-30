@@ -42,8 +42,8 @@
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Layout & Rhythm */
-  --container-max: 1220px;
-  --container-narrow: 780px;
+  --container-max: 1340px;
+  --container-narrow: 820px;
   --header-height: 68px;
   --radius-sm: 10px;
   --radius-md: 20px;
