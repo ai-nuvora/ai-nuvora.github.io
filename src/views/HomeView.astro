@@ -740,7 +740,7 @@ export const dispatch = await nuvora.publish(&#123;
       <div class="grid grid--3 calm-testimonials-grid">
         <article class="calm-quote-card reveal">
           <div class="calm-quote-card__media">
-            <img src="/images/posts/seo-analytics-dashboard.webp" alt="StackPulse SaaS organic traffic growth" loading="lazy" width="480" height="270" />
+            <img src="/images/testimonials/case-saas.jpg" alt="StackPulse SaaS organic traffic growth" loading="lazy" width="480" height="270" />
           </div>
           <div class="calm-quote-card__top">
             <span class="calm-metric-pill">+240% Organic Traffic</span>
@@ -750,7 +750,7 @@ export const dispatch = await nuvora.publish(&#123;
             &ldquo;Nuvora rebuilt our slow marketing site under NDA and cleaned up our technical SEO. Within 90 days we were ranking top 3 for our core SaaS terms without touching a single line of code.&rdquo;
           </blockquote>
           <div class="calm-author">
-            <span class="calm-avatar calm-avatar--teal">AR</span>
+            <img src="/images/testimonials/avatar-aarav.jpg" alt="Aarav Rao" class="calm-avatar-img" width="42" height="42" loading="lazy" />
             <div>
               <strong>Aarav Rao</strong>
               <span>Founder, StackPulse SaaS</span>
@@ -760,7 +760,7 @@ export const dispatch = await nuvora.publish(&#123;
 
         <article class="calm-quote-card reveal">
           <div class="calm-quote-card__media">
-            <img src="/images/posts/ai-ugc-social-ads.webp" alt="VerveCommerce Meta and Google Ads campaign" loading="lazy" width="480" height="270" />
+            <img src="/images/testimonials/case-ads.jpg" alt="VerveCommerce Meta and Google Ads campaign" loading="lazy" width="480" height="270" />
           </div>
           <div class="calm-quote-card__top">
             <span class="calm-metric-pill">4.1x Blended ROAS</span>
@@ -770,7 +770,7 @@ export const dispatch = await nuvora.publish(&#123;
             &ldquo;Their team paired Meta &amp; Google Ads with dedicated sub-second landing pages. Our cost per qualified demo dropped by 36%, and weekly reporting feels calm and transparent.&rdquo;
           </blockquote>
           <div class="calm-author">
-            <span class="calm-avatar calm-avatar--blue">EM</span>
+            <img src="/images/testimonials/avatar-elena.jpg" alt="Elena Martinez" class="calm-avatar-img" width="42" height="42" loading="lazy" />
             <div>
               <strong>Elena Martinez</strong>
               <span>Head of Growth, VerveCommerce</span>
@@ -780,7 +780,7 @@ export const dispatch = await nuvora.publish(&#123;
 
         <article class="calm-quote-card reveal">
           <div class="calm-quote-card__media">
-            <img src="/images/posts/ai-citation-engine.webp" alt="PromptLayer Ops AI Search citations" loading="lazy" width="480" height="270" />
+            <img src="/images/testimonials/case-ai.jpg" alt="PromptLayer Ops AI Search citations" loading="lazy" width="480" height="270" />
           </div>
           <div class="calm-quote-card__top">
             <span class="calm-metric-pill">Perplexity &amp; AI Overviews</span>
@@ -790,7 +790,7 @@ export const dispatch = await nuvora.publish(&#123;
             &ldquo;Every guest post and niche edit was genuinely human-edited and placed on real AI &amp; tech blogs. We started seeing ChatGPT and Perplexity citations within three weeks.&rdquo;
           </blockquote>
           <div class="calm-author">
-            <span class="calm-avatar calm-avatar--amber">DK</span>
+            <img src="/images/testimonials/avatar-daniel.jpg" alt="Daniel Kim" class="calm-avatar-img" width="42" height="42" loading="lazy" />
             <div>
               <strong>Daniel Kim</strong>
               <span>Co-founder, PromptLayer Ops</span>
@@ -2837,21 +2837,14 @@ export const dispatch = await nuvora.publish(&#123;
     border-block-start: 1px solid rgba(0, 0, 0, 0.06);
   }
 
-  .calm-avatar {
-    width: 38px;
-    height: 38px;
+  .calm-avatar-img {
+    width: 42px;
+    height: 42px;
     border-radius: 9999px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    font-size: 0.82rem;
+    object-fit: cover;
+    border: 1px solid rgba(0, 0, 0, 0.08);
     flex-shrink: 0;
   }
-
-  .calm-avatar--teal { background: #ccfbf1; color: #0f766e; }
-  .calm-avatar--blue { background: #dbeafe; color: #1d4ed8; }
-  .calm-avatar--amber { background: #fef3c7; color: #b45309; }
 
   .calm-author div {
     display: flex;

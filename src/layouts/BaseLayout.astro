@@ -301,17 +301,6 @@ const allSearchPosts = (await getCollection('posts'))
             <a href={SITE_CONFIG.socials.x} target="_blank" rel="noopener noreferrer" aria-label="X"><Icon name="x-brand" size={18} /></a>
             <a href={`mailto:${SITE_CONFIG.contact.email}`} aria-label="Email"><Icon name="mail" size={18} /></a>
           </div>
-          <div class="footer-lang-pills" aria-label={t.common.languageLabel}>
-            {LOCALE_LIST.map((code) => (
-              <a
-                href={localePath(code, cleanRoute)}
-                class={`footer-lang-pill ${code === locale ? 'is-active' : ''}`}
-                onclick="try{localStorage.setItem('nuvora-lang-manual','1');}catch(e){}"
-              >
-                {code.toUpperCase()}
-              </a>
-            ))}
-          </div>
         </div>
 
         <div>
