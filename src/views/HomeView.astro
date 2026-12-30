@@ -1023,6 +1023,27 @@ export const dispatch = await nuvora.publish(&#123;
               ctx.fillStyle = 'rgba(255, 255, 255, ' + glowAlpha + ')';
               ctx.fill();
             }
+
+            if (pointer.active) {
+              for (let i = 0; i < flakes.length; i++) {
+                const a = flakes[i];
+                const da = Math.hypot(a.x - pointer.x, a.y - pointer.y);
+                if (da > 140) continue;
+                for (let j = i + 1; j < flakes.length; j++) {
+                  const b = flakes[j];
+                  const dist = Math.hypot(a.x - b.x, a.y - b.y);
+                  if (dist < 95) {
+                    const lineAlpha = (1 - dist / 95) * (1 - da / 140) * 0.45;
+                    ctx.beginPath();
+                    ctx.moveTo(a.x, a.y);
+                    ctx.lineTo(b.x, b.y);
+                    ctx.strokeStyle = 'rgba(75, 179, 253, ' + lineAlpha + ')';
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+                  }
+                }
+              }
+            }
             requestAnimationFrame(draw);
           }
 
@@ -1031,6 +1052,28 @@ export const dispatch = await nuvora.publish(&#123;
           window.addEventListener('resize', resize, { passive: true });
           requestAnimationFrame(draw);
         }
+      }
+
+      // Cursor-tracking spotlight & subtle 3D micro-tilt on cards
+      if (!reducedMotion) {
+        const interactiveCards = document.querySelectorAll('.photon-bento-tile, .video-stage, .card');
+        interactiveCards.forEach(function (el) {
+          el.addEventListener('pointermove', function (e) {
+            const rect = el.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            el.style.setProperty('--mx', x + 'px');
+            el.style.setProperty('--my', y + 'px');
+            if (el.classList.contains('photon-bento-tile') || el.classList.contains('video-stage')) {
+              const rx = ((y / rect.height) - 0.5) * -4;
+              const ry = ((x / rect.width) - 0.5) * 4;
+              el.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-2px)';
+            }
+          }, { passive: true });
+          el.addEventListener('pointerleave', function () {
+            el.style.transform = '';
+          }, { passive: true });
+        });
       }
 
       // Interactive Video Briefing Modal

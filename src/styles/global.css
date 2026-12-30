@@ -240,6 +240,7 @@ h1, h2, h3, h4 {
 
 /* Cards */
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -250,6 +251,21 @@ h1, h2, h3, h4 {
   transition: transform var(--duration-med) var(--ease-out),
     box-shadow var(--duration-med) var(--ease-out),
     border-color var(--duration-fast) var(--ease-out);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(280px circle at var(--mx, -999px) var(--my, -999px), rgba(34, 148, 255, 0.08), transparent 70%);
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.card:hover::before {
+  opacity: 1;
 }
 
 .card:hover {
