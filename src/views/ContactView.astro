@@ -123,6 +123,20 @@ const t = getTranslations(locale);
       const form = document.getElementById('contact-form');
       const status = document.getElementById('contact-status');
       const submitBtn = document.getElementById('contact-submit-btn');
+      const msgField = document.getElementById('c-msg');
+      const typeField = document.getElementById('c-type');
+      const params = new URLSearchParams(window.location.search);
+      const brief = params.get('brief');
+      const serviceParam = params.get('service');
+      if (brief && msgField && !msgField.value) msgField.value = brief;
+      if (serviceParam && typeField) {
+        for (let i = 0; i < typeField.options.length; i++) {
+          if (typeField.options[i].value === serviceParam) {
+            typeField.selectedIndex = i;
+            break;
+          }
+        }
+      }
       const loadedAt = Date.now();
       if (!form || !status) return;
 

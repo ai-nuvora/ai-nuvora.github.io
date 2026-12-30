@@ -742,6 +742,97 @@ export const dispatch = await nuvora.publish(&#123;
     </div>
   </section>
 
+  <!-- 10.8 Lovable-Inspired Ecosystem Orbit & Case Studies -->
+  <section class="section photon-white-band" id="growth-cases">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <span class="photon-mono-kicker" style="color: var(--accent-primary);">// ECOSYSTEM &amp; PROOF</span>
+          <h2 class="section__title" style="margin-top: 0.35rem;">Connected to Your Entire Growth Stack</h2>
+          <p class="section__sub">From Astro &amp; Next.js builds to Google Search, Meta Ads, and AI answer engines—see how teams scale with Nuvora.</p>
+        </div>
+      </div>
+
+      <div class="lovable-proof-grid">
+        <div class="lovable-orbit-card reveal">
+          <div class="lovable-orbit-mesh" aria-hidden="true"></div>
+          <div class="lovable-orbit-ring" aria-hidden="true">
+            <span class="orbit-node orbit-node--1"><Icon name="search" size={18} /></span>
+            <span class="orbit-node orbit-node--2"><Icon name="trending-up" size={18} /></span>
+            <span class="orbit-node orbit-node--3"><Icon name="layers" size={18} /></span>
+            <span class="orbit-node orbit-node--4"><Icon name="sparkles" size={18} /></span>
+            <span class="orbit-node orbit-node--5"><Icon name="globe" size={18} /></span>
+            <span class="orbit-node orbit-node--6"><Icon name="link-2" size={18} /></span>
+            <div class="orbit-center">
+              <img src={SITE_CONFIG.logo.iconColor} alt="Nuvora" width="34" height="34" />
+            </div>
+          </div>
+          <div class="lovable-orbit-copy">
+            <span class="glass-pill" style="background: rgba(17,17,17,0.72);">UNIFIED STACK</span>
+            <h3>Search, Ads, Code &amp; Editorial</h3>
+            <p>One team shipping 100/100 CWV code, technical SEO, paid creatives, and Tier-1 authority links.</p>
+          </div>
+        </div>
+
+        <div class="lovable-cases-stack">
+          <details class="lovable-case-row reveal" open>
+            <summary>
+              <div>
+                <span class="case-kicker">B2B AI SAAS · WEB DEV + SEO</span>
+                <h4>100/100 Core Web Vitals &amp; 3.4x Organic Traffic</h4>
+              </div>
+              <span class="case-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="lovable-case-body">
+              <p>Rebuilt a bloated marketing site in Astro under NDA ($749), implemented programmatic schema + topic clusters, and scaled non-brand organic clicks 3.4x in 90 days.</p>
+              <div class="case-metrics">
+                <span><strong>100/100</strong> Lighthouse</span>
+                <span><strong>3.4x</strong> Organic Clicks</span>
+                <span><strong>14 Days</strong> Launch</span>
+              </div>
+            </div>
+          </details>
+
+          <details class="lovable-case-row reveal">
+            <summary>
+              <div>
+                <span class="case-kicker">DTC E-COMMERCE · META &amp; GOOGLE ADS</span>
+                <h4>4.2x Blended ROAS with AI UGC &amp; CRO Landers</h4>
+              </div>
+              <span class="case-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="lovable-case-body">
+              <p>Paired hook-tested Reels/Shorts creatives with sub-second CRO landing pages and CAPI server-side tracking, cutting CPA by 38%.</p>
+              <div class="case-metrics">
+                <span><strong>4.2x</strong> Blended ROAS</span>
+                <span><strong>-38%</strong> CPA</span>
+                <span><strong>15+</strong> Weekly Hooks</span>
+              </div>
+            </div>
+          </details>
+
+          <details class="lovable-case-row reveal">
+            <summary>
+              <div>
+                <span class="case-kicker">DEVELOPER TOOL · GUEST POSTS + GEO</span>
+                <h4>12 Tier-1 Placements &amp; Perplexity / AI Overview Citations</h4>
+              </div>
+              <span class="case-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="lovable-case-body">
+              <p>Combined editorial guest posts ($300) and contextual niche edits ($200) across relevant tech publications to earn top-3 rankings and LLM citations.</p>
+              <div class="case-metrics">
+                <span><strong>12</strong> Editorial Links</span>
+                <span><strong>Top 3</strong> Target SERPs</span>
+                <span><strong>24h</strong> Desk SLA</span>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 11. Newsletter -->
   <section class="section photon-white-band">
     <div class="container newsletter-box reveal">
@@ -761,11 +852,36 @@ export const dispatch = await nuvora.publish(&#123;
     </div>
   </section>
 
-  <!-- 12. Photon Spectrum Rainbow CTA Banner -->
+  <!-- 12. Photon Spectrum Rainbow CTA Banner + Lovable Prompt Launchpad -->
   <section class="photon-spectrum-cta">
     <div class="container photon-spectrum-cta__inner reveal">
       <h2>{t.sections.ctaBandTitle}</h2>
       <p>{t.sections.ctaBandSub}</p>
+
+      <form class="lovable-bottom-prompt" action={localePath(locale, '/contact/')} method="get">
+        <div class="lovable-bottom-prompt__row">
+          <Icon name="sparkles" size={18} />
+          <label for="bottom-brief-input" class="sr-only">Describe your website, SEO, or ad goal</label>
+          <input
+            id="bottom-brief-input"
+            name="brief"
+            type="text"
+            placeholder="Describe what you want to build, rank, or promote..."
+            autocomplete="off"
+          />
+          <button type="submit" class="photon-btn photon-btn--black">
+            <span>Start Brief</span>
+            <Icon name="arrow-right" size={15} />
+          </button>
+        </div>
+        <div class="lovable-bottom-prompt__chips">
+          <a href={`${localePath(locale, '/contact/')}?brief=${encodeURIComponent('Build an SEO-ready website ($749, NDA + 100/100 CWV)')}`}>Website ($749)</a>
+          <a href={`${localePath(locale, '/contact/')}?brief=${encodeURIComponent('Monthly SEO & AI Search rankings retainer ($900/mo)')}`}>Monthly SEO ($900/mo)</a>
+          <a href={`${localePath(locale, '/contact/')}?brief=${encodeURIComponent('Editorial Guest Post placement ($300)')}`}>Guest Post ($300)</a>
+          <a href={`${localePath(locale, '/contact/')}?brief=${encodeURIComponent('Meta & Google Ads + CRO landing page')}`}>Meta &amp; Google Ads</a>
+        </div>
+      </form>
+
       <div class="photon-spectrum-cta__actions">
         <a href={localePath(locale, '/guides/')} class="photon-btn photon-btn--black">
           {t.hero.ctaPrimary}
@@ -2461,6 +2577,255 @@ export const dispatch = await nuvora.publish(&#123;
     margin: 0;
     color: #16a34a;
     font-weight: 600;
+  }
+
+  /* Lovable-Inspired Ecosystem Orbit & Case Study Accordion */
+  .lovable-proof-grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 960px) {
+    .lovable-proof-grid {
+      grid-template-columns: 0.95fr 1.05fr;
+      align-items: stretch;
+    }
+  }
+
+  .lovable-orbit-card {
+    position: relative;
+    border-radius: 24px;
+    border: 1px solid var(--border-subtle);
+    overflow: hidden;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 360px;
+    background: #111318;
+    color: #ffffff;
+  }
+
+  .lovable-orbit-mesh {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(60% 60% at 30% 25%, rgba(79, 124, 255, 0.42), transparent 70%),
+      radial-gradient(55% 55% at 80% 35%, rgba(236, 72, 153, 0.34), transparent 70%),
+      radial-gradient(60% 60% at 50% 85%, rgba(249, 115, 22, 0.32), transparent 70%);
+    pointer-events: none;
+  }
+
+  .lovable-orbit-ring {
+    position: relative;
+    width: 210px;
+    height: 210px;
+    margin: 0.5rem auto 1.25rem;
+    border-radius: 9999px;
+    border: 1px dashed rgba(255, 255, 255, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .orbit-center {
+    width: 64px;
+    height: 64px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.96);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    z-index: 2;
+  }
+
+  .orbit-node {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #111111;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    animation: orbitFloat 5s ease-in-out infinite alternate;
+  }
+
+  .orbit-node--1 { top: -22px; left: 50%; transform: translateX(-50%); }
+  .orbit-node--2 { top: 24%; right: -16px; animation-delay: 0.6s; }
+  .orbit-node--3 { bottom: 20%; right: -14px; animation-delay: 1.2s; }
+  .orbit-node--4 { bottom: -22px; left: 50%; transform: translateX(-50%); animation-delay: 1.8s; }
+  .orbit-node--5 { bottom: 20%; left: -14px; animation-delay: 2.4s; }
+  .orbit-node--6 { top: 24%; left: -16px; animation-delay: 3s; }
+
+  @keyframes orbitFloat {
+    0% { margin-top: 0; }
+    100% { margin-top: -6px; }
+  }
+
+  .lovable-orbit-copy {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .lovable-orbit-copy h3 {
+    color: #ffffff;
+    margin: 0.2rem 0 0;
+    font-size: 1.3rem;
+  }
+
+  .lovable-orbit-copy p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.84);
+    font-size: 0.92rem;
+  }
+
+  .lovable-cases-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .lovable-case-row {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    padding: 1.15rem 1.35rem;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .lovable-case-row[open] {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .lovable-case-row summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .lovable-case-row summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .case-kicker {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--accent-primary);
+    margin-block-end: 0.2rem;
+  }
+
+  .lovable-case-row h4 {
+    margin: 0;
+    font-size: 1.06rem;
+    color: var(--text-primary);
+  }
+
+  .case-plus {
+    width: 32px;
+    height: 32px;
+    border-radius: 9999px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+    transition: transform 200ms ease, background-color 200ms ease;
+  }
+
+  .lovable-case-row[open] .case-plus {
+    transform: rotate(45deg);
+    background: var(--text-primary);
+    color: var(--bg-surface);
+  }
+
+  .lovable-case-body {
+    margin-block-start: 0.85rem;
+    padding-block-start: 0.85rem;
+    border-block-start: 1px solid var(--border-subtle);
+  }
+
+  .lovable-case-body p {
+    margin: 0 0 0.75rem;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+  }
+
+  .case-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+  }
+
+  .case-metrics strong {
+    color: var(--text-primary);
+  }
+
+  /* Lovable Bottom Floating Prompt Bar */
+  .lovable-bottom-prompt {
+    width: min(100%, 720px);
+    margin: 0.65rem auto 0.85rem;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 24px;
+    padding: 0.75rem 0.85rem;
+    box-shadow: 0 20px 44px -10px rgba(0, 0, 0, 0.18);
+    color: #111111;
+  }
+
+  .lovable-bottom-prompt__row {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: #52525b;
+  }
+
+  .lovable-bottom-prompt__row input {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    outline: none;
+    font-size: 0.96rem;
+    color: #111111;
+  }
+
+  .lovable-bottom-prompt__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-block-start: 0.65rem;
+    padding-block-start: 0.6rem;
+    border-block-start: 1px solid rgba(0, 0, 0, 0.07);
+  }
+
+  .lovable-bottom-prompt__chips a {
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.25rem 0.68rem;
+    border-radius: 9999px;
+    background: #f4f4f5;
+    color: #27272a;
+    transition: background-color 160ms ease;
+  }
+
+  .lovable-bottom-prompt__chips a:hover {
+    background: #e4e4e7;
   }
 
   @media (max-width: 960px) {
