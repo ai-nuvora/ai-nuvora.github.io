@@ -211,6 +211,40 @@ export const dispatch = await nuvora.publish(&#123;
     </div>
   </section>
 
+  <!-- 2.5 Compact Trusted Brands Strip (Calm Monochrome + Dashed Hover) -->
+  <section class="calm-trust-strip" aria-label="Trusted teams and partner publications">
+    <div class="container">
+      <p class="calm-trust-strip__label">Trusted by growing AI, SaaS &amp; editorial teams at</p>
+      <div class="calm-trust-strip__row">
+        <a href={localePath(locale, '/services/guest-posts/')} class="calm-brand-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="9" r="3.5"/><circle cx="15" cy="9" r="3.5"/><circle cx="12" cy="15" r="3.5"/></svg>
+          <span>Nyvora AI</span>
+          <span class="calm-brand-arrow" aria-hidden="true">&nearr;</span>
+        </a>
+        <a href={localePath(locale, '/services/seo/')} class="calm-brand-item calm-brand-item--featured">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+          <span>Aivora AI</span>
+          <span class="calm-brand-arrow" aria-hidden="true">&nearr;</span>
+        </a>
+        <a href={localePath(locale, '/services/digital-marketing/')} class="calm-brand-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/></svg>
+          <span>Zentrevo</span>
+          <span class="calm-brand-arrow" aria-hidden="true">&nearr;</span>
+        </a>
+        <a href={localePath(locale, '/services/link-insertions/')} class="calm-brand-item calm-brand-item--featured">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 17a8 8 0 0 1 16 0"/><path d="M8 17a4 4 0 0 1 8 0"/></svg>
+          <span>NoFakey AI</span>
+          <span class="calm-brand-arrow" aria-hidden="true">&nearr;</span>
+        </a>
+        <a href={localePath(locale, '/services/web-development/')} class="calm-brand-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>Wanderlust</span>
+          <span class="calm-brand-arrow" aria-hidden="true">&nearr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- 3. Sky-Blue Full-Bleed Transition Banner ("Meet Nuvora 2.0" / Lead Story) -->
   {leadPost && (
     <section class="photon-sky-banner">
@@ -670,6 +704,147 @@ export const dispatch = await nuvora.publish(&#123;
           <h3>Editorial Archive</h3>
           <p>Daily AI tools, SaaS stacks &amp; growth briefings.</p>
         </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10.2 Calm Human-Touch Client Testimonials & Video Stories (SEO.ai inspired) -->
+  <section class="section calm-client-section" id="client-stories">
+    <div class="container">
+      <div class="calm-section-head reveal">
+        <span class="calm-pill-tag">Human-Edited &middot; Zero Autopilot Spam</span>
+        <h2>Calm, steady growth — built by real people who care about your brand</h2>
+        <p>
+          You focus on building your product. Our engineers, search strategists, and human editors handle technical SEO, Meta &amp; Google Ads, and editorial placements cleanly.
+        </p>
+      </div>
+
+      <!-- 3 Client Testimonials -->
+      <div class="grid grid--3 calm-testimonials-grid">
+        <article class="calm-quote-card reveal">
+          <div class="calm-quote-card__top">
+            <span class="calm-metric-pill">+240% Organic Traffic</span>
+            <span class="calm-stars" aria-label="5 out of 5 stars">&starf;&starf;&starf;&starf;&starf;</span>
+          </div>
+          <blockquote>
+            &ldquo;Nuvora rebuilt our slow marketing site under NDA and cleaned up our technical SEO. Within 90 days we were ranking top 3 for our core SaaS terms without touching a single line of code.&rdquo;
+          </blockquote>
+          <div class="calm-author">
+            <span class="calm-avatar calm-avatar--teal">AR</span>
+            <div>
+              <strong>Aarav Rao</strong>
+              <span>Founder, StackPulse SaaS</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="calm-quote-card reveal">
+          <div class="calm-quote-card__top">
+            <span class="calm-metric-pill">4.1x Blended ROAS</span>
+            <span class="calm-stars" aria-label="5 out of 5 stars">&starf;&starf;&starf;&starf;&starf;</span>
+          </div>
+          <blockquote>
+            &ldquo;Their team paired Meta &amp; Google Ads with dedicated sub-second landing pages. Our cost per qualified demo dropped by 36%, and weekly reporting feels calm and transparent.&rdquo;
+          </blockquote>
+          <div class="calm-author">
+            <span class="calm-avatar calm-avatar--blue">EM</span>
+            <div>
+              <strong>Elena Martinez</strong>
+              <span>Head of Growth, VerveCommerce</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="calm-quote-card reveal">
+          <div class="calm-quote-card__top">
+            <span class="calm-metric-pill">Perplexity &amp; AI Overviews</span>
+            <span class="calm-stars" aria-label="5 out of 5 stars">&starf;&starf;&starf;&starf;&starf;</span>
+          </div>
+          <blockquote>
+            &ldquo;Every guest post and niche edit was genuinely human-edited and placed on real AI &amp; tech blogs. We started seeing ChatGPT and Perplexity citations within three weeks.&rdquo;
+          </blockquote>
+          <div class="calm-author">
+            <span class="calm-avatar calm-avatar--amber">DK</span>
+            <div>
+              <strong>Daniel Kim</strong>
+              <span>Co-founder, PromptLayer Ops</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 3 Client Video Stories (Opens Interactive Video Modal) -->
+      <div class="calm-video-stories-head reveal">
+        <h3>Watch Client Video Stories</h3>
+        <a href={localePath(locale, '/contact/')} class="calm-text-link">Share your project &rarr;</a>
+      </div>
+
+      <div class="grid grid--3">
+        <button
+          type="button"
+          class="calm-video-card reveal"
+          data-video-title="Client Story: StackPulse SaaS — 100/100 CWV &amp; +240% Traffic"
+          data-video-duration="02:45"
+          data-video-summary="Founder Aarav Rao walks through how Nuvora rebuilt their site in Astro under NDA ($749) and scaled non-brand organic traffic 3.4x in 90 days."
+          data-video-image="/images/posts/seo-analytics-dashboard.svg"
+          data-video-link={localePath(locale, '/services/web-development/')}
+        >
+          <div class="calm-video-card__media">
+            <img src="/images/posts/seo-analytics-dashboard.svg" alt="StackPulse SaaS client video story" loading="lazy" width="480" height="270" />
+            <span class="calm-play-badge" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </span>
+            <span class="video-duration">02:45</span>
+          </div>
+          <div class="calm-video-card__body">
+            <span class="calm-video-tag">Web Dev + SEO</span>
+            <h4>How StackPulse hit 100/100 CWV &amp; 3.4x organic clicks</h4>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          class="calm-video-card reveal"
+          data-video-title="Client Story: VerveCommerce — 4.1x ROAS on Meta &amp; Google Ads"
+          data-video-duration="03:15"
+          data-video-summary="Elena Martinez shares how pairing hook-tested Reels creatives with fast CRO landing pages cut acquisition costs by 36%."
+          data-video-image="/images/posts/ai-video-broll-studio.svg"
+          data-video-link={localePath(locale, '/services/digital-marketing/')}
+        >
+          <div class="calm-video-card__media">
+            <img src="/images/posts/ai-video-broll-studio.svg" alt="VerveCommerce Meta Ads client video story" loading="lazy" width="480" height="270" />
+            <span class="calm-play-badge" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </span>
+            <span class="video-duration">03:15</span>
+          </div>
+          <div class="calm-video-card__body">
+            <span class="calm-video-tag">Meta &amp; Google Ads</span>
+            <h4>Scaling paid acquisition to 4.1x ROAS with CRO landers</h4>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          class="calm-video-card reveal"
+          data-video-title="Client Story: PromptLayer Ops — Earning AI Search Citations"
+          data-video-duration="02:58"
+          data-video-summary="Daniel Kim explains how human-edited guest posts and contextual link insertions unlocked Perplexity and Google AI Overview citations."
+          data-video-image="/images/posts/ai-citation-engine.svg"
+          data-video-link={localePath(locale, '/services/guest-posts/')}
+        >
+          <div class="calm-video-card__media">
+            <img src="/images/posts/ai-citation-engine.svg" alt="PromptLayer Ops AI Search client video story" loading="lazy" width="480" height="270" />
+            <span class="calm-play-badge" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </span>
+            <span class="video-duration">02:58</span>
+          </div>
+          <div class="calm-video-card__body">
+            <span class="calm-video-tag">Guest Posts &amp; GEO</span>
+            <h4>Winning ChatGPT &amp; Perplexity citations in 3 weeks</h4>
+          </div>
+        </button>
       </div>
     </div>
   </section>
@@ -2461,6 +2636,284 @@ export const dispatch = await nuvora.publish(&#123;
     margin: 0;
     color: #16a34a;
     font-weight: 600;
+  }
+
+  /* Compact Trusted Brands Banner (Calm Monochrome + Dashed Hover) */
+  .calm-trust-strip {
+    background: #f5f5f4;
+    border-block: 1px solid rgba(0, 0, 0, 0.06);
+    padding-block: 1.35rem 1.55rem;
+  }
+
+  .calm-trust-strip__label {
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #6b7280;
+    margin: 0 0 0.85rem;
+  }
+
+  .calm-trust-strip__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem 1.15rem;
+  }
+
+  .calm-brand-item {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1.15rem;
+    border-radius: 14px;
+    border: 1px dashed transparent;
+    color: #52525b;
+    font-weight: 700;
+    font-size: 0.96rem;
+    letter-spacing: -0.01em;
+    transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease, transform 180ms ease;
+  }
+
+  .calm-brand-item--featured {
+    border-color: rgba(0, 0, 0, 0.14);
+    background: rgba(255, 255, 255, 0.55);
+  }
+
+  .calm-brand-item:hover {
+    border-color: rgba(0, 0, 0, 0.28);
+    background: #ffffff;
+    color: #111111;
+    transform: translateY(-1px);
+  }
+
+  .calm-brand-arrow {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: #71717a;
+    margin-left: 0.15rem;
+    align-self: flex-start;
+    opacity: 0.65;
+  }
+
+  /* Calm Human-Touch Client Testimonials & Video Stories */
+  .calm-client-section {
+    background: #fafaf9;
+    color: #18181b;
+    border-block-start: 1px solid rgba(0, 0, 0, 0.06);
+  }
+
+  .calm-section-head {
+    max-width: 68ch;
+    margin: 0 auto 2.25rem;
+    text-align: center;
+  }
+
+  .calm-pill-tag {
+    display: inline-block;
+    padding: 0.3rem 0.85rem;
+    border-radius: 9999px;
+    background: #e0f2fe;
+    color: #0369a1;
+    font-size: 0.76rem;
+    font-weight: 600;
+    margin-block-end: 0.75rem;
+  }
+
+  .calm-section-head h2 {
+    color: #111827;
+    font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+    margin: 0 0 0.65rem;
+    letter-spacing: -0.025em;
+  }
+
+  .calm-section-head p {
+    color: #52525b;
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .calm-testimonials-grid {
+    margin-block-end: 2.5rem;
+  }
+
+  .calm-quote-card {
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    border-radius: 20px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  }
+
+  .calm-quote-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .calm-metric-pill {
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 0.24rem 0.65rem;
+    border-radius: 9999px;
+    background: #f0fdfa;
+    color: #0f766e;
+    border: 1px solid rgba(15, 118, 110, 0.16);
+  }
+
+  .calm-stars {
+    color: #f59e0b;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+  }
+
+  .calm-quote-card blockquote {
+    margin: 0;
+    color: #3f3f46;
+    font-size: 0.94rem;
+    line-height: 1.62;
+    flex: 1;
+  }
+
+  .calm-author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-block-start: 0.85rem;
+    border-block-start: 1px solid rgba(0, 0, 0, 0.06);
+  }
+
+  .calm-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.82rem;
+    flex-shrink: 0;
+  }
+
+  .calm-avatar--teal { background: #ccfbf1; color: #0f766e; }
+  .calm-avatar--blue { background: #dbeafe; color: #1d4ed8; }
+  .calm-avatar--amber { background: #fef3c7; color: #b45309; }
+
+  .calm-author div {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.86rem;
+  }
+
+  .calm-author span {
+    font-size: 0.78rem;
+    color: #71717a;
+  }
+
+  .calm-video-stories-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-block-end: 1.15rem;
+  }
+
+  .calm-video-stories-head h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    color: #111827;
+  }
+
+  .calm-text-link {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #0d7be6;
+  }
+
+  .calm-video-card {
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 18px;
+    padding: 0;
+    overflow: hidden;
+    text-align: start;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+  }
+
+  .calm-video-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.07);
+    border-color: rgba(0, 0, 0, 0.16);
+  }
+
+  .calm-video-card__media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #f4f4f5;
+    overflow: hidden;
+  }
+
+  .calm-video-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 360ms ease;
+  }
+
+  .calm-video-card:hover .calm-video-card__media img {
+    transform: scale(1.04);
+  }
+
+  .calm-play-badge {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    transform: translate(-50%, -50%);
+    width: 46px;
+    height: 46px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.94);
+    color: #111111;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    transition: transform 200ms ease;
+  }
+
+  .calm-video-card:hover .calm-play-badge {
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+
+  .calm-video-card__body {
+    padding: 1rem 1.15rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .calm-video-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #0d7be6;
+  }
+
+  .calm-video-card__body h4 {
+    margin: 0;
+    font-size: 1rem;
+    color: #111827;
+    line-height: 1.35;
   }
 
   @media (max-width: 960px) {
