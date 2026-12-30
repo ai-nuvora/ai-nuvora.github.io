@@ -508,7 +508,7 @@ const allSearchPosts = (await getCollection('posts'))
       })();
     </script>
 
-    <script is:inline define:vars={{ searchIndex: allSearchPosts, noResultsText: t.filters.noResults }}>
+    <script is:inline define:vars={{ searchIndex: allSearchPosts, noResultsText: t.filters.noResults, aiEndpoint: SITE_CONFIG.aiChat.endpoint, aiModel: SITE_CONFIG.aiChat.model }}>
       (function () {
         const dialog = document.getElementById('search-dialog');
         const openBtn = document.getElementById('search-modal-open');
@@ -582,16 +582,25 @@ const allSearchPosts = (await getCollection('posts'))
         const chatChips = document.querySelectorAll('.ask-chip');
         const baseLocalePrefix = window.location.pathname.match(/^\/(es|hi|ar|fr|pt)(\/|$)/) ? '/' + window.location.pathname.split('/')[1] : '';
 
+        function escapeHtml(str) {
+          return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+        }
+
         function appendMsg(role, html) {
-          if (!chatBox) return;
+          if (!chatBox) return null;
           const div = document.createElement('div');
           div.className = 'ask-msg ask-msg--' + role;
           div.innerHTML = html;
           chatBox.appendChild(div);
           chatBox.scrollTop = chatBox.scrollHeight;
+          return div;
         }
 
-        function buildBotReply(raw) {
+        function buildLocalReply(raw) {
           const q = raw.toLowerCase();
           if (q.includes('web') || q.includes('site') || q.includes('749') || q.includes('build') || q.includes('nda')) {
             return '<p><strong>Web Development starts at $749</strong> under strict mutual NDA with 100% source-code ownership and 95–100 Core Web Vitals.</p><p>We build SaaS, Agency, E-Commerce, Editorial, Ad Funnels &amp; Custom Portals. <a href="' + baseLocalePrefix + '/services/web-development/">Explore Website Types &rarr;</a> or <a href="' + baseLocalePrefix + '/contact/?service=web-development">Request Quote &rarr;</a></p>';
@@ -611,18 +620,78 @@ const allSearchPosts = (await getCollection('posts'))
           if (q.includes('price') || q.includes('rate') || q.includes('cost') || q.includes('bulk') || q.includes('contact') || q.includes('email')) {
             return '<p><strong>Nuvora Rate Card:</strong><br>• Web Development: <strong>$749+</strong><br>• Monthly SEO: <strong>$900/mo</strong><br>• Guest Post: <strong>$300</strong><br>• Link Insertion: <strong>$200</strong></p><p>Email <a href="mailto:editorial@nuvora.ai?subject=Rates%20%26%20Website%20List">editorial@nuvora.ai</a> for full website inventory &amp; bulk rates.</p>';
           }
+          const words = q.split(/\s+/).filter(function (w) { return w.length > 2; });
           const matches = searchIndex.filter(function (item) {
-            return item.title.toLowerCase().includes(q) || item.category.toLowerCase().includes(q) || item.excerpt.toLowerCase().includes(q);
+            const hay = (item.title + ' ' + item.category + ' ' + item.excerpt).toLowerCase();
+            return hay.includes(q) || (words.length > 0 && words.every(function (w) { return hay.includes(w); }));
           }).slice(0, 3);
           if (matches.length > 0) {
             return '<p>Here are matching guides on Nuvora:</p><ul>' + matches.map(function (m) {
-              return '<li><a href="' + m.url + '">' + m.title + '</a></li>';
+              return '<li><a href="' + m.url + '">' + escapeHtml(m.title) + '</a></li>';
             }).join('') + '</ul>';
           }
+          return null;
+        }
+
+        async function fetchLiveFreeAnswer(raw) {
+          if (aiEndpoint) {
+            try {
+              const res = await fetch(aiEndpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  model: aiModel || 'gpt-4o-mini',
+                  messages: [
+                    {
+                      role: 'system',
+                      content: 'You are Ask Nuvora AI. Be concise and helpful. Nuvora offers Web Development ($749, NDA + 100/100 CWV), Monthly SEO ($900/mo), Meta & Google Ads, Guest Posts ($300), and Link Insertions ($200). Contact: editorial@nuvora.ai.'
+                    },
+                    { role: 'user', content: raw }
+                  ]
+                })
+              });
+              if (res.ok) {
+                const json = await res.json();
+                const text = json && json.choices && json.choices[0] && json.choices[0].message && json.choices[0].message.content;
+                if (text) return '<p>' + escapeHtml(text).replace(/\n+/g, '</p><p>') + '</p>';
+              }
+            } catch (e) {}
+          }
+
+          try {
+            const ddgRes = await fetch('https://api.duckduckgo.com/?q=' + encodeURIComponent(raw) + '&format=json&no_html=1&skip_disambig=1');
+            if (ddgRes.ok) {
+              const ddg = await ddgRes.json();
+              if (ddg && ddg.AbstractText) {
+                const src = ddg.AbstractURL ? ' <a href="' + escapeHtml(ddg.AbstractURL) + '" target="_blank" rel="noopener noreferrer">Source &rarr;</a>' : '';
+                return '<p>' + escapeHtml(ddg.AbstractText) + src + '</p>';
+              }
+            }
+          } catch (e) {}
+
+          try {
+            const wikiSearch = await fetch('https://en.wikipedia.org/w/api.php?action=opensearch&search=' + encodeURIComponent(raw) + '&limit=1&format=json&origin=*');
+            if (wikiSearch.ok) {
+              const ws = await wikiSearch.json();
+              const title = ws && ws[1] && ws[1][0];
+              if (title) {
+                const sumRes = await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(title));
+                if (sumRes.ok) {
+                  const sum = await sumRes.json();
+                  if (sum && sum.extract) {
+                    const pageUrl = sum.content_urls && sum.content_urls.desktop && sum.content_urls.desktop.page;
+                    const link = pageUrl ? ' <a href="' + escapeHtml(pageUrl) + '" target="_blank" rel="noopener noreferrer">Read more &rarr;</a>' : '';
+                    return '<p><strong>' + escapeHtml(sum.title) + ':</strong> ' + escapeHtml(sum.extract) + link + '</p>';
+                  }
+                }
+              }
+            }
+          } catch (e) {}
+
           return '<p>I can help with <strong>Web Development ($749)</strong>, <strong>Monthly SEO ($900/mo)</strong>, <strong>Meta &amp; Google Ads</strong>, <strong>Guest Posts ($300)</strong>, or <strong>Link Insertions ($200)</strong>.</p><p><a href="' + baseLocalePrefix + '/contact/">Contact our desk &rarr;</a> or email <a href="mailto:editorial@nuvora.ai">editorial@nuvora.ai</a>.</p>';
         }
 
-        function handleQuestion(text) {
+        async function handleQuestion(text) {
           const clean = (text || '').trim();
           if (!clean) return;
           const userDiv = document.createElement('div');
@@ -632,9 +701,23 @@ const allSearchPosts = (await getCollection('posts'))
             chatBox.appendChild(userDiv);
             chatBox.scrollTop = chatBox.scrollHeight;
           }
-          setTimeout(function () {
-            appendMsg('bot', buildBotReply(clean));
-          }, 140);
+
+          const localHtml = buildLocalReply(clean);
+          if (localHtml) {
+            setTimeout(function () {
+              appendMsg('bot', localHtml);
+            }, 140);
+            return;
+          }
+
+          const typingNode = appendMsg('bot', '<p style="opacity:0.7;">Searching live knowledge...</p>');
+          const liveHtml = await fetchLiveFreeAnswer(clean);
+          if (typingNode) {
+            typingNode.innerHTML = liveHtml;
+            if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
+          } else {
+            appendMsg('bot', liveHtml);
+          }
         }
 
         if (chatForm && chatInput) {

@@ -66,6 +66,13 @@ export const SITE_CONFIG = {
     newsletterEndpoint: '',
   },
 
+  aiChat: {
+    // Optional: custom OpenAI-compatible chat endpoint (e.g. Cloudflare Worker / Groq proxy).
+    // Leave empty to use built-in Nuvora Knowledge + Free DuckDuckGo & Wikipedia live APIs.
+    endpoint: '',
+    model: 'gpt-4o-mini',
+  },
+
   announcementTicker: {
     enabled: true,
     badge: 'DAILY DISPATCH',
