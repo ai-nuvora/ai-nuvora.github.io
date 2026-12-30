@@ -361,31 +361,10 @@ const allSearchPosts = (await getCollection('posts'))
       <Icon name="chevron-down" size={18} />
     </button>
 
-    <!-- Compact Corner Language Switcher CTA Box -->
-    <div class="corner-lang-box" id="corner-lang-box">
-      <button type="button" class="corner-lang-trigger" id="corner-lang-trigger" aria-expanded="false" aria-label={t.common.languageLabel}>
-        <Icon name="globe" size={14} />
-        <span>{locale.toUpperCase()}</span>
-        <Icon name="chevron-down" size={13} />
-      </button>
-      <div class="corner-lang-menu" id="corner-lang-menu" hidden>
-        {LOCALE_LIST.map((code) => (
-          <a
-            href={localePath(code, cleanRoute)}
-            class={`corner-lang-option ${code === locale ? 'is-active' : ''}`}
-            onclick="try{localStorage.setItem('nuvora-lang-manual','1');}catch(e){}"
-          >
-            <span>{LANGUAGES[code].nativeName}</span>
-            <small>{code.toUpperCase()}</small>
-          </a>
-        ))}
-      </div>
-    </div>
-
-    <!-- Ploy-inspired "Ask Nuvora" Floating Glowing Pill -->
-    <button type="button" id="ask-nuvora-btn" class="ask-nuvora-pill" aria-label="Ask Nuvora Assistant">
-      <Icon name="message-circle" size={16} />
-      <span>Ask Nuvora</span>
+    <!-- Ploy-inspired "Ask Nuvora" Floating Glowing AI Bot Pill -->
+    <button type="button" id="ask-nuvora-btn" class="ask-nuvora-pill" aria-label="Ask Nuvora AI Assistant">
+      <Icon name="sparkles" size={16} />
+      <span>Ask Nuvora AI</span>
     </button>
 
     <dialog id="ask-nuvora-dialog" class="ask-nuvora-dialog" aria-label="Ask Nuvora Growth Assistant">
@@ -422,13 +401,6 @@ const allSearchPosts = (await getCollection('posts'))
         </form>
       </div>
     </dialog>
-
-    <div class="mobile-sticky-cta">
-      <a href={`https://wa.me/${SITE_CONFIG.contact.whatsappNumber}`} target="_blank" rel="noopener noreferrer" class="btn btn--primary">
-        <Icon name="whatsapp" size={18} />
-        <span>{t.common.whatsappCta}</span>
-      </a>
-    </div>
 
     <script is:inline>
       (function () {
@@ -531,21 +503,6 @@ const allSearchPosts = (await getCollection('posts'))
           }
           askDialog.addEventListener('click', function (e) {
             if (e.target === askDialog) askDialog.close();
-          });
-        }
-
-        const cornerLangBtn = document.getElementById('corner-lang-trigger');
-        const cornerLangMenu = document.getElementById('corner-lang-menu');
-        if (cornerLangBtn && cornerLangMenu) {
-          cornerLangBtn.addEventListener('click', function (e) {
-            e.stopPropagation();
-            const isOpen = !cornerLangMenu.hidden;
-            cornerLangMenu.hidden = isOpen;
-            cornerLangBtn.setAttribute('aria-expanded', String(!isOpen));
-          });
-          document.addEventListener('click', function () {
-            cornerLangMenu.hidden = true;
-            cornerLangBtn.setAttribute('aria-expanded', 'false');
           });
         }
       })();

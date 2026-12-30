@@ -889,49 +889,138 @@ export const dispatch = await nuvora.publish(&#123;
         });
       }
 
-      // Ambient Particle Canvas in Hero
+      // Interactive & Touchable Snowfall Canvas in Hero
       const canvas = document.getElementById('hero-snow');
+      const heroSection = canvas ? canvas.parentElement : null;
       const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (canvas && !reducedMotion) {
+      if (canvas && heroSection && !reducedMotion) {
         const ctx = canvas.getContext('2d');
         if (ctx) {
           let width = 0;
           let height = 0;
           const flakes = [];
-          const COUNT = 44;
+          const COUNT = 54;
+          const pointer = { x: -9999, y: -9999, active: false };
 
           function resize() {
-            const rect = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : { width: window.innerWidth, height: 600 };
+            const rect = heroSection.getBoundingClientRect();
             width = canvas.width = rect.width;
             height = canvas.height = rect.height;
+          }
+
+          function createFlake(x, y, burst) {
+            return {
+              x: x !== undefined ? x : Math.random() * width,
+              y: y !== undefined ? y : Math.random() * height,
+              r: burst ? 1.4 + Math.random() * 2.2 : 1 + Math.random() * 2,
+              baseVy: 0.24 + Math.random() * 0.45,
+              baseVx: (Math.random() - 0.5) * 0.28,
+              vx: burst ? (Math.random() - 0.5) * 3.4 : 0,
+              vy: burst ? (Math.random() - 0.5) * 3.4 : 0,
+              alpha: burst ? 0.85 : 0.2 + Math.random() * 0.45,
+              burst: !!burst,
+            };
           }
 
           function initFlakes() {
             flakes.length = 0;
             for (let i = 0; i < COUNT; i++) {
-              flakes.push({
-                x: Math.random() * width,
-                y: Math.random() * height,
-                r: 1 + Math.random() * 1.8,
-                vy: 0.22 + Math.random() * 0.45,
-                vx: (Math.random() - 0.5) * 0.25,
-                alpha: 0.16 + Math.random() * 0.4,
-              });
+              flakes.push(createFlake());
             }
           }
 
+          function updatePointer(clientX, clientY) {
+            const rect = canvas.getBoundingClientRect();
+            const px = clientX - rect.left;
+            const py = clientY - rect.top;
+            if (px >= 0 && px <= rect.width && py >= 0 && py <= rect.height) {
+              pointer.x = px;
+              pointer.y = py;
+              pointer.active = true;
+            } else {
+              pointer.active = false;
+            }
+          }
+
+          heroSection.addEventListener('pointermove', function (e) {
+            updatePointer(e.clientX, e.clientY);
+          }, { passive: true });
+
+          heroSection.addEventListener('touchstart', function (e) {
+            if (e.touches && e.touches[0]) {
+              updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+            }
+          }, { passive: true });
+
+          heroSection.addEventListener('touchmove', function (e) {
+            if (e.touches && e.touches[0]) {
+              updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+            }
+          }, { passive: true });
+
+          heroSection.addEventListener('pointerleave', function () {
+            pointer.active = false;
+          }, { passive: true });
+
+          heroSection.addEventListener('touchend', function () {
+            pointer.active = false;
+          }, { passive: true });
+
+          heroSection.addEventListener('click', function (e) {
+            if (e.target && e.target.closest && e.target.closest('a, button, input')) return;
+            const rect = canvas.getBoundingClientRect();
+            const cx = e.clientX - rect.left;
+            const cy = e.clientY - rect.top;
+            for (let i = 0; i < 8; i++) {
+              if (flakes.length < 90) {
+                flakes.push(createFlake(cx, cy, true));
+              }
+            }
+          });
+
           function draw() {
             ctx.clearRect(0, 0, width, height);
-            for (let i = 0; i < flakes.length; i++) {
+            for (let i = flakes.length - 1; i >= 0; i--) {
               const f = flakes[i];
-              f.y += f.vy;
-              f.x += f.vx + Math.sin(f.y * 0.01) * 0.18;
-              if (f.y > height + 6) { f.y = -6; f.x = Math.random() * width; }
-              if (f.x > width + 6) f.x = -6;
-              if (f.x < -6) f.x = width + 6;
+
+              if (pointer.active) {
+                const dx = f.x - pointer.x;
+                const dy = f.y - pointer.y;
+                const dist = Math.hypot(dx, dy);
+                const radius = 125;
+                if (dist > 0 && dist < radius) {
+                  const force = (1 - dist / radius) * 1.15;
+                  f.vx += (dx / dist) * force;
+                  f.vy += (dy / dist) * force;
+                }
+              }
+
+              f.vx *= 0.94;
+              f.vy *= 0.94;
+              f.x += f.baseVx + f.vx + Math.sin(f.y * 0.012) * 0.18;
+              f.y += f.baseVy + f.vy;
+
+              if (f.burst) {
+                f.alpha -= 0.012;
+                if (f.alpha <= 0.02) {
+                  flakes.splice(i, 1);
+                  continue;
+                }
+              } else {
+                if (f.y > height + 6) { f.y = -6; f.x = Math.random() * width; f.vx = 0; f.vy = 0; }
+                if (f.x > width + 6) f.x = -6;
+                if (f.x < -6) f.x = width + 6;
+              }
+
+              let glowAlpha = f.alpha;
+              if (pointer.active) {
+                const d = Math.hypot(f.x - pointer.x, f.y - pointer.y);
+                if (d < 125) glowAlpha = Math.min(1, f.alpha + (1 - d / 125) * 0.45);
+              }
+
               ctx.beginPath();
               ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-              ctx.fillStyle = 'rgba(255, 255, 255, ' + f.alpha + ')';
+              ctx.fillStyle = 'rgba(255, 255, 255, ' + glowAlpha + ')';
               ctx.fill();
             }
             requestAnimationFrame(draw);
