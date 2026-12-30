@@ -1122,6 +1122,8 @@ export const dispatch = await nuvora.publish(&#123;
   }
 
   .photon-btn {
+    position: relative;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1131,12 +1133,44 @@ export const dispatch = await nuvora.publish(&#123;
     font-weight: 600;
     font-size: 0.94rem;
     border: 1px solid transparent;
-    transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 220ms ease, box-shadow 220ms ease;
     cursor: pointer;
   }
 
+  .photon-btn svg {
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .photon-btn::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: -120%;
+    width: 65%;
+    background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+    transform: skewX(-18deg);
+    transition: inset-inline-start 520ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .photon-btn--white::after {
+    background: linear-gradient(110deg, transparent, rgba(0, 0, 0, 0.08), transparent);
+  }
+
   .photon-btn:hover {
-    transform: translateY(-1px);
+    transform: translateY(-2px);
+  }
+
+  .photon-btn:hover svg {
+    transform: translateX(3px);
+  }
+
+  .photon-btn:hover::after {
+    inset-inline-start: 140%;
+  }
+
+  .photon-btn:active {
+    transform: translateY(0) scale(0.97);
   }
 
   .photon-btn--white {
@@ -1189,11 +1223,16 @@ export const dispatch = await nuvora.publish(&#123;
     font-size: 0.78rem;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 160ms ease;
+    transition: background-color 160ms ease, transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .photon-copy-pill__btn:hover {
     background: rgba(255, 255, 255, 0.24);
+    transform: translateY(-1px);
+  }
+
+  .photon-copy-pill__btn:active {
+    transform: scale(0.94);
   }
 
   .photon-hero__trust {
