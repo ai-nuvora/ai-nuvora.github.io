@@ -617,7 +617,7 @@ const allSearchPosts = (await getCollection('posts'))
             return '<p><strong>Monthly SEO is $900/month</strong> — covering Technical SEO, On-Page Clusters, Off-Page Authority, Local SEO, E-Commerce SEO, and AI Search (GEO).</p><p><a href="' + baseLocalePrefix + '/services/seo/">See All 6 SEO Types &rarr;</a> or <a href="' + baseLocalePrefix + '/contact/?service=seo">Book SEO Audit &rarr;</a></p>';
           }
           if (q.includes('guest') || q.includes('300') || q.includes('post') || q.includes('partner') || q.includes('nyvora') || q.includes('aivora') || q.includes('zentrevo') || q.includes('nofakey') || q.includes('wanderlust')) {
-            return '<p><strong>Guest Posts are $300</strong> (permanent dofollow, human-edited, 24–48h SLA) across Nuvora and partner publications (Nyvora AI, Aivora AI, Zentrevo, NoFakey AI, Wanderlust Blog, plus more niches via email).</p><p><a href="' + baseLocalePrefix + '/services/guest-posts/">View Guest Post Guidelines &rarr;</a> or <a href="mailto:editorial@nuvora.ai?subject=Guest%20Post%20Rates">Mail editorial@nuvora.ai &rarr;</a></p>';
+            return '<p><strong>Guest Posts are $300</strong> (permanent dofollow, human-edited, 24–48h SLA) across Nuvora and partner publications (Nyvora AI, Aivora AI, Zentrevo, NoFakey AI, Wanderlust Blog, plus more niches via email).</p><p><a href="' + baseLocalePrefix + '/services/guest-posts/">View Guest Post Guidelines &rarr;</a> or <a href="mailto:nuvora.ai@outlook.com?subject=Guest%20Post%20Rates">Mail nuvora.ai@outlook.com &rarr;</a></p>';
           }
           if (q.includes('link') || q.includes('insert') || q.includes('niche') || q.includes('200') || q.includes('backlink')) {
             return '<p><strong>Link Insertions (Niche Edits) are $200</strong> inside already-indexed, high-authority guides across all niches.</p><p><a href="' + baseLocalePrefix + '/services/link-insertions/">Browse Eligible Guides &rarr;</a> or <a href="' + baseLocalePrefix + '/contact/?service=link-insertion">Request Placement &rarr;</a></p>';
@@ -626,7 +626,7 @@ const allSearchPosts = (await getCollection('posts'))
             return '<p>We run full-funnel <strong>Meta Ads (FB &amp; IG)</strong>, <strong>Google Search &amp; PMax</strong>, AI video creatives, and CRO landing pages.</p><p><a href="' + baseLocalePrefix + '/services/digital-marketing/">Explore Paid Ads &rarr;</a> or <a href="' + baseLocalePrefix + '/contact/?service=digital-marketing">Launch Campaign &rarr;</a></p>';
           }
           if (q.includes('price') || q.includes('rate') || q.includes('cost') || q.includes('bulk') || q.includes('contact') || q.includes('email')) {
-            return '<p><strong>Nuvora Rate Card:</strong><br>• Web Development: <strong>$749+</strong><br>• Monthly SEO: <strong>$900/mo</strong><br>• Guest Post: <strong>$300</strong><br>• Link Insertion: <strong>$200</strong></p><p>Email <a href="mailto:editorial@nuvora.ai?subject=Rates%20%26%20Website%20List">editorial@nuvora.ai</a> for full website inventory &amp; bulk rates.</p>';
+            return '<p><strong>Nuvora Rate Card:</strong><br>• Web Development: <strong>$749+</strong><br>• Monthly SEO: <strong>$900/mo</strong><br>• Guest Post: <strong>$300</strong><br>• Link Insertion: <strong>$200</strong></p><p>Email <a href="mailto:nuvora.ai@outlook.com?subject=Rates%20%26%20Website%20List">nuvora.ai@outlook.com</a> for full website inventory &amp; bulk rates.</p>';
           }
           const words = q.split(/\s+/).filter(function (w) { return w.length > 2; });
           const matches = searchIndex.filter(function (item) {
@@ -652,7 +652,7 @@ const allSearchPosts = (await getCollection('posts'))
                   messages: [
                     {
                       role: 'system',
-                      content: 'You are Ask Nuvora AI. Be concise and helpful. Nuvora offers Web Development ($749, NDA + 100/100 CWV), Monthly SEO ($900/mo), Meta & Google Ads, Guest Posts ($300), and Link Insertions ($200). Contact: editorial@nuvora.ai.'
+                      content: 'You are Ask Nuvora AI. Be concise and helpful. Nuvora offers Web Development ($749, NDA + 100/100 CWV), Monthly SEO ($900/mo), Meta & Google Ads, Guest Posts ($300), and Link Insertions ($200). Contact: nuvora.ai@outlook.com.'
                     },
                     { role: 'user', content: raw }
                   ]
@@ -696,7 +696,7 @@ const allSearchPosts = (await getCollection('posts'))
             }
           } catch (e) {}
 
-          return '<p>I can help with <strong>Web Development ($749)</strong>, <strong>Monthly SEO ($900/mo)</strong>, <strong>Meta &amp; Google Ads</strong>, <strong>Guest Posts ($300)</strong>, or <strong>Link Insertions ($200)</strong>.</p><p><a href="' + baseLocalePrefix + '/contact/">Contact our desk &rarr;</a> or email <a href="mailto:editorial@nuvora.ai">editorial@nuvora.ai</a>.</p>';
+          return '<p>I can help with <strong>Web Development ($749)</strong>, <strong>Monthly SEO ($900/mo)</strong>, <strong>Meta &amp; Google Ads</strong>, <strong>Guest Posts ($300)</strong>, or <strong>Link Insertions ($200)</strong>.</p><p><a href="' + baseLocalePrefix + '/contact/">Contact our desk &rarr;</a> or email <a href="mailto:nuvora.ai@outlook.com">nuvora.ai@outlook.com</a>.</p>';
         }
 
         async function handleQuestion(text) {

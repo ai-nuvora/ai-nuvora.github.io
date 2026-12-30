@@ -40,7 +40,7 @@ export const SITE_CONFIG = {
   },
 
   contact: {
-    email: 'editorial@nuvora.ai',
+    email: 'nuvora.ai@outlook.com',
     whatsappNumber: '919000000000', // Replace with your WhatsApp Business number (digits only)
     whatsappDisplay: '+91 90000 00000',
     responseSla: 'Within 24 business hours (Mon–Sat, 9:30 AM – 6:30 PM IST)',
